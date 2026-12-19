@@ -1,0 +1,216 @@
+# Progress
+
+> Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
+
+## Status
+- **Next phase:** P01 (code lane). P02 (data) and P06 (art) can start in their own sessions.
+- **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
+- **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
+- **Blockers:** none.
+- **Key handoff:** Ignored root `.env` ready, owner notified. Enter the replacement Gemini key privately. Verify presence and deployment wiring in P01. Google OAuth and URLs configured per owner.
+- **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. First deduction check in P05.
+- **Git:** Local repository initialized on `phase/P00-repo-and-scaffold`. No remote, push or merge yet.
+
+## Phase board
+`todo` · `doing` · `done` · `blocked`
+
+Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
+
+| Phase | Name | Owner | Status | Date |
+|---|---|---|---|---|
+| P00 | Repo and scaffold | Codex | done | 2026-12-20 |
+| P01 | Accounts and wiring (plugin verified, OAuth checks and wiring pending) | You + Codex | todo | |
+| P02 | Films and series extraction | Claude Code | todo | |
+| P03 | Entities and aliases | Claude Code | todo | |
+| P04 | Chunker and v1 scope | Claude Code | todo | |
+| P05 | Embed and load | Claude Code | todo | |
+| P06 | Art pipeline test | Astra | todo | |
+| P07a | Environment greybox | Astra | todo | |
+| P07b | Environment final art | Astra | todo | |
+| P08 | God of Comics statue | Astra | todo | |
+| P09a | Souvenirs batch 1 + relics | Astra | todo | |
+| P09b | Souvenirs batch 2 + treatments | Astra | todo | |
+| P10 | Player avatar | Astra | todo | |
+| P11 | Counter-round and finale choreography | Astra | todo | |
+| P12 | Engine core | Codex | todo | |
+| P13 | Interaction and evidence cards | Codex | todo | |
+| P14 | Engraving, dialogue and reactions | Codex | todo | |
+| P15 | App schema, auth and caps | Codex | todo | |
+| P16 | Run engine (no AI) | Codex | todo | |
+| P17a | Gemini client, retrieval and cost | Codex | todo | |
+| P17b | Judge and persona | Codex | todo | |
+| P18 | Characters content | Claude Code | todo | |
+| P19a | Easy topics E1–E7 + playtest cards | Claude Code | todo | |
+| P19b | Easy topics E8–E14 + remaining Easy cards | Claude Code | todo | |
+| P19c | Easy gate challenges | Claude Code | todo | |
+| P20a | Normal content | Claude Code | todo | |
+| P20b | Hard content | Claude Code | todo | |
+| P21 | Normal/Hard cards + counter content | Claude Code | todo | |
+| P23★ | Early playtest: throne encounter on greybox (owner sign-off; unlocks final art) | Codex + You | todo | |
+| P22 | Gate slice | Codex | todo | |
+| P24 | Counter round and finale | Codex | todo | |
+| P25a | Voice input | Codex | todo | |
+| P25b | Voice output | Codex | todo | |
+| P26 | Win card, modes UI, caps, boss return | Codex | todo | |
+| P27 | Sage's Library page | Codex | todo | |
+| P28 | Performance and polish | Codex + Astra | todo | |
+| P29 | Security and abuse review | Claude Code + Codex | todo | |
+| P30 | Launch | Codex + You | todo | |
+
+## Library facts (as of 2026-12-19; update when they change)
+- **Sources:** Fandom XML dumps, CC BY-SA.
+  - Marvel Database current-pages dump, dated 2026-11-27.
+  - MCU Wiki dump, dated 2026-11-24, topped up through the wiki API to 2026-12-19 (10,344 pages changed: 10,122 pages, 57 redirects, 165 deleted).
+- **Raw downloads:** `data/raw/*.7z`.
+  - Marvel: 232,298,146 bytes, sha256 `2e3c18ac…be9`.
+  - MCU: 66,543,211 bytes, sha256 `af504d9d…3b36`.
+  - Each archive holds one XML file, checked for DOCTYPE/ENTITY.
+- **`data/parsed/marvel.db`** (~1.0 GB):
+  - Characters 106,677; issues 72,107; appearances 1,692,755; realities 4,848; redirects 81,721; pages 269,415.
+  - Item pages 3,700; film pages 303.
+  - Earth-616 characters: 37,876.
+- **`data/parsed/mcu.db`** (~175 MB):
+  - Characters 9,320.
+  - Media 900: 55 movies, 36 tv, 77 seasons, 691 episodes, 21 web series, 10 one-shots, 10 documentaries.
+  - Media appearances 44,894.
+  - Doomsday content is included.
+- **Redirect targets are resolved** in both DBs. MCU variant pages are titled `Name/Variant`.
+- **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`. Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
+
+---
+
+## Log entry template
+```
+### YYYY-MM-DD · Pxx · <owner/agent>
+- Done: <what now works, in one to three bullets>
+- Files: <main files added or changed>
+- Checks: <each "Done when" item: pass / fail + numbers (fps, MB, tris, cost, latency)>
+- Decisions / deviations: <anything that differs from the docs, and who approved it>
+- Follow-ups: <things noticed outside this phase>
+- Next: <the phase that should run next>
+```
+
+## Log
+
+### 2026-12-20 · P00 · Codex
+- Built the two Vite pages, Three.js placeholder, dev-only `/?viewer=/path.glb`, shared health schema, API, headers and tested `safeText()`. Initialized Git and local LFS for Blender files. Included all five documents and four existing pipeline scripts.
+- Checks passed for build, strict typecheck, Vitest (1/1), lint and the content stub. Vite warned about the 544.39 kB game bundle (134.88 kB gzip). Viewer code excluded from production.
+- `npx vercel dev --local` served HTTP 200 with CSP on `/`, `/library.html` and `/api/health` (`{"ok":true}`). Chromium passed plain and Meshopt GLBs, orbit, 2 clips, 2 morphs and 2 material sliders (60 fps, 2 draws, 2 triangles on temporary fixtures).
+- Git checks passed. No `data/` in status. Only `.env.example` tracked among `.env*`. Verified ignore before creating `.env` with mode 0600. Notified owner. No credential use or Gemini calls.
+- Pinned three and @types/three 0.187.0, zod 4.6.7, @dimforge/rapier3d-compat 0.21.0, troika-three-text 0.54.0, @tweenjs/tween.js 25.0.0, three-mesh-bvh 0.10.1, postprocessing 6.39.6, three.quarks 0.18.0, @google/genai 3.12.0 and @vercel/og 1.4.0.
+- Pinned Vite 8.4.4, TypeScript 7.1.2, Vitest 5.1.2, happy-dom 21.0.4, @biomejs/biome 2.6.11, @types/node 26.6.12 and Vercel CLI 69.5.1. Tested on Node 24.18.0, npm 11.16.0 and Git LFS 3.8.1.
+- Viewer uses emissive intensity for standard GLB materials named Crack or Halo, or numeric `crackLevel` / `haloIntensity` extras. CSP allows WebAssembly for Meshopt and blob images for embedded textures. Existing untracked `art/ref/` left for the art lane.
+- Next is P01. Verify remote privacy before pushing and check credentials by presence only.
+
+### 2026-12-20 · Supabase connection verified · Codex orchestration
+- The plugin now lists the exact Supernerd dashboard project as `ACTIVE_HEALTHY` in Mumbai. Read-only inspection succeeded with zero tables in `public`. No database changes or write tests.
+- Marked the P01 plugin check complete. P00 remains next.
+
+### 2026-12-20 · Supabase connection check · Codex orchestration
+- Confirmed the second connection named `supernerd` has database scopes. The active plugin returned permission denied for the dashboard project reference. Database access and region remain unverified.
+- Verified the Vercel Site URL and three return URLs in the Supabase dashboard. No remote changes. P00 remains next.
+
+### 2026-12-20 · OAuth handoff audit · Codex orchestration
+- Expanded the P01 checklist in `plan-phases.md` with Google web client, scopes, callback, provider switches and return URLs. P15 checks the preview session and handle. Owner-reported setup still needs verification.
+- The Supabase plugin still does not list Supernerd. No account changes. Next: P00.
+
+### 2026-12-20 · Owner-approved setup documentation · Codex orchestration
+- Updated `architecture.md` (D21–D22), `plan-phases.md` and this board for one Supabase project, the private key handoff and promotional credit checks.
+- Verified Supernerd's ₹750 monthly cap in AI Studio. Checked the docs for outdated two-project and prepayment instructions. No Gemini request, credential changes or local env creation.
+- Next: P00 in a new session. P01 verifies wiring. P05 verifies promotional credit usage before batching.
+
+### 2026-12-20 · Gemini Prepay active · Codex orchestration
+- Verified eligible promotional credits, a positive prepaid balance and auto-reload off. No project spend cap was set. Shared billing can draw on prepaid funds after eligible credits run out. No billing settings changed or model requests made.
+- Next: P00. Actual credit deduction remains untested.
+
+### 2026-12-20 · Gemini billing review · Codex orchestration
+- Verified the Supernerd AI Studio project is on Free tier. Google Developer Program Cloud credits are eligible for Gemini with an active Prepay balance on the matching billing account. Confirm the local minimum in AI Studio before funding.
+- No credit claims, billing changes, purchases or API calls. P00 remains next.
+
+### 2026-12-20 · Account setup update · Codex orchestration
+- Owner reports account prep complete except the Gemini API key. Sign-in and deployment wiring have not been tested. The plugin still does not list Supernerd.
+- No credentials or remote settings changed. P00 remains next and needs no Gemini key.
+
+### 2026-12-20 · Single Supabase project · Codex orchestration
+- Owner confirmed one shared Supabase project. The architecture and phase documents still describe separate dev and prod projects. Follow the owner decision in Status.
+- Plugin access to Supernerd is still unverified. No remote settings changed. P00 remains next.
+
+### 2026-12-20 · Account preparation · Codex orchestration
+- Owner reported GitHub repo `supernerd`, Vercel URL https://supernerd-alpha.vercel.app and Supabase `supernerd`. Dev/prod split and deployment wiring unverified.
+- Supabase plugin installed but the current connection cannot see Supernerd. Authorize the correct organization and verify project access. Google sign-in configuration and testing remain pending.
+- No service settings changed. P00 remains next, followed by P01.
+
+### 2026-12-20 · Revised docs and concept review · Codex
+- Read the updated decisions, phase dependencies and both gate and hall concepts. No build phase started.
+- Follow-ups: For P23★, draw biases that E1–E7 can support and preserve Candela's hint when skipping the gates. Measure debate cost separately from the full run. P26 still says the boss walks in, while GD-14 and P11 specify re-forming from stone dust.
+- Next: P00 (Codex). P02 (Claude Code) can proceed in parallel.
+
+### 2026-12-20 · Codex review applied + owner decisions · Claude Code (architect)
+- Done: checked Codex's pre-build review. **All 7 findings were valid**, and the docs are fixed:
+  1. **Scoring loophole:** an ego floor of 15 until a rotating callout (GD-10, D19).
+  2. **Randomisation:** topics guarantee 2 *different* rotating-bias chances, including Candela's hinted one (GD-9, GD-7).
+  3. **The boss can't move:** he stays **seated all game**, with a minimal rig (one arm, the hand, the head), telekinesis for everything else, and he re-forms from stone dust on his return (GD-8, GD-12–14, A5.6, A12, D11 revised).
+  4. **Cost:** ~32 calls per full run, ~$0.20 text and ~$0.37 with voice (A18); measured in P23★.
+  5. **Storage:** ≤ 60k chunks, measured with indexes, 512-dim fallback (A8.5, P04, P05).
+  6. **Cross-mode evidence:** the judge gets an unfiltered verification set; the boss stays mode-filtered (A1.3, A7.1).
+  7. **Playtest cards:** the S1–S4 Easy cards moved into P19a.
+- **The phase plan is restructured (D20):** P23★ is now an **early playtest on greybox** (placeholder boss, E1–E7, real AI and scoring) *before* the gates and the final art. P07b, P08, P09a/b and P11 are gated on its sign-off. Easy content is split into P19a/b/c. P07a now includes a placeholder boss with the real morph and uniform interface.
+- Owner decisions:
+  - Audience: **no age gate** in v1 (GD-3, D18).
+  - A rotating callout is **mandatory to win in v1**; revisit after real players.
+  - Seated boss approved.
+- **Risk accepted by the owner:** the Gemini API terms (effective 2026-03-23) require users to be 18+ and bar services likely accessed by under-18s. A possible consequence is key or billing suspension. Recorded in A20.
+- Also: the concept images were copied to `art/ref/concept_01_gate.webp` and `concept_02_hall.webp` (Codex asked for them).
+- Next: **P00** (Codex). P02 (Claude Code) in parallel.
+
+### 2026-12-20 · Pre-build document review · Codex
+- Done: Reviewed the design, architecture and phase plan at the owner's request. Only this progress file changed. No phase started or design changes approved.
+- Checks: GD-10 allows 90 base damage + 10 core damage without a rotating callout. With R1/R2/R3 active, E1–E5 satisfy the two-topic rule via R2 alone, so a hint for R1 or R3 can miss every topic.
+- Owner follow-up: Clarify intended ages before committing to Gemini. [Google's API terms](https://ai.google.dev/gemini-api/terms#age-requirements) restrict apps directed at or likely to be accessed by under-18s.
+- Engineering follow-ups: Reconcile GD-4 with A7.1 on player citations, protect curated references from changed text at the same ordinal, and measure model calls and indexed storage early. Plan boss movement before P08 and real Easy cards before P23 (currently P21 in wave 7).
+- Next: P00 (Codex) and P02 (Claude Code). Review findings do not block scaffolding.
+
+### 2026-12-20 · Owner decisions on the open questions · Claude Code (architect)
+- Decisions (owner):
+  - **No spoiler warnings** (GD-3, D17).
+  - Freeing the Sage = a light shot behind the doors.
+  - **The player takes the throne in proper 3D**, and winners return seated on it (GD-13 beat 8, GD-14, A5.1 `ON_THRONE`).
+  - Daily budget $3. Git LFS. Supabase in Mumbai.
+  - **Open source first** for physics, controllers and VFX (A1.9, A4.1, D16).
+- Doc changes:
+  - GSAP replaced by AnimationMixer + tween.js.
+  - Added Rapier `KinematicCharacterController`, three-mesh-bvh, postprocessing and three.quarks.
+  - Avatar gets `sit` and `seated_idle` clips; greybox gets `anchor_throne_seat`.
+  - P12, P24, P26 and P29 updated.
+- Still open: STT default `en-IN` (in use).
+- Next: P00 and P02.
+
+### 2026-12-20 · Design lock + docs · Claude Code (architect)
+- Done:
+  - Every design decision locked with the owner, including the boss bible.
+  - Wrote `game-design.md`, `architecture.md`, `plan-phases.md`, `AGENTS.md` and this file.
+- Decisions:
+  - Desktop browser, three.js, third person.
+  - Voice-first with engraved text and a typing fallback, built text-first.
+  - Three modes: Easy is the MCU (movies + live-action series), Normal adds the Fox X-Men and FF films, Hard adds the comics. All open from the start. Super Nerd for every mode; Hard adds the Ultimate badge.
+  - Gatekeepers Lauda, Tersa, Candela.
+  - PG-13.
+  - Mjolnir and Stormbreaker sealed under glass.
+  - Astra designs the finale action.
+- Deviations: embeddings switched from "Ollama locally" to **gemini-embedding-001**, because runtime queries need the same model (A19 D7).
+- Open, with defaults in use: GD-16 and A21 (resolved in the entry above).
+- Also changed: `idleCompaction` set to false in `~/.claude/settings.json` (the session had been compacted on resume after an idle gap).
+- Next: P00 (Codex) and P02 (Claude Code) in parallel. Then P06 once P00 is done.
+
+### 2026-12-19 · Library groundwork · Claude Code
+- Done:
+  - Downloaded both Fandom dumps and checked them (no DOCTYPE/ENTITY, CRC OK).
+  - Wrote stdlib parsers producing `marvel.db` and `mcu.db`.
+  - Fixed reality naming (`616` → `Earth-616`) and redirect-link resolution.
+  - Wrote `topup.py` and applied the MCU patch (Doomsday content now in).
+- Files: `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`.
+- Checks:
+  - The 0-remaining-redirect check passed.
+  - Spot checks (Steve Rogers 616 = 5,701 appearances; Avengers Vol 1 4 parses) passed.
+  - Run times: ~45 s for marvel.db, ~6 s for mcu.db.
+- Follow-ups (now P02–P05): Fox films, entities and aliases, disambiguation pages, chunking, embeddings. The comics top-up goes just before launch (P30).

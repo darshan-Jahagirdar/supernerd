@@ -1,0 +1,36 @@
+{
+  "name": "supernerd",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src api shared vite.config.ts",
+    "test": "vitest run",
+    "content:check": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@google/genai": "3.12.0",
+    "@tweenjs/tween.js": "25.0.0",
+    "@vercel/og": "1.4.0",
+    "postprocessing": "6.39.6",
+    "three": "0.187.0",
+    "three-mesh-bvh": "0.10.1",
+    "three.quarks": "0.18.0",
+    "troika-three-text": "0.54.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "happy-dom": "21.0.4",
+    "typescript": "7.1.2",
+    "vercel": "69.5.1",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

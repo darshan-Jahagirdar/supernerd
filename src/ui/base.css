@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  color: #f9edda;
+  background: #080e1b;
+  font: 16px/1.5 system-ui, sans-serif;
+  --gold: #edc385;
+}
+body, h1, p { margin: 0; }
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 4vw;
+}
+header h1 {
+  font: bold 1.1rem Georgia, serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+header h1::before { content: '✦'; color: var(--gold); margin-right: .65em; }
+a { color: var(--gold); text-decoration: none; font-size: .95rem; }
+a:hover { text-decoration: underline; text-underline-offset: .35em; }
+canvas { display: block; width: 100%; height: 100dvh; }
+canvas + p {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  pointer-events: none;
+  text-align: center;
+  color: var(--gold);
+}
+.library {
+  display: grid;
+  min-height: 100dvh;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: radial-gradient(ellipse at center, #1c2d47, transparent 68%);
+}
+.library svg { color: var(--gold); }
+.library h1 { font: normal clamp(2rem, 6vw, 5rem) Georgia, serif; }
+.library p { color: #bfcbe0; }
+aside {
+  position: fixed;
+  top: 5.5rem;
+  right: 2vw;
+  width: min(18rem, 86vw);
+  max-height: calc(100dvh - 10rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  background: #0c1525ed;
+  border: 1px solid #34425a;
+  border-radius: .5rem;
+  font-size: .9rem;
+  accent-color: var(--gold);
+}
+aside h2 { margin: 1rem 0 .25rem; font-size: .95rem; color: var(--gold); }
+aside output { font: .8rem monospace; }
+aside label, aside input { display: block; width: 100%; }
+aside button { padding: .4rem .6rem; margin: .3rem .35rem .3rem 0; cursor: pointer; }
+aside button[aria-pressed=true] { background: var(--gold); color: #121929; }

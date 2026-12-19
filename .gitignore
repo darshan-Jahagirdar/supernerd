@@ -1,0 +1,9 @@
+data/
+node_modules/
+dist/
+.env*
+!/.env.example
+.vercel/
+*.blend1
+.DS_Store
+__pycache__/

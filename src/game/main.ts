@@ -1,0 +1,115 @@
+import * as THREE from 'three';
+import { safeText } from '../ui/safeText';
+
+function preview(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+  camera.position.set(0, 0.65, 6.5);
+  camera.lookAt(0, 0, 0);
+  scene.fog = new THREE.FogExp2(0x111d35, 0.055);
+  const brass = new THREE.MeshStandardMaterial({
+    color: 0xffc36e,
+    metalness: 0.55,
+    roughness: 0.3,
+  });
+  const slate = new THREE.MeshStandardMaterial({ color: 0x243552, flatShading: true });
+  const glow = new THREE.MeshBasicMaterial({ color: 0xffd693 });
+  const key = new THREE.DirectionalLight(0xffe2b2, 3.5);
+  key.position.set(4, 6, 2);
+  const rim = new THREE.DirectionalLight(0x70adff, 4);
+  rim.position.set(-3, 2, -3);
+  scene.add(key, rim);
+
+  const crystal = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.77),
+    new THREE.MeshStandardMaterial({ color: 0xff982d, emissive: 0x6b2809, flatShading: true }),
+  );
+  crystal.scale.y = 1.45;
+  crystal.add(
+    new THREE.LineSegments(
+      new THREE.EdgesGeometry(crystal.geometry),
+      new THREE.LineBasicMaterial({ color: 0xffde9b }),
+    ),
+  );
+  scene.add(crystal);
+
+  const orbits = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    const radius = 1.35 + i * 0.17;
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(radius, i === 1 ? 0.023 : 0.012, 8, 128),
+      brass,
+    );
+    ring.rotation.set([0, 1.2, -0.6][i], [0, 0, 1.25][i], 0.45 * i);
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.055), glow);
+    bead.position.x = radius;
+    ring.add(bead);
+    orbits.add(ring);
+  }
+  scene.add(orbits);
+  for (let i = 0; i < 4; i++) {
+    const r = 0.95 + i * 0.48;
+    const step = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.17, 32), slate);
+    step.position.y = -1.89 - i * 0.17;
+    const edge = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 6, 64), brass);
+    edge.rotation.x = Math.PI / 2;
+    edge.position.y = 0.08;
+    step.add(edge);
+    scene.add(step);
+  }
+  const stars = new THREE.BufferGeometry();
+  stars.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(
+      Array.from({ length: 1800 }, () => (Math.random() - 0.5) * 24),
+      3,
+    ),
+  );
+  const dust = new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xffdb99, size: 0.026 }));
+  dust.position.z = -9;
+  scene.add(dust);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  return (seconds: number) => {
+    const t = reduced.matches ? 0 : seconds;
+    crystal.rotation.y = 0.4 + t * 0.35;
+    crystal.position.y = Math.sin(t * 1.3) * 0.08;
+    orbits.rotation.z = t * 0.1;
+    dust.rotation.y = t * 0.012;
+  };
+}
+
+async function start(canvas: HTMLCanvasElement, status: Element) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x080e1b);
+  scene.add(new THREE.HemisphereLight(0xfff4df, 0x8ba5cf, 1.4));
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 100);
+  function resize() {
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const path = new URLSearchParams(location.search).get('viewer');
+  if (import.meta.env.DEV && path !== null) {
+    const { viewAsset } = await import('./viewer');
+    await viewAsset(path, renderer, scene, camera);
+  } else {
+    const update = preview(scene, camera);
+    renderer.setAnimationLoop((time) => {
+      update(time / 1000);
+      renderer.render(scene, camera);
+    });
+  }
+  safeText(status, '');
+}
+
+const canvas = document.querySelector('canvas');
+const status = document.querySelector('#status');
+if (canvas && status) {
+  start(canvas, status).catch(() => {
+    safeText(status, 'Unable to load the scene. Check WebGL 2 and the local GLB path.');
+  });
+}
