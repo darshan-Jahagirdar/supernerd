@@ -92,6 +92,12 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ## Log
 
+### 2026-12-20 · Git setup + P00 merge · Claude Code (architect)
+- Done: committed the `art/ref/` concept images and added the branch-push and merge rule to `AGENTS.md` and `plan-phases.md` (step 6). Connected `origin`, rebased P00 onto GitHub's initial README commit, pushed `phase/P00-repo-and-scaffold`, then fast-forwarded `main` and pushed it (owner OK).
+- Checks: the build passes after the rebase, and GitHub's status for `main` shows Vercel = success.
+- Decisions: the repo stays **public** (owner, 2026-12-20). No secrets or `data/` are tracked.
+- Next: P01. P02 and P06 can run in parallel, each on its own branch off `main`.
+
 ### 2026-12-20 · P00 · Codex
 - Built the two Vite pages, Three.js placeholder, dev-only `/?viewer=/path.glb`, shared health schema, API, headers and tested `safeText()`. Initialized Git and local LFS for Blender files. Included all five documents and four existing pipeline scripts.
 - Checks passed for build, strict typecheck, Vitest (1/1), lint and the content stub. Vite warned about the 544.39 kB game bundle (134.88 kB gzip). Viewer code excluded from production.
