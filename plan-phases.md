@@ -13,7 +13,10 @@
 3. **Build only** what your phase says. Anything else you notice goes in the progress log as a follow-up.
 4. **Check** every item under "Done when". If something can't be met, say so in the log; never claim it.
 5. **Log:** update `progress.md` (the phase board and a new log entry from its template).
-6. **Git:** work on branch `phase/Pxx-<slug>`. Commit at the end of the phase. Merging to `main` waits for the owner's OK.
+6. **Git:**
+   - Start from the latest `main` (`git switch main && git pull`, then `git switch -c phase/Pxx-<slug>`).
+   - Commit at the end of the phase, then **push the branch**: `git push -u origin phase/Pxx-<slug>`. Vercel builds a preview for it.
+   - **Never push or merge to `main` yourself.** The owner checks the preview and the log, then says "merge Pxx". Only then is the branch merged into `main` and pushed, which deploys production.
 
 **If a phase turns out bigger than it looks** (you need sections it doesn't list, or more than ~12 files are changing):
 - Stop at a clean, working point and commit.
