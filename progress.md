@@ -9,7 +9,7 @@
 - **Blockers:** none.
 - **Key handoff:** Ignored root `.env` ready, owner notified. Enter the replacement Gemini key privately. Verify presence and deployment wiring in P01. Google OAuth and URLs configured per owner.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. First deduction check in P05.
-- **Git:** Local repository initialized on `phase/P00-repo-and-scaffold`. No remote, push or merge yet.
+- **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
 
 ## Phase board
 `todo` · `doing` · `done` · `blocked`
