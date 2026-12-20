@@ -6,6 +6,8 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import basisJS from 'three/addons/libs/basis/basis_transcoder.js?url';
 import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url';
 import { safeText } from '../ui/safeText';
+import { bindBossMaterials } from './bossMaterials';
+import { viewerWalk } from './viewerWalk';
 
 function slider(
   panel: HTMLElement,
@@ -35,8 +37,8 @@ function slider(
 function materialControls(panel: HTMLElement, material: THREE.Material) {
   const name = material.name || 'Material';
   for (const key of ['crackLevel', 'haloIntensity']) {
-    const max = key === 'crackLevel' ? 1 : 5;
     const uniform = material instanceof THREE.ShaderMaterial && material.uniforms[key];
+    const max = key === 'crackLevel' ? (uniform ? 4 : 1) : 5;
     if (uniform && typeof uniform.value === 'number') {
       slider(panel, `${name} / ${key}`, uniform.value, max, (v) => {
         uniform.value = v;
@@ -116,13 +118,24 @@ export async function viewAsset(
     ktx2.dispose(),
   );
   const model = new THREE.Group();
+  const world = assets.find(({ scene }) => scene.getObjectByName('anchor_spawn'))?.scene;
+  const mount = world?.getObjectByName('anchor_boss');
+  const walk =
+    world &&
+    mount &&
+    assets.every(({ scene }) => scene === world || scene.getObjectByName('sn_boss_body'));
   let offset = 0;
   for (const asset of assets) {
+    bindBossMaterials(asset.scene);
+    if (walk && asset.scene !== world) {
+      mount.add(asset.scene);
+      continue;
+    }
     // Repeated viewer parameters create a comparison at equal display heights.
     // Keep the authored root, scale, animation targets and anchors intact.
     const slot = new THREE.Group();
     slot.add(asset.scene);
-    if (assets.length > 1) {
+    if (!walk && assets.length > 1) {
       const box = new THREE.Box3().setFromObject(slot);
       const size = box.getSize(new THREE.Vector3());
       const height = size.y || size.x || 1;
@@ -163,11 +176,18 @@ export async function viewAsset(
   renderer.domElement.setAttribute('aria-label', 'GLB preview. Drag to orbit and scroll to zoom.');
 
   const panel = document.createElement('aside');
-  if (assets.length > 1) panel.className = 'comparison';
+  if (!walk && assets.length > 1) panel.className = 'comparison';
   const stats = document.createElement('output');
   const title = document.createElement('h2');
   safeText(title, urls.map((url) => url.pathname.split('/').pop()).join(' · ') || 'Asset');
   panel.append(stats, title);
+  let updateWalk: ((dt: number) => void) | undefined;
+  if (walk) {
+    controls.dispose();
+    scene.background = new THREE.Color(0x738499);
+    scene.fog = new THREE.Fog(0x738499, 22, 68);
+    updateWalk = viewerWalk(world, camera, renderer.domElement, panel);
+  }
   const mixers = assets.map((asset) => clipControls(panel, asset.scene, asset.animations));
   const materials = new Set<THREE.Material>();
   model.traverse((object) => {
@@ -181,7 +201,15 @@ export async function viewAsset(
       return;
     const weights = object.morphTargetInfluences;
     const names = Object.keys(object.morphTargetDictionary ?? {});
+    const lids = object.name === 'sn_boss_face' && object.morphTargetDictionary;
+    if (weights && lids) {
+      slider(panel, 'Eyelids · closed → open → wide', 0, 2, (v) => {
+        weights[lids.open] = 1 - Math.abs(v - 1);
+        weights[lids.wide] = Math.max(0, v - 1);
+      });
+    }
     weights?.forEach((weight, index) => {
+      if (lids && (index === lids.open || index === lids.wide)) return;
       const name =
         names.find((n) => object.morphTargetDictionary?.[n] === index) ?? `Morph ${index + 1}`;
       slider(panel, `${object.name || 'Mesh'} / ${name}`, weight, 1, (v) => {
@@ -197,7 +225,9 @@ export async function viewAsset(
   let start = previous;
   let frames = 0;
   renderer.setAnimationLoop((now) => {
-    for (const mixer of mixers) mixer.update(Math.max(0, (now - previous) / 1000));
+    const dt = Math.max(0, (now - previous) / 1000);
+    updateWalk?.(dt);
+    for (const mixer of mixers) mixer.update(dt);
     previous = now;
     renderer.render(scene, camera);
     frames++;

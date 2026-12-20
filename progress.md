@@ -3,10 +3,10 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P06 complete. P07a awaits owner approval to start. P15 remains independent.
+- **Next phase** — P07a complete on `phase/P07a-greybox`, pending owner review and merge approval. P10 is next in the art lane. P15 remains independent.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers:** None for the P06 merge. The output licensing caveat remains documented below.
+- **Blockers** — None for P07a. The P06 licensing caveat remains documented below.
 - **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
@@ -25,7 +25,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | done | 2026-12-20 |
 | P06 | Art pipeline test | Astra | done | 2026-12-20 |
-| P07a | Environment greybox | Astra | todo | |
+| P07a | Environment greybox | Astra | done | 2026-12-20 |
 | P07b | Environment final art | Astra | todo | |
 | P08 | God of Comics statue | Astra | todo | |
 | P09a | Souvenirs batch 1 + relics | Astra | todo | |
@@ -95,6 +95,30 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P07a · Astra
+- Built on `origin/main` at `912efa7`. Original Blender geometry in `art/greybox/greybox.blend` and `art/placeholder/placeholder.blend` (LFS). No external assets, production scene or locked document changes.
+- **Walk PASS.** In the dev viewer, walked from the bridge through both sliding door leaves, down the aisle between the 16 mounts and two glass cases, and up four steps. The gate, hall entry and throne triggers fired in order. The seated boss stopped the camera at Z ≈ −21 m. `col_boss` applies only while occupied.
+- **Controls PASS.** Checked the closed default, partial opening, open and wide eyes, independent smirk, halo off through bright and progressive cracks at 0, 1, 2, 3 and 4. Each consecutive level changed the rendered face or chest. The viewer binds the GLB material extras to real shader uniforms via `bindBossMaterials` in `src/game/bossMaterials.ts`. Vertex red sets the placeholder crack growth threshold.
+- **Statue handoff.** P07a establishes `sn_boss_body`, `sn_boss_head`, `sn_boss_face`, `sn_boss_halo` and `sn_boss_cracks` for the final swap. On `sn_boss_face`, weights for `open`, `wide`, `smirk` start at zero. The eyelid slider blends closed → open → wide over 0 → 1 → 2. Materials `Halo` and `Cracks` expose `haloIntensity` and `crackLevel`. Mount the statue at `anchor_boss` facing +Z. The player seat is at (0, 1.32, −23.62) m.
+- **Performance PASS.** Owner-authorized local headless Chrome 159, Apple M5 Metal, High, antialiasing, 1280×720 CSS and 1920×1080 buffer. Combined scene after warm-up, 601 frame intervals in 10.0163 s at the bridge (37 calls) and 601 in 10.0162 s at the throne (13 calls). Both p95 16.8 ms. File counts include the hidden trigger and collider boxes.
+
+  | GLB | Triangles | Bytes | MB | Combined viewer fps |
+  |---|---:|---:|---:|---:|
+  | `public/assets/world/greybox.glb` | 25,164 | 631,948 | 0.632 | 60.0 |
+  | `public/assets/boss/placeholder.glb` | 3,758 | 66,232 | 0.066 | 60.0 |
+  | Total | 28,922 | 698,180 | 0.698 | 60.0 |
+
+- **Anchor inventory (30)** in metres, +Y up, walk toward −Z.
+  - Route and seating — `anchor_spawn`, `anchor_boss`, `anchor_throne_seat`.
+  - Façade — `anchor_face_lauda`, `anchor_face_tersa`, `anchor_face_candela`.
+  - Engraving — `anchor_engrave_lauda`, `anchor_engrave_tersa`, `anchor_engrave_candela`, `anchor_engrave_gate`, `anchor_engrave_hall`, `anchor_engrave_throne`. Local +Z points away from each surface. Extras give width and height.
+  - Mounts in GD-11 order — `anchor_souvenir_01`, `anchor_souvenir_02`, `anchor_souvenir_03`, `anchor_souvenir_04`, `anchor_souvenir_05`, `anchor_souvenir_06`, `anchor_souvenir_07`, `anchor_souvenir_08`, `anchor_souvenir_09`, `anchor_souvenir_10`, `anchor_souvenir_11`, `anchor_souvenir_12`, `anchor_souvenir_13`, `anchor_souvenir_14`, `anchor_souvenir_15`, `anchor_souvenir_16`. S10 faces the wall, S13 has a shrine and S16 sits in the corner.
+  - Pedestals — `anchor_relic_mjolnir`, `anchor_relic_stormbreaker`.
+- **Trigger inventory (3)** — `trig_gate` (Z 10 to 16), `trig_hall_entry` (Z 3 to 7), `trig_throne` (Z −18 to −14).
+- **Colliders (29)** — `col_bridge`, `col_bridge_end`, `col_rail_left`, `col_rail_right`, `col_threshold`, `col_gate_left`, `col_gate_right`, `col_buttress_left`, `col_buttress_right`, `col_door_left`, `col_door_right`, `col_hall`, `col_wall_left`, `col_wall_right`, `col_apse`, `col_shelf_left`, `col_shelf_right`, `col_shrine`, `col_corner`, `col_mjolnir`, `col_stormbreaker`, `col_step_1`, `col_step_2`, `col_step_3`, `col_step_4`, `col_pillar_left`, `col_pillar_right`, `col_throne`, `col_boss`.
+- **Delivery PASS.** Reopened both sources, checked applied mesh transforms and metric scale. Re-exported with +Y up, extras, active vertex colors and shape keys. `node art/pack.mjs input.glb output.glb` reproduced both deliveries byte for byte. Meshopt on both, ETC1S trim sheet and packed Cycles UV2 lightmap on the architecture. Typecheck, lint, 5 tests and build passed with the existing >500 kB bundle warning.
+- Review after `npm run dev` at `/?viewer=/assets/world/greybox.glb&viewer=/assets/boss/placeholder.glb`. WASD walks, left Shift speeds up and dragging looks around. Bridge and Throne jump to inspection views. Next is owner review before merge. Final art remains gated on P23★.
 
 ### 2026-12-20 · P06 merge approval · Astra
 - The owner approved merging P06 after reviewing the output licensing caveat. An explicit licence for the landmark output remains unverified. The approval lifts the merge hold.
