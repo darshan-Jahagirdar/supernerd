@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P16 is complete on `phase/P16-run-engine` and awaits owner review. P17a follows its merge in the server lane. P10 is next in the art lane.
+- **Next phase** — The owner approved merging P16. P17a is next in the server lane. P10 is next in the art lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -96,6 +96,9 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P16 merge approval · Codex
+- The owner approved merging `phase/P16-run-engine` into `main`. Verified a clean fast-forward from `a4c1c6f` with the tested P16 implementation at `67a68fa`. No new phase started.
 
 ### 2026-12-20 · P16 · Codex
 - Built from `origin/main` at `a4c1c6f`. Added four authenticated `api/run` routes, `server/run`, `server/db/runs.ts`, mock Judge and Persona implementations in `server/ai`, `shared/content-schema.ts`, fixtures and `server/content`. No model calls or charges.
