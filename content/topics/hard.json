@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H11",
+    "question": "Was Thanos right in the comic?",
+    "stance": "Yes.",
+    "rationale": "The Gauntlet gave him power.",
+    "bestCase": {
+      "boss": "The Gauntlet gave him power.",
+      "player": "Consider what the Surfer sensed."
+    },
+    "evidence": {
+      "hard": {
+        "boss": [
+          "a9fc1ace0e8664ad474b712fa56e01895cb6cd01"
+        ],
+        "player": [
+          "a9fc1ace0e8664ad474b712fa56e01895cb6cd01"
+        ]
+      }
+    },
+    "biases": [
+      "R12",
+      "R2"
+    ],
+    "strong": [
+      "Consider what the Surfer sensed."
+    ],
+    "dumb": [
+      "Yes."
+    ]
+  }
+]

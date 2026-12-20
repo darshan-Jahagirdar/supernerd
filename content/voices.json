@@ -1,0 +1,18 @@
+{
+  "boss": {
+    "voice": "mock",
+    "style": "Imperious"
+  },
+  "lauda": {
+    "voice": "mock",
+    "style": "Sly"
+  },
+  "tersa": {
+    "voice": "mock",
+    "style": "Precise"
+  },
+  "candela": {
+    "voice": "mock",
+    "style": "Warm"
+  }
+}

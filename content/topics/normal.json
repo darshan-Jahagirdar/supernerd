@@ -1,0 +1,39 @@
+[
+  {
+    "id": "N1",
+    "question": "Whose dream should prevail?",
+    "stance": "Magneto’s.",
+    "rationale": "Mutants need protection.",
+    "bestCase": {
+      "boss": "Mutants need protection.",
+      "player": "His machine endangered others."
+    },
+    "evidence": {
+      "normal": {
+        "boss": [
+          "ed6223e6c6b76a6a76f34b5738c1eeb45f3c8872"
+        ],
+        "player": [
+          "ed6223e6c6b76a6a76f34b5738c1eeb45f3c8872"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "ed6223e6c6b76a6a76f34b5738c1eeb45f3c8872"
+        ],
+        "player": [
+          "ed6223e6c6b76a6a76f34b5738c1eeb45f3c8872"
+        ]
+      }
+    },
+    "biases": [
+      "R9"
+    ],
+    "strong": [
+      "His machine endangered others."
+    ],
+    "dumb": [
+      "Magneto’s."
+    ]
+  }
+]

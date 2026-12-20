@@ -1,0 +1,62 @@
+{
+  "easy": [
+    {
+      "id": "trick",
+      "claims": [
+        {
+          "text": "Rogers carries a shield.",
+          "fake": false
+        },
+        {
+          "text": "Loki carries a scepter.",
+          "fake": false
+        },
+        {
+          "text": "Stark wields Mjolnir against Thanos.",
+          "fake": true
+        }
+      ],
+      "why": "Rogers wields the hammer."
+    }
+  ],
+  "normal": [
+    {
+      "id": "trick",
+      "claims": [
+        {
+          "text": "Rogers carries a shield.",
+          "fake": false
+        },
+        {
+          "text": "Loki carries a scepter.",
+          "fake": false
+        },
+        {
+          "text": "Stark wields Mjolnir against Thanos.",
+          "fake": true
+        }
+      ],
+      "why": "Rogers wields the hammer."
+    }
+  ],
+  "hard": [
+    {
+      "id": "trick",
+      "claims": [
+        {
+          "text": "Rogers carries a shield.",
+          "fake": false
+        },
+        {
+          "text": "Loki carries a scepter.",
+          "fake": false
+        },
+        {
+          "text": "Stark wields Mjolnir against Thanos.",
+          "fake": true
+        }
+      ],
+      "why": "Rogers wields the hammer."
+    }
+  ]
+}

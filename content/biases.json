@@ -1,0 +1,203 @@
+{
+  "core": [
+    {
+      "id": "C1",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Flag boy."
+      ],
+      "tells": [
+        "He neglects the shield."
+      ],
+      "criteria": {
+        "easy": "You excuse Stark but condemn Rogers",
+        "normal": "You excuse Stark but condemn Rogers",
+        "hard": "You excuse Stark but condemn Rogers"
+      },
+      "topics": [
+        "E1"
+      ]
+    },
+    {
+      "id": "C2",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Leave the hammer out of it."
+      ],
+      "tells": [
+        "He avoids the glass."
+      ],
+      "criteria": {
+        "easy": "You dodge the question of worthiness",
+        "normal": "You dodge the question of worthiness",
+        "hard": "You dodge the question of worthiness"
+      },
+      "topics": [
+        "E4"
+      ]
+    },
+    {
+      "id": "C3",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Kindness is boring."
+      ],
+      "tells": [
+        "He sneers at kindness."
+      ],
+      "criteria": {
+        "easy": "Tony became great by being kind",
+        "normal": "Tony became great by being kind",
+        "hard": "Tony became great by being kind"
+      },
+      "topics": [
+        "E3",
+        "E6"
+      ]
+    }
+  ],
+  "rotating": [
+    {
+      "id": "R2",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Results first."
+      ],
+      "tells": [
+        "He excuses the cost of victory."
+      ],
+      "criteria": {
+        "easy": "You would reject that cost yourself",
+        "normal": "You would reject that cost yourself",
+        "hard": "You would reject that cost yourself"
+      },
+      "topics": [
+        "E1",
+        "E2",
+        "E9",
+        "H11"
+      ]
+    },
+    {
+      "id": "R4",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Power is all."
+      ],
+      "tells": [
+        "He dismisses the weak."
+      ],
+      "criteria": {
+        "easy": "Rogers was worthy before he had power",
+        "normal": "Rogers was worthy before he had power",
+        "hard": "Rogers was worthy before he had power"
+      },
+      "topics": [
+        "E4"
+      ]
+    },
+    {
+      "id": "R5",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Villains tell the truth."
+      ],
+      "tells": [
+        "He defends even cruel villains."
+      ],
+      "criteria": {
+        "easy": "You defend cruelty only in villains",
+        "normal": "You defend cruelty only in villains",
+        "hard": "You defend cruelty only in villains"
+      },
+      "topics": [
+        "E2"
+      ]
+    },
+    {
+      "id": "R7",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "I prefer the old Tony."
+      ],
+      "tells": [
+        "He dismisses Tony’s sacrifice."
+      ],
+      "criteria": {
+        "easy": "You erase Tony’s growth",
+        "normal": "You erase Tony’s growth",
+        "hard": "You erase Tony’s growth"
+      },
+      "topics": [
+        "E3",
+        "E9"
+      ]
+    },
+    {
+      "id": "R9",
+      "modes": [
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Homo superior."
+      ],
+      "tells": [
+        "He prizes mutant power."
+      ],
+      "criteria": {
+        "normal": "Magneto taught at Xavier’s school",
+        "hard": "Magneto taught at Xavier’s school"
+      },
+      "topics": [
+        "N1"
+      ]
+    },
+    {
+      "id": "R12",
+      "modes": [
+        "hard"
+      ],
+      "leaks": [
+        "Movie tourists!"
+      ],
+      "tells": [
+        "He dismisses films."
+      ],
+      "criteria": {
+        "hard": "You cite films when it suits you"
+      },
+      "topics": [
+        "H11"
+      ]
+    }
+  ]
+}

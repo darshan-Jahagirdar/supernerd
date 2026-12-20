@@ -1,0 +1,32 @@
+{
+  "persona": "A proud collector on a throne.",
+  "voiceGuide": "Clipped and theatrical.",
+  "keyLines": {
+    "rebuttal": "rebuttal",
+    "defeat": "defeat",
+    "dismiss": "dismiss"
+  },
+  "reactions": {
+    "smirk": [
+      "smirk"
+    ],
+    "burst": [
+      "burst"
+    ],
+    "eyes": [
+      "eyes"
+    ],
+    "gloat": [
+      "gloat"
+    ],
+    "sheep": [
+      "sheep"
+    ],
+    "projecting": [
+      "projecting"
+    ]
+  },
+  "fallback": [
+    "rest"
+  ]
+}

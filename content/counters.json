@@ -1,0 +1,218 @@
+{
+  "easy": [
+    {
+      "id": "attack0",
+      "souvenirId": "S1",
+      "question": "Who declined the Accords?",
+      "choices": {
+        "A": "Rogers",
+        "B": "Stark",
+        "C": "Loki",
+        "D": "Thanos"
+      },
+      "correct": "A",
+      "justification": "Rogers declined the Accords but offered help.",
+      "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+    },
+    {
+      "id": "attack1",
+      "souvenirId": "S2",
+      "question": "What mortally wounded Stark?",
+      "choices": {
+        "A": "A spear",
+        "B": "The Stones",
+        "C": "A hammer",
+        "D": "A shield"
+      },
+      "correct": "B",
+      "justification": "Stark was mortally wounded using the Stones.",
+      "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+    },
+    {
+      "id": "attack2",
+      "souvenirId": "S3",
+      "question": "What happened during the Snap?",
+      "choices": {
+        "A": "Time stopped",
+        "B": "A portal opened",
+        "C": "A vehicle crashed",
+        "D": "The dead returned"
+      },
+      "correct": "C",
+      "justification": "A vehicle crashed as people vanished.",
+      "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+    },
+    {
+      "id": "attack3",
+      "souvenirId": "S4",
+      "question": "What could close the portal?",
+      "choices": {
+        "A": "A shield",
+        "B": "A ring",
+        "C": "A bow",
+        "D": "The scepter"
+      },
+      "correct": "D",
+      "justification": "The scepter could close the portal.",
+      "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+    },
+    {
+      "id": "attack4",
+      "souvenirId": "S5",
+      "question": "Which Stone restored Vision?",
+      "choices": {
+        "A": "Time",
+        "B": "Space",
+        "C": "Power",
+        "D": "Soul"
+      },
+      "correct": "A",
+      "justification": "Thanos reversed time to restore the Mind Stone.",
+      "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
+    }
+  ],
+  "normal": [
+    {
+      "id": "attack0",
+      "souvenirId": "S1",
+      "question": "Who declined the Accords?",
+      "choices": {
+        "A": "Rogers",
+        "B": "Stark",
+        "C": "Loki",
+        "D": "Thanos"
+      },
+      "correct": "A",
+      "justification": "Rogers declined the Accords but offered help.",
+      "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+    },
+    {
+      "id": "attack1",
+      "souvenirId": "S2",
+      "question": "What mortally wounded Stark?",
+      "choices": {
+        "A": "A spear",
+        "B": "The Stones",
+        "C": "A hammer",
+        "D": "A shield"
+      },
+      "correct": "B",
+      "justification": "Stark was mortally wounded using the Stones.",
+      "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+    },
+    {
+      "id": "attack2",
+      "souvenirId": "S3",
+      "question": "What happened during the Snap?",
+      "choices": {
+        "A": "Time stopped",
+        "B": "A portal opened",
+        "C": "A vehicle crashed",
+        "D": "The dead returned"
+      },
+      "correct": "C",
+      "justification": "A vehicle crashed as people vanished.",
+      "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+    },
+    {
+      "id": "attack3",
+      "souvenirId": "S4",
+      "question": "What could close the portal?",
+      "choices": {
+        "A": "A shield",
+        "B": "A ring",
+        "C": "A bow",
+        "D": "The scepter"
+      },
+      "correct": "D",
+      "justification": "The scepter could close the portal.",
+      "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+    },
+    {
+      "id": "attack4",
+      "souvenirId": "S5",
+      "question": "Which Stone restored Vision?",
+      "choices": {
+        "A": "Time",
+        "B": "Space",
+        "C": "Power",
+        "D": "Soul"
+      },
+      "correct": "A",
+      "justification": "Thanos reversed time to restore the Mind Stone.",
+      "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
+    }
+  ],
+  "hard": [
+    {
+      "id": "attack0",
+      "souvenirId": "S1",
+      "question": "Who declined the Accords?",
+      "choices": {
+        "A": "Rogers",
+        "B": "Stark",
+        "C": "Loki",
+        "D": "Thanos"
+      },
+      "correct": "A",
+      "justification": "Rogers declined the Accords but offered help.",
+      "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+    },
+    {
+      "id": "attack1",
+      "souvenirId": "S2",
+      "question": "What mortally wounded Stark?",
+      "choices": {
+        "A": "A spear",
+        "B": "The Stones",
+        "C": "A hammer",
+        "D": "A shield"
+      },
+      "correct": "B",
+      "justification": "Stark was mortally wounded using the Stones.",
+      "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+    },
+    {
+      "id": "attack2",
+      "souvenirId": "S3",
+      "question": "What happened during the Snap?",
+      "choices": {
+        "A": "Time stopped",
+        "B": "A portal opened",
+        "C": "A vehicle crashed",
+        "D": "The dead returned"
+      },
+      "correct": "C",
+      "justification": "A vehicle crashed as people vanished.",
+      "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+    },
+    {
+      "id": "attack3",
+      "souvenirId": "S4",
+      "question": "What could close the portal?",
+      "choices": {
+        "A": "A shield",
+        "B": "A ring",
+        "C": "A bow",
+        "D": "The scepter"
+      },
+      "correct": "D",
+      "justification": "The scepter could close the portal.",
+      "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+    },
+    {
+      "id": "attack4",
+      "souvenirId": "S5",
+      "question": "Which Stone restored Vision?",
+      "choices": {
+        "A": "Time",
+        "B": "Space",
+        "C": "Power",
+        "D": "Soul"
+      },
+      "correct": "A",
+      "justification": "Thanos reversed time to restore the Mind Stone.",
+      "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
+    }
+  ]
+}

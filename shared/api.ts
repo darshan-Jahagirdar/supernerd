@@ -62,7 +62,7 @@ export const api = {
       runId,
       stage: id,
       seq: count,
-      input: z.strictObject({ text: id, via: z.enum(['voice', 'typed']) }),
+      input: z.strictObject({ text: z.string(), via: z.enum(['voice', 'typed']) }),
       cardIds: z.array(id).max(4).optional(),
     }),
     response: z.strictObject({
@@ -74,6 +74,7 @@ export const api = {
       citations,
       outcome,
       hint: id.optional(),
+      next: attack.optional(),
     }),
   },
   'POST /api/run/inspect': {

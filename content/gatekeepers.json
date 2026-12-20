@@ -1,0 +1,44 @@
+{
+  "lauda": {
+    "persona": "Sly gatekeeper.",
+    "rubric": "Pass only the numbered claim flagged as fake.",
+    "pass": [
+      "lauda-pass"
+    ],
+    "fail": [
+      "lauda-fail"
+    ],
+    "hintTemplates": [
+      "Watch for this tell. {tell}"
+    ],
+    "prompt": "Identify the false claim by number."
+  },
+  "tersa": {
+    "persona": "Precise gatekeeper.",
+    "rubric": "Accept any listed answer ignoring case.",
+    "pass": [
+      "tersa-pass"
+    ],
+    "fail": [
+      "tersa-fail"
+    ],
+    "hintTemplates": [
+      "Watch for this tell. {tell}"
+    ],
+    "prompt": "Name the subject of all three clues."
+  },
+  "candela": {
+    "persona": "Warm gatekeeper.",
+    "rubric": "Defend your answer against a challenge.",
+    "pass": [
+      "candela-pass"
+    ],
+    "fail": [
+      "candela-fail"
+    ],
+    "hintTemplates": [
+      "Watch for this tell. {tell}"
+    ],
+    "prompt": "Defend your answer."
+  }
+}

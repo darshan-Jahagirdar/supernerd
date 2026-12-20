@@ -1,0 +1,148 @@
+[
+  {
+    "id": "S1",
+    "name": "Captain America’s shield",
+    "anchor": "anchor_souvenir_01",
+    "treatment": "Dusty",
+    "blurb": "Rogers declined the Accords but offered help.",
+    "topics": [
+      "E1",
+      "E4"
+    ],
+    "sealed": false,
+    "cards": {
+      "easy": {
+        "text": "Rogers declined the Accords but offered help.",
+        "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+      },
+      "normal": {
+        "text": "Rogers declined the Accords but offered help.",
+        "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+      },
+      "hard": {
+        "text": "Rogers declined the Accords but offered help.",
+        "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+      }
+    }
+  },
+  {
+    "id": "S2",
+    "name": "Mark I helmet",
+    "anchor": "anchor_souvenir_02",
+    "treatment": "Polished",
+    "blurb": "Stark was mortally wounded using the Stones.",
+    "topics": [
+      "E3"
+    ],
+    "sealed": false,
+    "cards": {
+      "easy": {
+        "text": "Stark was mortally wounded using the Stones.",
+        "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+      },
+      "normal": {
+        "text": "Stark was mortally wounded using the Stones.",
+        "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+      },
+      "hard": {
+        "text": "Stark was mortally wounded using the Stones.",
+        "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+      }
+    }
+  },
+  {
+    "id": "S3",
+    "name": "Infinity Gauntlet",
+    "anchor": "anchor_souvenir_03",
+    "treatment": "Centrepiece",
+    "blurb": "A vehicle crashed as people vanished.",
+    "topics": [
+      "E2"
+    ],
+    "sealed": false,
+    "cards": {
+      "easy": {
+        "text": "A vehicle crashed as people vanished.",
+        "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+      },
+      "normal": {
+        "text": "A vehicle crashed as people vanished.",
+        "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+      },
+      "hard": {
+        "text": "A vehicle crashed as people vanished.",
+        "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+      }
+    }
+  },
+  {
+    "id": "S4",
+    "name": "Loki’s scepter",
+    "anchor": "anchor_souvenir_04",
+    "treatment": "Polished",
+    "blurb": "The scepter could close the portal.",
+    "topics": [
+      "E6"
+    ],
+    "sealed": false,
+    "cards": {
+      "easy": {
+        "text": "The scepter could close the portal.",
+        "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+      },
+      "normal": {
+        "text": "The scepter could close the portal.",
+        "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+      },
+      "hard": {
+        "text": "The scepter could close the portal.",
+        "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+      }
+    }
+  },
+  {
+    "id": "S5",
+    "name": "Eye of Agamotto",
+    "anchor": "anchor_souvenir_05",
+    "treatment": "Neutral",
+    "blurb": "Thanos reversed time to restore the Mind Stone.",
+    "topics": [
+      "E2"
+    ],
+    "sealed": false,
+    "cards": {
+      "easy": {
+        "text": "Thanos reversed time to restore the Mind Stone.",
+        "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
+      },
+      "normal": {
+        "text": "Thanos reversed time to restore the Mind Stone.",
+        "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
+      },
+      "hard": {
+        "text": "Thanos reversed time to restore the Mind Stone.",
+        "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
+      }
+    }
+  },
+  {
+    "id": "Mjolnir",
+    "name": "Mjolnir",
+    "anchor": "anchor_relic_mjolnir",
+    "treatment": "Sealed",
+    "blurb": "Behind glass.",
+    "topics": [],
+    "sealed": true,
+    "line": "Mjolnir"
+  },
+  {
+    "id": "Stormbreaker",
+    "name": "Stormbreaker",
+    "anchor": "anchor_relic_stormbreaker",
+    "treatment": "Sealed",
+    "blurb": "Behind glass.",
+    "topics": [],
+    "sealed": true,
+    "line": "Stormbreaker"
+  }
+]

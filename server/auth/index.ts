@@ -23,19 +23,20 @@ async function verify(request: Request) {
   return z.uuid().parse(user.id);
 }
 
-function json(body: unknown, status = 200) {
+export function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-type Handler = (request: Request, userId: string, me: Me) => Promise<Response>;
+type Handler = (request: Request, userId: string, me: Me, receivedAt: number) => Promise<Response>;
 export function authenticated(handler: Handler) {
   return async (request: Request) => {
     try {
+      const receivedAt = Date.now();
       const userId = await verify(request);
       if (!userId) return json({ error: 'unauthorized' }, 401);
       const me = await takeApiSlot(userId);
       if (!me) return json({ error: 'rate_limit' }, 429);
-      return await handler(request, userId, me);
+      return await handler(request, userId, me, receivedAt);
     } catch {
       return json({ error: 'unavailable' }, 503);
     }

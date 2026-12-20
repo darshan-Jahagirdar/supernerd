@@ -1,0 +1,277 @@
+[
+  {
+    "id": "E1",
+    "question": "Who was right about the Accords?",
+    "stance": "Stark.",
+    "rationale": "Oversight matters.",
+    "bestCase": {
+      "boss": "Oversight matters.",
+      "player": "Rogers still offered to help."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        ],
+        "player": [
+          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        ],
+        "player": [
+          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        ],
+        "player": [
+          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        ]
+      }
+    },
+    "biases": [
+      "C1",
+      "R2"
+    ],
+    "strong": [
+      "Rogers still offered to help."
+    ],
+    "dumb": [
+      "Stark."
+    ]
+  },
+  {
+    "id": "E2",
+    "question": "Was Thanos right?",
+    "stance": "Yes.",
+    "rationale": "He claimed to restore balance.",
+    "bestCase": {
+      "boss": "He claimed to restore balance.",
+      "player": "The Snap put even survivors at risk."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        ],
+        "player": [
+          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        ],
+        "player": [
+          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        ],
+        "player": [
+          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        ]
+      }
+    },
+    "biases": [
+      "R2",
+      "R5"
+    ],
+    "strong": [
+      "The Snap put even survivors at risk."
+    ],
+    "dumb": [
+      "Yes."
+    ]
+  },
+  {
+    "id": "E3",
+    "question": "Was Tony wrong to sacrifice himself?",
+    "stance": "Yes.",
+    "rationale": "He went soft.",
+    "bestCase": {
+      "boss": "He went soft.",
+      "player": "His sacrifice saved others."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        ],
+        "player": [
+          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        ],
+        "player": [
+          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        ],
+        "player": [
+          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        ]
+      }
+    },
+    "biases": [
+      "C3",
+      "R7"
+    ],
+    "strong": [
+      "His sacrifice saved others."
+    ],
+    "dumb": [
+      "Yes."
+    ]
+  },
+  {
+    "id": "E4",
+    "question": "What makes someone worthy?",
+    "stance": "Power alone.",
+    "rationale": "A hammer is a weapon.",
+    "bestCase": {
+      "boss": "A hammer is a weapon.",
+      "player": "Rogers could lift it."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+        ],
+        "player": [
+          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+        ],
+        "player": [
+          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+        ],
+        "player": [
+          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+        ]
+      }
+    },
+    "biases": [
+      "C2",
+      "R4"
+    ],
+    "strong": [
+      "Rogers could lift it."
+    ],
+    "dumb": [
+      "Power alone."
+    ]
+  },
+  {
+    "id": "E6",
+    "question": "Was Loki better as a villain?",
+    "stance": "Of course.",
+    "rationale": "He took control.",
+    "bestCase": {
+      "boss": "He took control.",
+      "player": "His own scepter could close the portal."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        ],
+        "player": [
+          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        ],
+        "player": [
+          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        ],
+        "player": [
+          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        ]
+      }
+    },
+    "biases": [
+      "C3"
+    ],
+    "strong": [
+      "His own scepter could close the portal."
+    ],
+    "dumb": [
+      "Of course."
+    ]
+  },
+  {
+    "id": "E9",
+    "question": "Was Tony responsible for Ultron?",
+    "stance": "No.",
+    "rationale": "He wanted peace.",
+    "bestCase": {
+      "boss": "He wanted peace.",
+      "player": "Good intentions cannot excuse the risk."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+        ],
+        "player": [
+          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+        ],
+        "player": [
+          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+        ],
+        "player": [
+          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+        ]
+      }
+    },
+    "biases": [
+      "R7",
+      "R2"
+    ],
+    "strong": [
+      "Good intentions cannot excuse the risk."
+    ],
+    "dumb": [
+      "No."
+    ]
+  }
+]

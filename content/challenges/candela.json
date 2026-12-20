@@ -1,0 +1,29 @@
+{
+  "easy": [
+    {
+      "id": "mercy",
+      "prompt": "Is mercy a strength?",
+      "pushbacks": [
+        "Even if your enemy strikes again?"
+      ]
+    }
+  ],
+  "normal": [
+    {
+      "id": "mercy",
+      "prompt": "Is mercy a strength?",
+      "pushbacks": [
+        "Even if your enemy strikes again?"
+      ]
+    }
+  ],
+  "hard": [
+    {
+      "id": "mercy",
+      "prompt": "Is mercy a strength?",
+      "pushbacks": [
+        "Even if your enemy strikes again?"
+      ]
+    }
+  ]
+}

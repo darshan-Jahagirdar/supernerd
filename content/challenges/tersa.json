@@ -1,0 +1,44 @@
+{
+  "easy": [
+    {
+      "id": "shield",
+      "clues": [
+        "A soldier",
+        "A shield",
+        "A man out of time"
+      ],
+      "answers": [
+        "Steve Rogers",
+        "Captain America"
+      ]
+    }
+  ],
+  "normal": [
+    {
+      "id": "shield",
+      "clues": [
+        "A soldier",
+        "A shield",
+        "A man out of time"
+      ],
+      "answers": [
+        "Steve Rogers",
+        "Captain America"
+      ]
+    }
+  ],
+  "hard": [
+    {
+      "id": "shield",
+      "clues": [
+        "A soldier",
+        "A shield",
+        "A man out of time"
+      ],
+      "answers": [
+        "Steve Rogers",
+        "Captain America"
+      ]
+    }
+  ]
+}

@@ -5,5 +5,48 @@
     "tts": 30,
     "stt": 15,
     "callsPerMinute": 20
+  },
+  "scoring": {
+    "start": 100,
+    "floor": 15,
+    "evidence": 1.5,
+    "rebuttal": 1,
+    "logic": 0.5,
+    "core": 10,
+    "rotating": 25,
+    "factHeal": 5,
+    "missHeal": 3,
+    "cardEvidence": 2,
+    "cracks": [
+      75,
+      50,
+      25,
+      10
+    ]
+  },
+  "counter": {
+    "seconds": 10,
+    "hits": 3
+  },
+  "tiers": {
+    "judge": {
+      "model": "mock",
+      "inputPerMillion": 0,
+      "outputPerMillion": 0
+    },
+    "persona": {
+      "model": "mock",
+      "inputPerMillion": 0,
+      "outputPerMillion": 0
+    },
+    "embedding": {
+      "model": "mock",
+      "inputPerMillion": 0,
+      "outputPerMillion": 0
+    }
+  },
+  "retrieval": {
+    "vector": 0.7,
+    "text": 0.3
   }
 }

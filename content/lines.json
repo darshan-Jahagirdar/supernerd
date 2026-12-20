@@ -1,0 +1,92 @@
+[
+  {
+    "id": "smirk",
+    "speaker": "boss",
+    "text": "Check your facts."
+  },
+  {
+    "id": "burst",
+    "speaker": "boss",
+    "text": "How dare you!"
+  },
+  {
+    "id": "eyes",
+    "speaker": "boss",
+    "text": "Now you have my attention."
+  },
+  {
+    "id": "gloat",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don’t know me."
+  },
+  {
+    "id": "sheep",
+    "speaker": "boss",
+    "text": "Another sheep."
+  },
+  {
+    "id": "projecting",
+    "speaker": "boss",
+    "text": "Projecting, pilgrim?"
+  },
+  {
+    "id": "rebuttal",
+    "speaker": "boss",
+    "text": "Can you defend that?"
+  },
+  {
+    "id": "defeat",
+    "speaker": "boss",
+    "text": "Then face my collection."
+  },
+  {
+    "id": "dismiss",
+    "speaker": "boss",
+    "text": "Back to the bridge!"
+  },
+  {
+    "id": "rest",
+    "speaker": "boss",
+    "text": "The God of Comics is resting…"
+  },
+  {
+    "id": "lauda-pass",
+    "speaker": "lauda",
+    "text": "You may pass."
+  },
+  {
+    "id": "lauda-fail",
+    "speaker": "lauda",
+    "text": "Try again from the bridge."
+  },
+  {
+    "id": "tersa-pass",
+    "speaker": "tersa",
+    "text": "You may pass."
+  },
+  {
+    "id": "tersa-fail",
+    "speaker": "tersa",
+    "text": "Try again from the bridge."
+  },
+  {
+    "id": "candela-pass",
+    "speaker": "candela",
+    "text": "You may pass."
+  },
+  {
+    "id": "candela-fail",
+    "speaker": "candela",
+    "text": "Try again from the bridge."
+  },
+  {
+    "id": "Mjolnir",
+    "speaker": "candela",
+    "text": "Leave it under glass."
+  },
+  {
+    "id": "Stormbreaker",
+    "speaker": "candela",
+    "text": "Leave it under glass."
+  }
+]

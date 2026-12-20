@@ -34,7 +34,11 @@ export async function consume(userId: string, usage: Usage) {
   );
 }
 
-export async function withTurn<T>(userId: string, runId: string, work: () => Promise<T>) {
+export async function withTurn<T>(
+  userId: string,
+  runId: string,
+  work: (token: string) => Promise<T>,
+) {
   const token = crypto.randomUUID();
   const claimed = await callLimit('sn_claim_turn', {
     p_user: userId,
@@ -43,7 +47,7 @@ export async function withTurn<T>(userId: string, runId: string, work: () => Pro
   });
   if (!z.boolean().parse(claimed)) return { acquired: false } as const;
   try {
-    return { acquired: true, value: await work() } as const;
+    return { acquired: true, value: await work(token) } as const;
   } finally {
     await releaseTurn(userId, runId, token);
   }

@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome lint src api server shared vite.config.ts",
     "test": "vitest run",
-    "content:check": "node -e \"process.exit(0)\""
+    "content:check": "node --env-file-if-exists=.env --import tsx server/content/check.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
@@ -29,6 +29,7 @@
     "@types/node": "26.6.12",
     "@types/three": "0.187.0",
     "happy-dom": "21.0.4",
+    "tsx": "4.21.0",
     "typescript": "7.1.2",
     "vercel": "69.5.1",
     "vite": "8.4.4",

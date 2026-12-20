@@ -3,12 +3,12 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P15 passed live verification and the owner approved merging it. P16 is next in the server lane. P10 is next in the art lane.
+- **Next phase** — P16 is complete on `phase/P16-run-engine` and awaits owner review. P17a follows its merge in the server lane. P10 is next in the art lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers** — None for P15. The P06 licensing caveat remains documented below.
-- **Key handoff** — Scope server credentials separately for each trusted preview. The P15 branch has both public Supabase settings, the service key and daily budget only.
-- **Migrations** — Use `supabase db query --linked -f supabase/migrations/<file>.sql` for each new reviewed file in numeric order. Verify the linked project and existing objects first, test changes in a rollback transaction, verify access after applying, then record the file here. Applied through 101–104 and 201. This workflow has no CLI migration history. Do not mix in `db push`, replay the library files or reset the shared project.
+- **Blockers** — None for P16. The P06 licensing caveat remains documented below.
+- **Key handoff** — P16 uses fixture content, mock tiers and zero cost rates. Scope credentials separately for each trusted preview. The run handlers need the public Supabase settings, service key and daily budget.
+- **Migrations** — Use `supabase db query --linked -f supabase/migrations/<file>.sql` for each new reviewed file in numeric order. Verify the linked project and existing objects first, test changes in a rollback transaction, verify access after applying, then record the file here. Applied through 101–104 and 201–202. This workflow has no CLI migration history. Do not mix in `db push`, replay the library files or reset the shared project.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
 
@@ -37,7 +37,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P13 | Interaction and evidence cards | Codex | todo | |
 | P14 | Engraving, dialogue and reactions | Codex | todo | |
 | P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
-| P16 | Run engine (no AI) | Codex | todo | |
+| P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
 | P17a | Gemini client, retrieval and cost | Codex | todo | |
 | P17b | Judge and persona | Codex | todo | |
 | P18 | Characters content | Claude Code | todo | |
@@ -96,6 +96,15 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P16 · Codex
+- Built from `origin/main` at `a4c1c6f`. Added four authenticated `api/run` routes, `server/run`, `server/db/runs.ts`, mock Judge and Persona implementations in `server/ai`, `shared/content-schema.ts`, fixtures and `server/content`. No model calls or charges.
+- **Scoring and floor PASS.** Core +10 and rotating +25 once each, heals +5/+3, half points, card relevance and exact zero verified. Ten flawless arguments with all three core callouts ended at 15 and lost. One rotating callout removed the floor.
+- **Selection PASS.** 1,000 seeds per mode (3,000 runs). Three eligible rotating biases, five distinct topics, two different active biases linked on separate topics including Candela’s hint. Also tested avoiding the previous two runs when feasible.
+- **Replay, counters and API PASS.** Vitest exercised all four POST handlers with simulated Supabase HTTP. Repeated seq returned the stored response across stages and after elimination. Swaps, consumption, failure recovery, win with two hits, and ejection on hit three including timeout passed.
+- **Persistence PASS.** Rehearsed `202_run_engine.sql` in a rollback transaction, then applied it to Supernerd. Numeric ego preserves half points. Two service-only functions save starts and turns atomically. Post-apply `supabase/tests/run_engine.sql` verified grants, ownership, leases, sequences and rollback. All test users and runs rolled back. Live read-only joins resolved all five fixture card citations.
+- **Content and checks PASS.** All 14 A10 files, reciprocal links, greybox anchors and 9 unique Supabase chunk keys with mode checks passed. Offline warning verified. Typecheck, lint, 42 tests, build and client secret scan passed. Existing 546.58 kB bundle warning remains.
+- **Handoff.** Turn seq and counter attack start at 0. Candela takes a reply and a follow-up. A hall turn opens the debate. Empty text is accepted for misses. Optional `turn.next` delivers the first counter using the existing public attack shape. Counter completion returns the win outcome. See `server/run/api.test.ts` for scripts. P17a follows owner review and merge. No merge to main this session.
 
 ### 2026-12-20 · P15 live verification and merge approval · Codex
 - **Google return and caps PASS.** The owner confirmed the redirect and supplied a signed-in screenshot on the exact P15 preview showing the chosen handle, 3 runs and 10 questions remaining. A fresh PKCE request confirmed Supabase stored that exact return URL.
