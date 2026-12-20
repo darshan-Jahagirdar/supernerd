@@ -3,11 +3,11 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P01 (code lane). P02 (data) and P06 (art) can start in their own sessions.
+- **Next phase:** P01 passed preview checks and awaits owner review before merge. P02 (data) and P06 (art) can start in separate sessions. P15 (code) follows the P01 merge.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers:** none.
-- **Key handoff:** Ignored root `.env` ready, owner notified. Enter the replacement Gemini key privately. Verify presence and deployment wiring in P01. Google OAuth and URLs configured per owner.
+- **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. First deduction check in P05.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
 
@@ -19,7 +19,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | Phase | Name | Owner | Status | Date |
 |---|---|---|---|---|
 | P00 | Repo and scaffold | Codex | done | 2026-12-20 |
-| P01 | Accounts and wiring (plugin verified, OAuth checks and wiring pending) | You + Codex | todo | |
+| P01 | Accounts and wiring | You + Codex | done | 2026-12-20 |
 | P02 | Films and series extraction | Claude Code | todo | |
 | P03 | Entities and aliases | Claude Code | todo | |
 | P04 | Chunker and v1 scope | Claude Code | todo | |
@@ -91,6 +91,17 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P01 · Owner + Codex
+- Done: pinned Supabase JS 2.120.1. Added browser auth only, a stateless service client and a read-only PostgREST schema check. No schema changes, sign-in UI or Gemini calls.
+- Files: `src/auth.ts`, `server/db/service.ts`, their tests, `api/health.ts`, `shared/health.ts`, package files, `tsconfig.json`, `AGENTS.md` and this log.
+- Checks: [P01 preview](https://supernerd-8q9th0on6-darshan-jahagirdars-projects.vercel.app/) at `d6f4ffb` passed both criteria. Game HTML with canvas and library link returned HTTP 200. [Health](https://supernerd-8q9th0on6-darshan-jahagirdars-projects.vercel.app/api/health) returned HTTP 200, `{"ok":true,"db":true}` and `no-store`. Local Vercel passed both after increasing the DB timeout from 5 to 12 seconds. Missing config, bad data and upstream errors return 503.
+- Checks: build, strict typecheck, lint, 5/5 tests and content stub passed. Existing game bundle warning (544.39 kB, 134.88 kB gzip). No server credentials found in the six built assets. Only `.env.example` tracked.
+- Accounts: GitHub confirms public visibility per owner, overriding the private checklist item. P00 is on `origin/main`. Vercel's production alias points to this repo's main commit `e2ce117`. Local, production settings and P01 preview use the same healthy Mumbai Supernerd project (zero public tables). Used its publishable and secret keys under the A16 variable names. Owner chose USD 3/day and entered the Gemini key privately. Presence checked only.
+- OAuth: verified Supernerd Dev → Supernerd Web Dev, External / Testing, one tester, both localhost origins, exact Supabase callback and enabled Google provider. Owner confirmed adding the production origin and `openid`, `userinfo.email`, `userinfo.profile`, both provider exceptions off, production Site URL and production + localhost return roots.
+- Limits: [Supabase Free](https://supabase.com/pricing) allows 500 MB per DB and pauses after one inactive week. A8.5's 350 MB target still fits. [Vercel Hobby with Fluid compute](https://vercel.com/docs/functions/limitations) allows 300 s, 2 GB / 1 vCPU, 250 MB uncompressed Node functions and 4.5 MB requests. No A16 change needed.
+- Decisions / deviations: removed the duplicate all-preview Gemini entry with owner approval. All six settings verified in Production and the P01 branch only. Updated `AGENTS.md` to require explicit permission before Codex uses Computer Use. Production remains on P00 pending owner approval.
+- Next: P02 or P06 separately. For P15, scope the new trusted branch's settings and allowlist its exact preview URL once it exists, then test sign-in.
 
 ### 2026-12-20 · Git setup + P00 merge · Claude Code (architect)
 - Done: committed the `art/ref/` concept images and added the branch-push and merge rule to `AGENTS.md` and `plan-phases.md` (step 6). Connected `origin`, rebased P00 onto GitHub's initial README commit, pushed `phase/P00-repo-and-scaffold`, then fast-forwarded `main` and pushed it (owner OK).
