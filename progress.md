@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P07a complete on `phase/P07a-greybox`, pending owner review and merge approval. P10 is next in the art lane. P15 remains independent.
+- **Next phase** — P07a merged into `main` with owner approval. P10 is next in the art lane. P15 remains independent.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P07a. The P06 licensing caveat remains documented below.
@@ -25,7 +25,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | done | 2026-12-20 |
 | P06 | Art pipeline test | Astra | done | 2026-12-20 |
-| P07a | Environment greybox | Astra | done | 2026-12-20 |
+| P07a | Environment greybox (merged) | Astra | done | 2026-12-20 |
 | P07b | Environment final art | Astra | todo | |
 | P08 | God of Comics statue | Astra | todo | |
 | P09a | Souvenirs batch 1 + relics | Astra | todo | |
@@ -95,6 +95,10 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P07a merge approval · Astra
+- The owner walked the map and approved merging the greybox and placeholder boss at `086449d`. The layout is approved for prototyping. The owner wants a much higher level of visual detail in the final art, using the gate and hall concepts as references.
+- Verified a clean fast-forward from `912efa7`. Final art remains gated on P23★. No new phase started.
 
 ### 2026-12-20 · P07a · Astra
 - Built on `origin/main` at `912efa7`. Original Blender geometry in `art/greybox/greybox.blend` and `art/placeholder/placeholder.blend` (LFS). No external assets, production scene or locked document changes.
