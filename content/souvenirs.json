@@ -7,21 +7,22 @@
     "blurb": "Rogers declined the Accords but offered help.",
     "topics": [
       "E1",
-      "E4"
+      "E4",
+      "E7"
     ],
     "sealed": false,
     "cards": {
       "easy": {
-        "text": "Rogers declined the Accords but offered help.",
-        "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        "text": "An aged Steve Rogers, back from returning the Stones, gave his shield to Sam Wilson at the lake and told him to try it on.",
+        "chunkKey": "d2a11e20b08da6282e0d429b5871664e1c1240df"
       },
       "normal": {
-        "text": "Rogers declined the Accords but offered help.",
-        "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        "text": "An aged Steve Rogers, back from returning the Stones, gave his shield to Sam Wilson at the lake and told him to try it on.",
+        "chunkKey": "d2a11e20b08da6282e0d429b5871664e1c1240df"
       },
       "hard": {
-        "text": "Rogers declined the Accords but offered help.",
-        "chunkKey": "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+        "text": "An aged Steve Rogers, back from returning the Stones, gave his shield to Sam Wilson at the lake and told him to try it on.",
+        "chunkKey": "d2a11e20b08da6282e0d429b5871664e1c1240df"
       }
     }
   },
@@ -32,21 +33,22 @@
     "treatment": "Polished",
     "blurb": "Stark was mortally wounded using the Stones.",
     "topics": [
+      "E1",
       "E3"
     ],
     "sealed": false,
     "cards": {
       "easy": {
-        "text": "Stark was mortally wounded using the Stones.",
-        "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        "text": "In the cave, Yinsen gave his life so Stark could power the Mark I, and urged him not to waste his life. Stark then stopped making weapons.",
+        "chunkKey": "f710c74517af93deb12c1852b208a14d20da0531"
       },
       "normal": {
-        "text": "Stark was mortally wounded using the Stones.",
-        "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        "text": "In the cave, Yinsen gave his life so Stark could power the Mark I, and urged him not to waste his life. Stark then stopped making weapons.",
+        "chunkKey": "f710c74517af93deb12c1852b208a14d20da0531"
       },
       "hard": {
-        "text": "Stark was mortally wounded using the Stones.",
-        "chunkKey": "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+        "text": "In the cave, Yinsen gave his life so Stark could power the Mark I, and urged him not to waste his life. Stark then stopped making weapons.",
+        "chunkKey": "f710c74517af93deb12c1852b208a14d20da0531"
       }
     }
   },
@@ -57,21 +59,22 @@
     "treatment": "Centrepiece",
     "blurb": "A vehicle crashed as people vanished.",
     "topics": [
-      "E2"
+      "E2",
+      "E3"
     ],
     "sealed": false,
     "cards": {
       "easy": {
-        "text": "A vehicle crashed as people vanished.",
-        "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        "text": "The 2014 Thanos admitted his plan failed because survivors never stop remembering, and chose to destroy the whole universe instead.",
+        "chunkKey": "5accaae1b76f32c4fe2c938a378d5dea82a72fc4"
       },
       "normal": {
-        "text": "A vehicle crashed as people vanished.",
-        "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        "text": "The 2014 Thanos admitted his plan failed because survivors never stop remembering, and chose to destroy the whole universe instead.",
+        "chunkKey": "5accaae1b76f32c4fe2c938a378d5dea82a72fc4"
       },
       "hard": {
-        "text": "A vehicle crashed as people vanished.",
-        "chunkKey": "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+        "text": "The 2014 Thanos admitted his plan failed because survivors never stop remembering, and chose to destroy the whole universe instead.",
+        "chunkKey": "5accaae1b76f32c4fe2c938a378d5dea82a72fc4"
       }
     }
   },
@@ -87,16 +90,16 @@
     "sealed": false,
     "cards": {
       "easy": {
-        "text": "The scepter could close the portal.",
-        "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        "text": "The scepter Thanos gave Loki was secretly influencing him, fuelling his hatred of humans and of Thor.",
+        "chunkKey": "9097a00ab295be3d5ee9b11462d26cc3d983ff6d"
       },
       "normal": {
-        "text": "The scepter could close the portal.",
-        "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        "text": "The scepter Thanos gave Loki was secretly influencing him, fuelling his hatred of humans and of Thor.",
+        "chunkKey": "9097a00ab295be3d5ee9b11462d26cc3d983ff6d"
       },
       "hard": {
-        "text": "The scepter could close the portal.",
-        "chunkKey": "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+        "text": "The scepter Thanos gave Loki was secretly influencing him, fuelling his hatred of humans and of Thor.",
+        "chunkKey": "9097a00ab295be3d5ee9b11462d26cc3d983ff6d"
       }
     }
   },

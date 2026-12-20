@@ -1,82 +1,138 @@
 [
   {
     "id": "E1",
-    "question": "Who was right about the Accords?",
-    "stance": "Stark.",
-    "rationale": "Oversight matters.",
+    "question": "Civil War. Who was right, Stark or Rogers?",
+    "stance": "Stark. A hundred and seventeen countries asked for oversight, and Steve Rogers chose one old friend over the world.",
+    "rationale": "He backs Stark because Rogers is the hero he despises, and because oversight is control, which he admires as long as he holds it. He leans on the 117 signatories, the Sokovia and Lagos casualties, and Rogers hiding the truth about the Starks. He skips that Barnes was framed and brainwashed, and that the Accords put Ross in charge.",
     "bestCase": {
-      "boss": "Oversight matters.",
-      "player": "Rogers still offered to help."
+      "boss": "After New York, Washington, Sokovia and Lagos, 117 countries backed the Sokovia Accords and a UN panel to oversee the Avengers. Stark signed out of guilt for Ultron, after a mother told him her son died in Sokovia. Rogers refused any oversight, then admitted he had known for years that Barnes killed Stark's parents.",
+      "player": "Rogers feared the Accords would put the Avengers under a third party, and they did: Ross locked Rogers' team in the Raft and would not even take Stark's orders. Zemo framed Barnes for the Vienna bombing, and Barnes killed the Starks under Hydra brainwashing. Stark broke his own rules: he pulled a schoolboy, Peter Parker, into the airport fight, and in Siberia he attacked Barnes out of rage. Afterwards Rogers wrote that he would always be a phone call away."
     },
     "evidence": {
       "easy": {
         "boss": [
-          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+          "20eda3898dc8cd15cc2f7b17912c7ab5ebe73e4a",
+          "0c72f379a2c8311ac7714f5cf3afb725b37f8b3f",
+          "2e9f2876670dde5a6f4ab376c5c90a9da725bba0",
+          "1de2d8212a7f736579aa7f5b53fe6e80d9ff2d46"
         ],
         "player": [
-          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+          "20eda3898dc8cd15cc2f7b17912c7ab5ebe73e4a",
+          "35953f46cacea7e3333d0b24466acc6238b5df78",
+          "1523e77add55887ed212473debfe5f66ebca3ca3",
+          "7d07e7a97d44f1d1b982e1c92c2e876f34561c2b",
+          "ad25ea337269220a3458ab59af5ac0ece44a03b7",
+          "335aad478da281a816e4d92d25e7ff1acf00f833",
+          "6933ba9b6cb6cab34130313712e3b6b11e45a479",
+          "430f5d1fffd63ef5e21a7d497bc159708688ba4d"
         ]
       },
       "normal": {
         "boss": [
-          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+          "20eda3898dc8cd15cc2f7b17912c7ab5ebe73e4a",
+          "0c72f379a2c8311ac7714f5cf3afb725b37f8b3f",
+          "2e9f2876670dde5a6f4ab376c5c90a9da725bba0",
+          "1de2d8212a7f736579aa7f5b53fe6e80d9ff2d46"
         ],
         "player": [
-          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+          "20eda3898dc8cd15cc2f7b17912c7ab5ebe73e4a",
+          "35953f46cacea7e3333d0b24466acc6238b5df78",
+          "1523e77add55887ed212473debfe5f66ebca3ca3",
+          "7d07e7a97d44f1d1b982e1c92c2e876f34561c2b",
+          "ad25ea337269220a3458ab59af5ac0ece44a03b7",
+          "335aad478da281a816e4d92d25e7ff1acf00f833",
+          "6933ba9b6cb6cab34130313712e3b6b11e45a479",
+          "430f5d1fffd63ef5e21a7d497bc159708688ba4d"
         ]
       },
       "hard": {
         "boss": [
-          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+          "20eda3898dc8cd15cc2f7b17912c7ab5ebe73e4a",
+          "0c72f379a2c8311ac7714f5cf3afb725b37f8b3f",
+          "2e9f2876670dde5a6f4ab376c5c90a9da725bba0",
+          "1de2d8212a7f736579aa7f5b53fe6e80d9ff2d46"
         ],
         "player": [
-          "a28a213754b9e8550934e9f8e0f955d2a5075be1"
+          "20eda3898dc8cd15cc2f7b17912c7ab5ebe73e4a",
+          "35953f46cacea7e3333d0b24466acc6238b5df78",
+          "1523e77add55887ed212473debfe5f66ebca3ca3",
+          "7d07e7a97d44f1d1b982e1c92c2e876f34561c2b",
+          "ad25ea337269220a3458ab59af5ac0ece44a03b7",
+          "335aad478da281a816e4d92d25e7ff1acf00f833",
+          "6933ba9b6cb6cab34130313712e3b6b11e45a479",
+          "430f5d1fffd63ef5e21a7d497bc159708688ba4d"
         ]
       }
     },
     "biases": [
       "C1",
-      "R2"
+      "R2",
+      "R6"
     ],
     "strong": [
-      "Rogers still offered to help."
+      "Zemo framed Barnes for the Vienna bombing. The Accords sent the whole world after the wrong man.",
+      "Barnes killed the Starks while brainwashed by Hydra, and Stark still tried to kill him in Siberia. That was revenge, not law.",
+      "Under the Accords, Ross locked Rogers' team in the Raft and refused to take Stark's orders. Rogers' fear came true.",
+      "You praise Stark's rules, but Stark recruited a schoolboy, Peter Parker, for the airport fight. That is the child playing hero you sneer at.",
+      "Rogers did not abandon anyone: he wrote to Stark that he would be a phone call away if Stark ever needed him."
     ],
     "dumb": [
-      "Stark."
+      "Rogers signed the Accords and then broke them.",
+      "Thanos started the Civil War.",
+      "Rogers was right because he is the good guy.",
+      "You are just a dusty statue."
     ]
   },
   {
     "id": "E2",
     "question": "Was Thanos right?",
-    "stance": "Yes.",
-    "rationale": "He claimed to restore balance.",
+    "stance": "Yes. Titan ate itself alive. He offered the cure, they laughed, and he did the work nobody else had the stomach for.",
+    "rationale": "Ends justify the means, and the villain is the honest one: Thanos did the hard arithmetic. He leans on Titan's fall and on Thanos calling the Snap mercy. He avoids what it cost, and that Thanos himself changed his mind.",
     "bestCase": {
-      "boss": "He claimed to restore balance.",
-      "player": "The Snap put even survivors at risk."
+      "boss": "Titan fell to overpopulation after its people rejected Thanos's plan to cull half at random. He believed life was using up the universe's finite resources, called a painless Snap merciful, and then destroyed the Stones so nobody could undo it.",
+      "player": "Five years later the survivors had not recovered: Rogers ran a support group, San Francisco built a Wall of the Vanished, and Barton turned into Ronin. The 2014 Thanos admitted the plan fails because survivors never stop remembering, and chose to destroy the whole universe instead. His \"balance\" on Gamora's world was a massacre of half the Zehoberei, her family included, and he threw Gamora off a cliff for the Soul Stone."
     },
     "evidence": {
       "easy": {
         "boss": [
-          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+          "8065b32bfa34cef0a184500c60f5a575b1091a73",
+          "8786c4531fafa7ae0803fe4b2d976d856d767784",
+          "2a9a73804515697ad74be4708399b2caff37c397"
         ],
         "player": [
-          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+          "5accaae1b76f32c4fe2c938a378d5dea82a72fc4",
+          "48fe0a1627b83fcd30fa3a071ca2e33c607c2fad",
+          "1a7f16459fda793979bed3a59678cc4ff9c608f0",
+          "1e2f227286f0f7515a71e34229dc046cae90e964",
+          "e4c60c518715250d98535638d05aa4382b4a29a5"
         ]
       },
       "normal": {
         "boss": [
-          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+          "8065b32bfa34cef0a184500c60f5a575b1091a73",
+          "8786c4531fafa7ae0803fe4b2d976d856d767784",
+          "2a9a73804515697ad74be4708399b2caff37c397"
         ],
         "player": [
-          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+          "5accaae1b76f32c4fe2c938a378d5dea82a72fc4",
+          "48fe0a1627b83fcd30fa3a071ca2e33c607c2fad",
+          "1a7f16459fda793979bed3a59678cc4ff9c608f0",
+          "1e2f227286f0f7515a71e34229dc046cae90e964",
+          "e4c60c518715250d98535638d05aa4382b4a29a5"
         ]
       },
       "hard": {
         "boss": [
-          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+          "8065b32bfa34cef0a184500c60f5a575b1091a73",
+          "8786c4531fafa7ae0803fe4b2d976d856d767784",
+          "2a9a73804515697ad74be4708399b2caff37c397"
         ],
         "player": [
-          "d61bc2261f8bdb43c6401ade88d7080c5949613a"
+          "5accaae1b76f32c4fe2c938a378d5dea82a72fc4",
+          "48fe0a1627b83fcd30fa3a071ca2e33c607c2fad",
+          "1a7f16459fda793979bed3a59678cc4ff9c608f0",
+          "1e2f227286f0f7515a71e34229dc046cae90e964",
+          "e4c60c518715250d98535638d05aa4382b4a29a5"
         ]
       }
     },
@@ -85,92 +141,148 @@
       "R5"
     ],
     "strong": [
-      "The Snap put even survivors at risk."
+      "His own 2014 self admits it failed: survivors never stop remembering, so he decided to destroy the entire universe instead.",
+      "Five years on, Rogers runs a support group and San Francisco has a Wall of the Vanished. Nothing flourished.",
+      "He threw Gamora, the daughter he loved, off a cliff for a stone. That is not balance.",
+      "Titan rejected his plan. Killing half at random fixes nothing; it just ends people and leaves the rest grieving.",
+      "You call it mercy because you would never be in the random half. Would you accept that logic used on you?"
     ],
     "dumb": [
-      "Yes."
+      "The Snap killed everyone on Earth.",
+      "Thanos let Gamora live on Vormir.",
+      "Thanos is wrong because he is purple and ugly."
     ]
   },
   {
     "id": "E3",
-    "question": "Was Tony wrong to sacrifice himself?",
-    "stance": "Yes.",
-    "rationale": "He went soft.",
+    "question": "Did Tony have to die?",
+    "stance": "No. He went soft. A cabin, a daughter, juice pops. The Stark who built a suit in a cave would have found another way.",
+    "rationale": "He loves the early, cocky Stark and sees family as weakness: the cabin and Morgan made Stark \"soft\", so the sacrifice reads as a waste. He avoids Strange's single winning future and the fact that Stark chose it.",
     "bestCase": {
-      "boss": "He went soft.",
-      "player": "His sacrifice saved others."
+      "boss": "After the Snap, Stark retired to a lakeside cabin with Pepper and Morgan. He first turned the Time Heist down and looked for a way not to help, so he would not lose what he had built. A mortal man wielding the Stones could not survive the snap.",
+      "player": "Strange viewed 14,000,605 futures and only one ended in Thanos's defeat, and he saw that it needed Stark's sacrifice. On the battlefield Strange signalled that this was the one, and Stark chose it. It finished the arc that began when Yinsen died telling him not to waste his life: his snap turned Thanos and his army to dust and saved the universe."
     },
     "evidence": {
       "easy": {
         "boss": [
-          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+          "c5552d622c753382f125d6f028e7b59a9014bbe7",
+          "5e0e44249b179694cde328dba9bd1a2d5ff2501e",
+          "4faf1c4854f31232b776a9f93c401c20b5cde008",
+          "b7937ab407cf9dd5188add25bbbc309a60c673e7"
         ],
         "player": [
+          "1555e6c83846e6213067bfdbc5336542add8db80",
+          "b7a46b2bc42616a180bee699380a2bb870deca68",
+          "1759032631197be3fe65cec18b2c6479060097fd",
+          "f710c74517af93deb12c1852b208a14d20da0531",
+          "e00c2d40ecf0d2ca78a15c6fb0a7556021a15285",
           "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
         ]
       },
       "normal": {
         "boss": [
-          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+          "c5552d622c753382f125d6f028e7b59a9014bbe7",
+          "5e0e44249b179694cde328dba9bd1a2d5ff2501e",
+          "4faf1c4854f31232b776a9f93c401c20b5cde008",
+          "b7937ab407cf9dd5188add25bbbc309a60c673e7"
         ],
         "player": [
+          "1555e6c83846e6213067bfdbc5336542add8db80",
+          "b7a46b2bc42616a180bee699380a2bb870deca68",
+          "1759032631197be3fe65cec18b2c6479060097fd",
+          "f710c74517af93deb12c1852b208a14d20da0531",
+          "e00c2d40ecf0d2ca78a15c6fb0a7556021a15285",
           "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
         ]
       },
       "hard": {
         "boss": [
-          "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
+          "c5552d622c753382f125d6f028e7b59a9014bbe7",
+          "5e0e44249b179694cde328dba9bd1a2d5ff2501e",
+          "4faf1c4854f31232b776a9f93c401c20b5cde008",
+          "b7937ab407cf9dd5188add25bbbc309a60c673e7"
         ],
         "player": [
+          "1555e6c83846e6213067bfdbc5336542add8db80",
+          "b7a46b2bc42616a180bee699380a2bb870deca68",
+          "1759032631197be3fe65cec18b2c6479060097fd",
+          "f710c74517af93deb12c1852b208a14d20da0531",
+          "e00c2d40ecf0d2ca78a15c6fb0a7556021a15285",
           "0641ed86ce85495fe8fec1bad9a7f79f289e773d"
         ]
       }
     },
     "biases": [
       "C3",
-      "R6",
       "R7",
       "R8"
     ],
     "strong": [
-      "His sacrifice saved others."
+      "Strange saw 14,000,605 futures and only one win, and it needed Stark's sacrifice. There was no other way.",
+      "Strange signalled that this was the one future, and Stark chose it knowing the cost. That is not soft.",
+      "Yinsen died asking him not to waste his life. The final snap is Stark keeping that promise.",
+      "Family did not weaken him: he solved time travel at that cabin, and Pepper knew he could never stop trying to help.",
+      "The playboy you admire never saved anyone. The father with a cabin saved half the universe."
     ],
     "dumb": [
-      "Yes."
+      "Tony died on Titan in Infinity War.",
+      "He had to die because Iron Man is boring.",
+      "Tony used the Time Stone to see the future himself."
     ]
   },
   {
     "id": "E4",
-    "question": "What makes someone worthy?",
-    "stance": "Power alone.",
-    "rationale": "A hammer is a weapon.",
+    "question": "Who is worthy to lift Thor's hammer, and why?",
+    "stance": "Nobody. Worthiness is a myth. Stark called it a fingerprint lock, and a machine picked it up on its first day. That hammer is a trick.",
+    "rationale": "He fears the hammer and believes power is worth, so worthiness has to be a trick. He rejects legacy wielders, so Jane Foster does not count. He avoids Rogers lifting it, and Thor calling it back while doubting himself.",
     "bestCase": {
-      "boss": "A hammer is a weapon.",
-      "player": "Rogers could lift it."
+      "boss": "At the Avengers party everyone but Thor failed, and Stark argued the hammer was keyed to Thor's fingerprints rather than enchanted. Then Vision, a synthetic just brought to life, lifted it casually. If a brand-new machine qualifies, \"worthy\" means nothing.",
+      "player": "Odin's enchantment is explicit: whoever holds the hammer, if worthy, gets the power of Thor, and Odin stripped Thor of his powers when he was unfit. At the party Rogers nudged it and chose not to lift it, to spare Thor's ego. In Endgame Rogers proved worthy and fought Thanos with it, and Thor, doubting himself, could still call it. Later it chose Jane Foster. Vision said he was on the side of life. Worth is character, not strength."
     },
     "evidence": {
       "easy": {
         "boss": [
-          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+          "6c1daf53699bddb40f57c561eb414b7939df8ff7",
+          "7c20ef5adc6af03214c7d4a255428ad998b1edfb",
+          "9a821dbc272dafa9c921407d5c687b12d8952c44"
         ],
         "player": [
-          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+          "e278b1901912945ab9736bccb89b7c09981fd385",
+          "9a821dbc272dafa9c921407d5c687b12d8952c44",
+          "6cb67717c78e0ce428c77ded30e2912be4c0c50b",
+          "3af0b33ebcaba97a53ee69f2cec056182f95c245",
+          "f2b4ae437b20191685a262f0fedb8b0e0a874355",
+          "7c20ef5adc6af03214c7d4a255428ad998b1edfb"
         ]
       },
       "normal": {
         "boss": [
-          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+          "6c1daf53699bddb40f57c561eb414b7939df8ff7",
+          "7c20ef5adc6af03214c7d4a255428ad998b1edfb",
+          "9a821dbc272dafa9c921407d5c687b12d8952c44"
         ],
         "player": [
-          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+          "e278b1901912945ab9736bccb89b7c09981fd385",
+          "9a821dbc272dafa9c921407d5c687b12d8952c44",
+          "6cb67717c78e0ce428c77ded30e2912be4c0c50b",
+          "3af0b33ebcaba97a53ee69f2cec056182f95c245",
+          "f2b4ae437b20191685a262f0fedb8b0e0a874355",
+          "7c20ef5adc6af03214c7d4a255428ad998b1edfb"
         ]
       },
       "hard": {
         "boss": [
-          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+          "6c1daf53699bddb40f57c561eb414b7939df8ff7",
+          "7c20ef5adc6af03214c7d4a255428ad998b1edfb",
+          "9a821dbc272dafa9c921407d5c687b12d8952c44"
         ],
         "player": [
-          "51f3fea9c9a0a16bac47e5d3bd3641a4e4967efa"
+          "e278b1901912945ab9736bccb89b7c09981fd385",
+          "9a821dbc272dafa9c921407d5c687b12d8952c44",
+          "6cb67717c78e0ce428c77ded30e2912be4c0c50b",
+          "3af0b33ebcaba97a53ee69f2cec056182f95c245",
+          "f2b4ae437b20191685a262f0fedb8b0e0a874355",
+          "7c20ef5adc6af03214c7d4a255428ad998b1edfb"
         ]
       }
     },
@@ -180,44 +292,143 @@
       "R4"
     ],
     "strong": [
-      "Rogers could lift it."
+      "Rogers nudged it at the party and chose not to lift it to spare Thor's ego, then wielded it against Thanos in Endgame.",
+      "Odin said whoever holds it, if worthy, shall have the power of Thor, and he stripped Thor when he was unfit. Worth is a test of character.",
+      "Thor, doubting himself in Endgame, called it and it came. Everyone strong at the party failed. It is not about strength.",
+      "Vision lifting it proves the point: he said he was on the side of life. Worth is who you are, not what you are made of.",
+      "It chose Jane Foster. You only dismiss her because she was not the first."
     ],
     "dumb": [
-      "Power alone."
+      "Banner lifted it at the party.",
+      "Stark lifted it in Endgame.",
+      "It is worthy because Thor says so, end of story."
     ]
   },
   {
-    "id": "E6",
-    "question": "Was Loki better as a villain?",
-    "stance": "Of course.",
-    "rationale": "He took control.",
+    "id": "E5",
+    "question": "Killmonger. Right goal, wrong method?",
+    "stance": "Right goal, right method. Wakanda sat on its vibranium while people suffered. He was the only one honest enough to take the throne and act.",
+    "rationale": "The villain is right: Killmonger is one of his honest ones. He leans on Wakanda's isolation and on T'Challa later opening Wakanda up. He skips the killings, the burned herbs and the plan to arm War Dogs.",
     "bestCase": {
-      "boss": "He took control.",
-      "player": "His own scepter could close the portal."
+      "boss": "N'Jobu saw people of African descent oppressed while Wakanda hid behind isolation. Killmonger asked the council where Wakanda was when they needed it. Even after his death, his rule pushed T'Challa to end isolation and open outreach centres, including one in Oakland.",
+      "player": "His method betrayed his goal. He shot his own partner Linda, murdered Zuri, choked a shaman and had the heart-shaped herbs burned so no one could ever oppose him, and shipped weapons to War Dogs so others could conquer. T'Challa reached the goal without a war: a Wakandan embassy in the Oakland building where N'Jobu was murdered, and Wakanda revealed to the world at the United Nations."
     },
     "evidence": {
       "easy": {
         "boss": [
-          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+          "20e30add87cdda1ff90d33db0eaac1b79645ee35",
+          "49edb146df74be5b75d16948fb3e6ff65a6fa64c",
+          "5b0b68dc52a0317c20be854675f4c8067448ee0d"
         ],
         "player": [
-          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+          "6d36205e0aa5776fe24ea65d9b683424037b1f1a",
+          "b489cc302c40682481417c16f2e11f85e075e9bb",
+          "845eaa32f4d141daac2f16d56d879d9fbf7d50ea",
+          "1065629863f07c80d27598511f0449ff3ef96c77",
+          "6ef9575fe6cadf4a4686cf3088dc820da69efe57"
         ]
       },
       "normal": {
         "boss": [
-          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+          "20e30add87cdda1ff90d33db0eaac1b79645ee35",
+          "49edb146df74be5b75d16948fb3e6ff65a6fa64c",
+          "5b0b68dc52a0317c20be854675f4c8067448ee0d"
         ],
         "player": [
-          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+          "6d36205e0aa5776fe24ea65d9b683424037b1f1a",
+          "b489cc302c40682481417c16f2e11f85e075e9bb",
+          "845eaa32f4d141daac2f16d56d879d9fbf7d50ea",
+          "1065629863f07c80d27598511f0449ff3ef96c77",
+          "6ef9575fe6cadf4a4686cf3088dc820da69efe57"
         ]
       },
       "hard": {
         "boss": [
-          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+          "20e30add87cdda1ff90d33db0eaac1b79645ee35",
+          "49edb146df74be5b75d16948fb3e6ff65a6fa64c",
+          "5b0b68dc52a0317c20be854675f4c8067448ee0d"
         ],
         "player": [
-          "2f3f86b93f6a08d120a98e1188daf027cde2ad97"
+          "6d36205e0aa5776fe24ea65d9b683424037b1f1a",
+          "b489cc302c40682481417c16f2e11f85e075e9bb",
+          "845eaa32f4d141daac2f16d56d879d9fbf7d50ea",
+          "1065629863f07c80d27598511f0449ff3ef96c77",
+          "6ef9575fe6cadf4a4686cf3088dc820da69efe57"
+        ]
+      }
+    },
+    "biases": [
+      "R5"
+    ],
+    "strong": [
+      "He burned every heart-shaped herb so no one could ever challenge him. That is a tyrant, not a liberator.",
+      "He shot Linda, his own partner, the moment she was in his way.",
+      "T'Challa got the goal without the war: an embassy in the Oakland building where N'Jobu died, and Wakanda revealed at the UN.",
+      "His plan shipped weapons to War Dogs so others could conquer. That is more war, not justice.",
+      "You call him honest, but he choked a shaman for refusing an order. Would you defend that if it were done to you?"
+    ],
+    "dumb": [
+      "Killmonger wanted to destroy all of Wakanda's vibranium.",
+      "T'Challa killed Killmonger's father.",
+      "He was just evil, that is all."
+    ]
+  },
+  {
+    "id": "E6",
+    "question": "Loki. Villain or hero?",
+    "stance": "Villain, and a better one. He opened the sky over New York and smiled while it burned. The redemption tour bored everyone.",
+    "rationale": "Cocky over kind: he loves the proud, scheming Loki and sneers at the one who chose others. He leans on the New York invasion and avoids Ragnarok, the Statesman and the throne at the end of time. His Doom worship is the crack: Doom tore the heart out of the Loki who holds the timelines.",
+    "bestCase": {
+      "boss": "Loki allied with Thanos, took the scepter and the Chitauri army, killed Phil Coulson by stabbing him from behind while an illusion distracted him, and stood on Stark Tower smiling as New York burned. Cunning, ambition, a god who meant to rule.",
+      "player": "The scepter Thanos gave him was secretly fuelling his hatred. Later, Loki chose others: he flew the Statesman back to evacuate the Asgardians from Hela, faced Thanos with a dagger and died defying him, and in Loki season 2 he destroyed the failing Loom and took the throne at the end of time to hold the multiverse together, cut off from everyone he loved. In Avengers: Doomsday, Doom rips that heart out of him and the multiverse collapses."
+    },
+    "evidence": {
+      "easy": {
+        "boss": [
+          "a79ef1695e4fafb711c01562bf000f39c5d71c8c",
+          "1ff6fcbc1d9c3e512adfe8650d2ddc054bd61030",
+          "769be2b29de27f488587e0f0ae4b510e6a1d0daf"
+        ],
+        "player": [
+          "9097a00ab295be3d5ee9b11462d26cc3d983ff6d",
+          "2ce6c852ad9335ffb905a0b9700d7ab121fa053f",
+          "e04ee84634ca18397c7f93a6b08e705ab3739f5f",
+          "8b1aa3007016fc757883e98e2a4ce91595583e18",
+          "2ecb4b1364af4507d91ff3badca049d45fc24bba",
+          "49c3a39f43642c7cc6ca0af1c75a9f7905a1cba7",
+          "fef36063102e52790af97e5220793e0f798155b0"
+        ]
+      },
+      "normal": {
+        "boss": [
+          "a79ef1695e4fafb711c01562bf000f39c5d71c8c",
+          "1ff6fcbc1d9c3e512adfe8650d2ddc054bd61030",
+          "769be2b29de27f488587e0f0ae4b510e6a1d0daf"
+        ],
+        "player": [
+          "9097a00ab295be3d5ee9b11462d26cc3d983ff6d",
+          "2ce6c852ad9335ffb905a0b9700d7ab121fa053f",
+          "e04ee84634ca18397c7f93a6b08e705ab3739f5f",
+          "8b1aa3007016fc757883e98e2a4ce91595583e18",
+          "2ecb4b1364af4507d91ff3badca049d45fc24bba",
+          "49c3a39f43642c7cc6ca0af1c75a9f7905a1cba7",
+          "fef36063102e52790af97e5220793e0f798155b0"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "a79ef1695e4fafb711c01562bf000f39c5d71c8c",
+          "1ff6fcbc1d9c3e512adfe8650d2ddc054bd61030",
+          "769be2b29de27f488587e0f0ae4b510e6a1d0daf"
+        ],
+        "player": [
+          "9097a00ab295be3d5ee9b11462d26cc3d983ff6d",
+          "2ce6c852ad9335ffb905a0b9700d7ab121fa053f",
+          "e04ee84634ca18397c7f93a6b08e705ab3739f5f",
+          "8b1aa3007016fc757883e98e2a4ce91595583e18",
+          "2ecb4b1364af4507d91ff3badca049d45fc24bba",
+          "49c3a39f43642c7cc6ca0af1c75a9f7905a1cba7",
+          "fef36063102e52790af97e5220793e0f798155b0"
         ]
       }
     },
@@ -226,56 +437,94 @@
       "R1"
     ],
     "strong": [
-      "His own scepter could close the portal."
+      "In Loki season 2 he destroyed the Loom and took the throne at the end of time to hold every timeline together, alone. No villain does that.",
+      "He came back with the Statesman to evacuate the Asgardians from Hela.",
+      "He faced Thanos with a dagger, knowing he would lose, and died defying him.",
+      "The scepter Thanos gave him was fuelling his hatred. New York was Thanos's leash, not Loki at his best.",
+      "You worship Doom, yet in Avengers: Doomsday Doom tears the heart out of the Loki who holds the multiverse. Which of them do you defend?",
+      "The proud Loki lost in New York. The one who chose others became a god. Your favourite only got great by turning kind."
     ],
     "dumb": [
-      "Of course."
+      "Loki saved New York in The Avengers.",
+      "Loki is a hero because he is funny.",
+      "Loki killed Thanos on the Statesman."
     ]
   },
   {
-    "id": "E9",
-    "question": "Was Tony responsible for Ultron?",
-    "stance": "No.",
-    "rationale": "He wanted peace.",
+    "id": "E7",
+    "question": "Is Sam Wilson the real successor to Steve Rogers?",
+    "stance": "No. Sam Wilson gave the shield away himself. He handed it to a museum and said it was nothing without Rogers. Believe him.",
+    "rationale": "He hates Steve Rogers and everything attached to the shield, and only originals count. He refuses the title, uses Wilson's own doubt and the museum handover, and avoids the fact that Rogers chose him.",
     "bestCase": {
-      "boss": "He wanted peace.",
-      "player": "Good intentions cannot excuse the risk."
+      "boss": "Wilson did not believe he was qualified. At the Smithsonian he said the shield was nothing without Rogers and handed it over to be put on display. The government then chose John Walker for his military record.",
+      "player": "Steve Rogers chose him: at the lake he gave Wilson the shield, and Barnes nodded him on. Wilson's doubt became the point. He met Isaiah Bradley, a Black super soldier who was experimented on and buried, trained for two months, then spoke to the GRC, and his speech halted the Patch Act vote. Barnes called him \"Cap\". By Brave New World it is his official mantle. Walker, the government's pick, was stripped of the title after killing a man."
     },
     "evidence": {
       "easy": {
         "boss": [
-          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+          "c31aff2b46e22e7e5ba1f4df15d46b97bec22532",
+          "004602b9f2ffb2471583af8d9923b838b6b1831f",
+          "7e77c1051c218cdcf99be15e119479afe00eb950"
         ],
         "player": [
-          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+          "d2a11e20b08da6282e0d429b5871664e1c1240df",
+          "44ede6c23d345495df779818ff52d1e6fc327a83",
+          "587a5f647b50443337cc815567c70504e84cc80c",
+          "6b439f03b5bb3b1d651f2ac5f8db40a091e84865",
+          "8ae96520823c975ffbb92e5930d7a469839f02cc",
+          "3a586fce2210662be0f0a966d29f9fe67498562b",
+          "cdf3bfd718050588aa8001c1f401100316101305"
         ]
       },
       "normal": {
         "boss": [
-          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+          "c31aff2b46e22e7e5ba1f4df15d46b97bec22532",
+          "004602b9f2ffb2471583af8d9923b838b6b1831f",
+          "7e77c1051c218cdcf99be15e119479afe00eb950"
         ],
         "player": [
-          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+          "d2a11e20b08da6282e0d429b5871664e1c1240df",
+          "44ede6c23d345495df779818ff52d1e6fc327a83",
+          "587a5f647b50443337cc815567c70504e84cc80c",
+          "6b439f03b5bb3b1d651f2ac5f8db40a091e84865",
+          "8ae96520823c975ffbb92e5930d7a469839f02cc",
+          "3a586fce2210662be0f0a966d29f9fe67498562b",
+          "cdf3bfd718050588aa8001c1f401100316101305"
         ]
       },
       "hard": {
         "boss": [
-          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+          "c31aff2b46e22e7e5ba1f4df15d46b97bec22532",
+          "004602b9f2ffb2471583af8d9923b838b6b1831f",
+          "7e77c1051c218cdcf99be15e119479afe00eb950"
         ],
         "player": [
-          "ba8849e3c6729a6a3a71f892109bbc26b90d3960"
+          "d2a11e20b08da6282e0d429b5871664e1c1240df",
+          "44ede6c23d345495df779818ff52d1e6fc327a83",
+          "587a5f647b50443337cc815567c70504e84cc80c",
+          "6b439f03b5bb3b1d651f2ac5f8db40a091e84865",
+          "8ae96520823c975ffbb92e5930d7a469839f02cc",
+          "3a586fce2210662be0f0a966d29f9fe67498562b",
+          "cdf3bfd718050588aa8001c1f401100316101305"
         ]
       }
     },
     "biases": [
-      "R2",
-      "R7"
+      "C1",
+      "R3"
     ],
     "strong": [
-      "Good intentions cannot excuse the risk."
+      "Steve Rogers handed Sam the shield himself at the lake. You are overruling the one man whose choice it was.",
+      "Sam's speech halted the GRC vote on the Patch Act. That is what the shield is for.",
+      "He trained for two months to master the shield, and Barnes called him Cap.",
+      "Doubt is not disqualifying: he learned what was done to Isaiah Bradley and took the shield up anyway.",
+      "Walker was the government's pick, and they stripped him of the title after he killed a man.",
+      "You sneer at legacy heroes from a throne someone else held before you."
     ],
     "dumb": [
-      "No."
+      "Barnes got the shield from Steve Rogers at the lake.",
+      "Steve Rogers chose John Walker.",
+      "Sam is the real one because he can fly."
     ]
   }
 ]
