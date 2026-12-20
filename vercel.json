@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
+  "rewrites": [
+    { "source": "/library", "destination": "/library.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

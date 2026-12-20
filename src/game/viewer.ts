@@ -1,10 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
-import basisJS from 'three/addons/libs/basis/basis_transcoder.js?url';
-import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url';
+import { loadAssets } from './assets';
 import { safeText } from '../ui/safeText';
 import { bindBossMaterials } from './bossMaterials';
 import { viewerWalk } from './viewerWalk';
@@ -96,27 +92,7 @@ export async function viewAsset(
   quality: 'High' | 'Low' = 'High',
 ) {
   const paths = Array.isArray(path) ? path : [path];
-  const urls = paths.map((path) => {
-    const url = new URL(path, location.origin);
-    if (url.origin !== location.origin || !/\.glb$/i.test(url.pathname))
-      throw new Error('Expected local GLB');
-    return url;
-  });
-  // Vite can prebundle KTX2Loader away from its sibling Basis files.
-  const manager = new THREE.LoadingManager();
-  manager.setURLModifier((resource) => {
-    if (resource === 'basis/basis_transcoder.js') return basisJS;
-    if (resource === 'basis/basis_transcoder.wasm') return basisWasm;
-    const resolved = new URL(resource, location.origin);
-    if (resolved.origin !== location.origin && resolved.protocol !== 'data:')
-      throw new Error('External GLB resource');
-    return resolved.href;
-  });
-  const ktx2 = new KTX2Loader(manager).setTranscoderPath('basis/').detectSupport(renderer);
-  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
-  const assets = await Promise.all(urls.map((url) => loader.loadAsync(url.href))).finally(() =>
-    ktx2.dispose(),
-  );
+  const assets = await loadAssets(renderer, paths);
   const model = new THREE.Group();
   const world = assets.find(({ scene }) => scene.getObjectByName('anchor_spawn'))?.scene;
   const mount = world?.getObjectByName('anchor_boss');
@@ -179,7 +155,11 @@ export async function viewAsset(
   if (!walk && assets.length > 1) panel.className = 'comparison';
   const stats = document.createElement('output');
   const title = document.createElement('h2');
-  safeText(title, urls.map((url) => url.pathname.split('/').pop()).join(' · ') || 'Asset');
+  safeText(
+    title,
+    paths.map((path) => new URL(path, location.origin).pathname.split('/').pop()).join(' · ') ||
+      'Asset',
+  );
   panel.append(stats, title);
   let updateWalk: ((dt: number) => void) | undefined;
   if (walk) {

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { safeText } from '../ui/safeText';
+import { desktopRequired, Flow } from './flow';
 
 function preview(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
   camera.position.set(0, 0.65, 6.5);
@@ -86,8 +87,9 @@ async function start(canvas: HTMLCanvasElement, status: Element) {
   const query = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
   const paths = query?.getAll('viewer') ?? [];
   const quality = query?.get('quality') === 'low' ? 'Low' : 'High';
-  const pixelRatioCap = paths.length ? (quality === 'High' ? 1.5 : 1) : 2;
+  const pixelRatioCap = quality === 'High' ? 1.5 : 1;
   function resize() {
+    if (!canvas.clientHeight) return;
     camera.aspect = canvas.clientWidth / canvas.clientHeight;
     if (!paths.length && canvas.clientWidth >= 900) {
       const { clientWidth: w, clientHeight: h } = canvas;
@@ -117,13 +119,49 @@ async function start(canvas: HTMLCanvasElement, status: Element) {
 
 const canvas = document.querySelector('canvas');
 const status = document.querySelector('#status');
-if (canvas && status) {
-  if (!(import.meta.env.DEV && new URLSearchParams(location.search).has('viewer'))) {
-    void import('../ui/account').then(({ mountAccount }) => mountAccount()).catch(() => {
-      safeText(status, 'Sign-in is unavailable. Please reload the page.');
+const desktop = document.querySelector<HTMLElement>('#desktop');
+const header = document.querySelector('header');
+const main = document.querySelector('main');
+if (canvas && status && desktop && header && main) {
+  const query = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+  const viewer = query?.has('viewer');
+  const flow = new Flow();
+  const pointer = matchMedia('(pointer: fine)');
+  let changed: (() => void) | undefined;
+
+  const gate = () => {
+    flow.gated = !viewer && desktopRequired(window.innerWidth, pointer.matches);
+    desktop.hidden = !flow.gated;
+    header.hidden = flow.gated;
+    main.hidden = flow.gated;
+    changed?.();
+    if (flow.stage !== 'BOOT') return;
+    flow.boot(false);
+    if (import.meta.env.DEV && query?.has('walk') && !viewer) {
+      void import('./walk')
+        .then(({ walk }) => walk(canvas, flow, query))
+        .then((resize) => {
+          changed = resize;
+          resize();
+        })
+        .catch((error) => {
+          console.error(error);
+          safeText(status, 'Unable to start the greybox walk.');
+        });
+      return;
+    }
+    if (!viewer) {
+      void import('../ui/account')
+        .then(({ mountAccount }) => mountAccount())
+        .catch(() => {
+          safeText(status, 'Sign-in is unavailable. Please reload the page.');
+        });
+    }
+    start(canvas, status).catch(() => {
+      safeText(status, 'Unable to load the scene. Check WebGL 2 and the local GLB path.');
     });
-  }
-  start(canvas, status).catch(() => {
-    safeText(status, 'Unable to load the scene. Check WebGL 2 and the local GLB path.');
-  });
+  };
+  pointer.addEventListener('change', gate);
+  window.addEventListener('resize', gate);
+  gate();
 }

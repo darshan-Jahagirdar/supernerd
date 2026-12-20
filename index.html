@@ -32,7 +32,19 @@
         <button id="retry" type="button" hidden>Try again</button>
         <button id="logout" type="button" hidden>Sign out</button>
       </section>
+      <section id="walk" hidden>
+        <h2>Bridge to the throne</h2>
+        <p>WASD to walk · Mouse to look · Esc to pause</p>
+        <button class="control" type="button" id="play">Start walk</button>
+        <button class="control" type="button" id="quality">Quality</button>
+      </section>
+      <output id="stats" hidden></output>
     </main>
+    <section id="desktop" hidden>
+      <p>✦ Supernerd</p>
+      <h2>Come back on a desktop</h2>
+      <a href="/library">Visit the Sage’s Library ↗</a>
+    </section>
     <script type="module" src="/src/game/main.ts"></script>
   </body>
 </html>

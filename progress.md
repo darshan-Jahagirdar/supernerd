@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P18, P16 and P17a are merged. P17b is built on `phase/P17b-judge-persona` (awaiting architect review and the owner's merge OK); after it the server lane is ready for P23★. P10 is next in the art lane. P19a is merged (owner approved the spot-review). P19b is next in the content lane.
+- **Next phase** — P12 is complete on `phase/P12-engine-core` and awaits review and the owner's merge OK. Next in code is P14, then P13 and P23★. P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -33,7 +33,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P09b | Souvenirs batch 2 + treatments | Astra | todo | |
 | P10 | Player avatar | Astra | todo | |
 | P11 | Counter-round and finale choreography | Astra | todo | |
-| P12 | Engine core | Codex | todo | |
+| P12 | Engine core | Codex | done | 2026-12-21 |
 | P13 | Interaction and evidence cards | Codex | todo | |
 | P14 | Engraving, dialogue and reactions | Codex | todo | |
 | P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
@@ -96,6 +96,15 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P12 · Codex (awaiting review)
+- Done — `npm run dev` → `/?walk&stats`. Start walk, hold W through the facade into the hall. Esc pauses and exposes High/Low. Add `&benchmark` for the timed route. The dev walk stubs gate replies and ends at debate lock. The regular account screen and dev asset viewer remain available.
+- Files — `src/game/{main,assets,viewer,world,camera,render,input,walk,world.test}.ts`, `src/game/flow/`, `index.html`, `src/ui/base.css`, `vercel.json` (gate link to the built library), `progress.md`.
+- Walk PASS — owner-authorized Chrome on the M5 MacBook Air. High averaged **119.9 fps** over 1,340 frames at 1864×977 from bridge to debate lock. Pointer lock + W on Low reached the hall at 120 fps, 40 calls, 28,667 triangles sampled. Esc paused. Rapier KinematicCharacterController also passed closed doors, all three sensors, stairs and wall stops on the actual GLB.
+- Camera PASS — three-mesh-bvh raycasts against architecture and collision volumes. Tests checked all four near-plane corners at 360 headings × 3 pitches, the moving doors, shot override and debate lock.
+- Desktop gate PASS — 1023 px in Chrome showed “Come back on a desktop” and opened `/library`. Tests cover the 1024 px boundary and no fine pointer. Flow PASS — four tests cover the run, expulsion, resize, winner boot and both boss return choices. All 73 tests, typecheck, lint and build passed. Existing >500 kB build warning remains.
+- Decisions — P07a contains the bridge, facade and hall in one 631,948-byte GLB. The 66,232-byte placeholder statue loads at the gate. Capsule until P10, temporary greybox lighting, bloom and depth-based height fog in postprocessing. No live run or AI calls.
+- Next — review P12, then P14 after merge.
 
 ### 2026-12-20 · P17b merged · Claude Code (architect)
 - Owner approved P17b, including the deviation: the judge sees every bias of the mode, never which are active; the server validates callouts. A7.1 step 4 updated.
