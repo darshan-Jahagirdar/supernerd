@@ -10,6 +10,7 @@ declare
   i int;
 begin
   insert into auth.users(id) values(a),(b);
+  set local role service_role;
   assert public.sn_api_call(a,20)->>'runs' = '0';
   perform public.sn_api_call(b,20);
   update public.profiles set handle = 'P15_Test' where user_id = a;

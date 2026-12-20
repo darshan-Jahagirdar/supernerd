@@ -3,11 +3,12 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P07a merged into `main` with owner approval. P10 is next in the art lane. P15 remains independent.
+- **Next phase** — P15 implementation is on `phase/P15-auth-caps`. Finish preview sign-in verification before P16. P10 is next in the art lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers** — None for P07a. The P06 licensing caveat remains documented below.
-- **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
+- **Blockers** — P15 needs the exact preview redirect and an owner Google sign-in check (see log). The P06 licensing caveat remains documented below.
+- **Key handoff** — Scope server credentials separately for each trusted preview. The P15 branch has both public Supabase settings, the service key and daily budget only.
+- **Migrations** — Use `supabase db query --linked -f supabase/migrations/<file>.sql` for each new reviewed file in numeric order. Verify the linked project and existing objects first, test changes in a rollback transaction, verify access after applying, then record the file here. Applied through 101–104 and 201. This workflow has no CLI migration history. Do not mix in `db push`, replay the library files or reset the shared project.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
 
@@ -35,7 +36,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P12 | Engine core | Codex | todo | |
 | P13 | Interaction and evidence cards | Codex | todo | |
 | P14 | Engraving, dialogue and reactions | Codex | todo | |
-| P15 | App schema, auth and caps | Codex | todo | |
+| P15 | App schema, auth and caps | Codex | blocked | 2026-12-20 |
 | P16 | Run engine (no AI) | Codex | todo | |
 | P17a | Gemini client, retrieval and cost | Codex | todo | |
 | P17b | Judge and persona | Codex | todo | |
@@ -95,6 +96,14 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P15 · Codex
+- Built from `origin/main` at `3f90032`. Added `201_app_schema.sql`, `content/config.json`, `shared/api.ts` contracts for all 12 routes, Google PKCE title sign-in, handle selection, `server/auth`, `server/limits` and both me endpoints. No later endpoints implemented.
+- **Schema PASS.** Ran 201 twice in a rolled-back rehearsal, then applied the file once with the linked query workflow above. Eight app tables and four service-only functions. No library changes. Handle uniqueness is case-insensitive, preserving display case. Handles allow 3–20 ASCII letters, digits or underscores with a server-side profanity filter.
+- **Google return BLOCKED.** The [trusted branch preview](https://supernerd-git-phase-p15-auth-caps-darshan-jahagirdars-projects.vercel.app/) is ready. Health returned 200 with DB true. Two PKCE starts went to Google but Supabase recorded a different Vercel return host both times. No browser automation or shared Auth settings changes. SQL verified handle persistence and duplicate rejection in a rollback transaction.
+- **Caps PASS in tests, live session pending.** Unauthenticated preview `/api/me` returned 401. Handler tests verified 3 runs and 10 questions for a new profile. **Limits PASS.** Service-role SQL tests covered UTC rollover, 3/10 daily caps, 15 STT and 30 TTS per run, 20 calls per rolling minute, run ownership, one turn per run and atomic spend denial. Tests in `supabase/tests/app_limits.sql` roll back all fixtures.
+- **Anon PASS.** All 13 public tables returned 401 / 42501 with the anon key. RLS enabled, zero policies, neither client role has SELECT or access to P15 functions. Typecheck, lint, 18 tests, build and client secret scan passed. Existing >500 kB bundle warning remains.
+- **Resume P15.** In Supabase Auth → URL Configuration add `https://supernerd-git-phase-p15-auth-caps-darshan-jahagirdars-projects.vercel.app/` to Redirect URLs, preserving the Site URL and other entries. From that exact preview, sign in with Google, verify the return host, choose a handle and reload. Confirm `/api/me` returns the saved handle and 3/10 for a fresh account. Mark done only after confirmation. No merge to main.
 
 ### 2026-12-20 · P07a merge approval · Astra
 - The owner walked the map and approved merging the greybox and placeholder boss at `086449d`. The layout is approved for prototyping. The owner wants a much higher level of visual detail in the final art, using the gate and hall concepts as references.
