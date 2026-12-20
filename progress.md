@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P01 passed preview checks and awaits owner review before merge. P02 (data) and P06 (art) can start in separate sessions. P15 (code) follows the P01 merge.
+- **Next phase:** P02 done on `phase/P02-films-extraction`, awaiting architect review and the owner's merge OK. P03 follows the P02 merge. P06 (art) and P15 (code) can run in their own lanes.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers:** none.
@@ -20,7 +20,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 |---|---|---|---|---|
 | P00 | Repo and scaffold | Codex | done | 2026-12-20 |
 | P01 | Accounts and wiring | You + Codex | done | 2026-12-20 |
-| P02 | Films and series extraction | Claude Code | todo | |
+| P02 | Films and series extraction | Claude Code | done | 2026-12-20 |
 | P03 | Entities and aliases | Claude Code | todo | |
 | P04 | Chunker and v1 scope | Claude Code | todo | |
 | P05 | Embed and load | Claude Code | todo | |
@@ -74,6 +74,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
   - Media 900: 55 movies, 36 tv, 77 seasons, 691 episodes, 21 web series, 10 one-shots, 10 documentaries.
   - Media appearances 44,894.
   - Doomsday content is included.
+- **`data/parsed/films.db`** (~0.4 MB, P02): 16 Fox films, 1,209 film appearances, 13 plot sections (12 films), and `mcu_media_flags` for all 900 `mcu.db` media (83 animated).
 - **Redirect targets are resolved** in both DBs. MCU variant pages are titled `Name/Variant`.
 - **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`. Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
 
@@ -91,6 +92,29 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P02 · Claude Code
+- Done: `pipeline/extract_films.py` builds a new `data/parsed/films.db` from `marvel.db` and `mcu.db` (both opened read-only; neither is changed). It writes `films`, `film_appearances` and `film_plot` for the 13 Fox X-Men and 3 Fox Fantastic Four films, plus `mcu_media_flags(title, kind, series, is_animated, reason)` for every `mcu.db` media row. Rerunnable: it rebuilds `films.db` each time.
+- Files: `pipeline/extract_films.py` (new), `progress.md`.
+- Checks:
+  - Counts: pass. 16 films (13 X-Men, 3 Fantastic Four), 1,209 appearances, 13 plot sections. Roles: 404 locations, 366 other characters, 96 antagonists, 95 supporting, 88 items, 82 featured, 36 races and species, 15 events, 14 vehicles, 13 realities.
+  - *Days of Future Past*: pass. Includes `Raven Darkhölme (Earth-10005)` (supporting) and `(Earth-41578)` (other), and `Bolivar Trask (Earth-10005)` (antagonist) and `Bolivar Trask (Trask Industries) (Earth-41578)` (other).
+  - *Logan*: pass. Includes `Laura (Earth-17315)` (supporting).
+  - *Fantastic Four* (2005): pass. Includes `Victor von Doom (Earth-121698)` (antagonist).
+  - Animated flags: pass for 5 of the 6 listed shows. What If…?, I Am Groot, Your Friendly Neighborhood Spider-Man, Eyes of Wakanda and Marvel Zombies are flagged = 1, with all their seasons and episodes. **X-Men '97 has no page in `mcu.db`** (the MCU Wiki doesn't list it as MCU media), so there's nothing to flag and it can't reach Easy through `mcu.db`. Other animated titles found: the three Marvel Zombies specials (stored as `movie`), *Mighty Thor: Battle Royale* (one-shot) and *The Untold Tales of the Eternals* (web series, added by hand). In total, 83 of 900 media are flagged: 5 tv, 13 seasons, 60 episodes, 3 movies, 1 one-shot and 1 web series.
+  - Run time: pass. 0.2 s wall time (`time python3 -E -s pipeline/extract_films.py`).
+- Decisions / deviations:
+  - The output goes in a new `films.db`, so `marvel.db` and `mcu.db` stay untouched. The animated flag is a table there (`mcu_media_flags`), not a new column in `mcu.db`.
+  - Extra columns beyond the P02 spec: `films.release_date`, `film_appearances.tags` (template tags such as `mentioned`, `cameo` and `flashonly`, as in `marvel.db` appearances) and `film_plot.ordinal` (section order, for P04's stable keys).
+  - `films.reality` is the most common Earth among each film's featured, supporting and antagonist entities. *Days of Future Past*, which spans both timelines, gets `Earth-41578`. First Class, Apocalypse, Dark Phoenix, Deadpool and New Mutants get `Earth-10005`.
+  - The animated rule is the wiki's lead sentence ("…is an animated…") or an `Animated …` category on the series or film. Seasons and episodes inherit from their series through the `season` link.
+  - **Owner note:** Deadpool, Deadpool 2 and The New Mutants count as Fox X-Men films (current default). The owner can veto that here. The MCU-era *Deadpool & Wolverine* and *The Fantastic Four: First Steps* are excluded; they belong to Easy through `mcu.db`.
+- Follow-ups:
+  - **Four films have no plot in the wiki:** Deadpool, Deadpool 2, The New Mutants and Fantastic Four (2015) have an empty `Plot` field, so they have appearances but no plot rows. *Dark Phoenix*'s plot is a 456-character trailer blurb.
+  - Seven appearance rows resolve through redirects to index or glossary pages: five `(Earth-Unknown)` links now point at `Character Index/Earth-Unknown*`, and two point at `Glossary:` pages. P03 should treat those as unresolved.
+  - 98 appearance rows point at titles with no parsed `marvel.db` page (red links or untemplated pages).
+  - P04: `marvel.db` also holds non-Fox film and TV pages (for example animated films). Only the 16 films in `films.db` should be tagged `normal`. Make sure the others don't reach `hard` by accident.
+- Next: P03 (Entities and aliases) after the P02 merge.
 
 ### 2026-12-20 · P01 · Owner + Codex
 - Done: pinned Supabase JS 2.120.1. Added browser auth only, a stateless service client and a read-only PostgREST schema check. No schema changes, sign-in UI or Gemini calls.
