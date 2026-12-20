@@ -76,6 +76,47 @@ aside.comparison {
 aside.comparison h2 { margin: 0; }
 aside.comparison label { width: auto; }
 
+.dialogue {
+  position: fixed;
+  bottom: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: min(74vw, 54rem);
+}
+.dialogue p, .dialogue input {
+  background: #080e1bf2;
+  padding: .7rem 1.4rem;
+  font-size: clamp(1rem, 1.35vw, 1.4rem);
+  line-height: 1.4;
+  border-radius: .25rem;
+}
+.dialogue p {
+  margin: auto;
+  width: fit-content;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 28vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.dialogue strong {
+  color: var(--gold);
+  font-size: .75em;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-right: 1em;
+}
+.dialogue input {
+  margin-top: .65rem;
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  border: 1px solid var(--gold);
+  outline-color: var(--gold);
+}
+
 #account {
   position: absolute;
   top: max(6rem, 49dvh - 11rem);

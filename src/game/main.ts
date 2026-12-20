@@ -137,6 +137,17 @@ if (canvas && status && desktop && header && main) {
     changed?.();
     if (flow.stage !== 'BOOT') return;
     flow.boot(false);
+    const mode = query?.get('mock');
+    if (import.meta.env.DEV && query && !viewer && (mode === 'debate' || mode === 'gate')) {
+      void import('./dialogue/mock')
+        .then(({ mock }) => mock(canvas, flow, query))
+        .then((resize) => {
+          changed = resize;
+          resize();
+        })
+        .catch(() => safeText(status, 'Unable to start the dialogue mock.'));
+      return;
+    }
     if (import.meta.env.DEV && query?.has('walk') && !viewer) {
       void import('./walk')
         .then(({ walk }) => walk(canvas, flow, query))
