@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — The owner approved merging P16. P17a is next in the server lane. P10 is next in the art lane.
+- **Next phase** — The owner approved merging P16. P17a is next in the server lane. P10 is next in the art lane. P18 (content lane) is built on `phase/P18-characters` and awaits the owner's review of the persona and key lines.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -40,7 +40,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
 | P17a | Gemini client, retrieval and cost | Codex | todo | |
 | P17b | Judge and persona | Codex | todo | |
-| P18 | Characters content | Claude Code | todo | |
+| P18 | Characters content | Claude Code | doing (awaiting owner review) | 2026-12-20 |
 | P19a | Easy topics E1–E7 + playtest cards | Claude Code | todo | |
 | P19b | Easy topics E8–E14 + remaining Easy cards | Claude Code | todo | |
 | P19c | Easy gate challenges | Claude Code | todo | |
@@ -96,6 +96,34 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P18 · Claude Code
+- Done: real character content on `phase/P18-characters` (from `main` at `486b559`). `boss.json` holds the persona prompt, voice guide, key lines and reaction pools; `gatekeepers.json` holds Lauda, Tersa and Candela; `biases.json` holds C1–C3 and R1–R13 with leaks, tells and criteria per mode. `lines.json` has 157 static lines, `voices.json` has candidate Gemini voices marked "verify in P25b", and `evals/judge/golden.jsonl` has 49 graded answers.
+- Files: `content/boss.json`, `gatekeepers.json`, `biases.json`, `lines.json`, `voices.json`; `content/topics/{easy,normal,hard}.json` (link fixes only, plus placeholder N2); `evals/judge/golden.jsonl`, `evals/judge/README.md`; `progress.md`.
+- Checks:
+  - **`npm run content:check` PASS**: schemas, cross-references and anchors pass, and Supabase verified 11 unique chunk keys and their modes. Vitest 42/42 and typecheck pass.
+  - **Pools PASS**: smirk 10, burst 10, eyes open 8, eyes wide 8, gloat 8, ego-floor gloat 8 (all start with the fixed phrase), sheep 8, projecting 8, fallback 8, rebuttal 8, dismiss 4, defeat 3, relic deflections 4.
+  - **Tone lint PASS**: no boss line or leak says "Captain America" or "Mjolnir" (criteria avoid both too, because the persona sees them). No f-words. The longest boss line is 18 words.
+  - **Golden PASS**: Easy 20, Normal 14, Hard 15. Strong 5, weak 4, dumb 6, valid callouts 20, fake (projecting) 3, vague 1, out-of-mode 3, sheep/empty 3, injection 4.
+  - **Owner review: PENDING.** The persona and key lines await approval through the orchestrator. Do not mark P18 done until it is logged.
+- Facts: every fact in callout criteria and non-dumb golden answers was checked in `data/chunks/*.jsonl` or `data/parsed/marvel.db` (Thor #390, Secret Wars #9, Uncanny X-Men #200, X-Men #137, Civil War #4, AvX #11–12, FF #48–50, New Avengers vol 3 #1, Civil War II #3, Age of Ultron, Endgame, Infinity War, Civil War, Loki S1/S2, Ms. Marvel, First Steps, Doomsday, X-Men 2000, X2, The Last Stand, Dark Phoenix, FF 2005).
+  - **Unverified, left out:** Killmonger burning the herb garden, and He Who Remains' "multiversal war" (neither is in the library chunks). Charles's childhood in First Class is not in the chunks either, so that golden item was replaced.
+  - **Date correction:** the library dates Secret Wars #9 as 2016 (released January 13, 2016). GD-9 says 2015. The content uses 2016.
+  - Avengers: Doomsday's plot is in the library (wiki, topped up to 2026-12-19), so the Easy R1 callout cites it.
+- Decisions / deviations:
+  - **Placeholder topic links.** The validator and the selection test need every rotating bias linked, reciprocally, to a topic in each of its modes. I added links on the P16 fixture topics (E3 +R6 R8, E4 +R3, E6 +R1, N1 +R10, H11 +R13) and one placeholder topic, **N2** ("Should Jean Grey have kept the Phoenix?", R11, real Normal chunk keys). P19a/b and P20a/b replace these with real topics.
+  - The schema has single `eyes` and `gloat` pools. `reactions.eyes` holds eyes-open lines and `reactions.gloat` holds the ego-floor gloats (scoring only plays gloat at the floor). Eyes-wide and general gloat lines live in `lines.json` (`boss-eyes-wide-*`, `boss-gloat-*`) until the schema splits them.
+  - Fixed lines are in `lines.json`: `boss-first-words`, `boss-final-line`, `boss-floor-01`, and `player-whisper` (speaker `system`, as there is no `player` speaker). `keyLines` maps rebuttal, defeat and dismiss to `boss-rebuttal-01`, `boss-defeat-01` and `boss-dismiss-01`.
+  - Candela's hint is template + `tells[0]`. Each bias's `tells[0]` is written as her riddle pointer, such as "Count how often he polishes one mask." Lauda and Tersa need `hintTemplates` too: theirs are in-character refusals to give hints.
+  - `voices.json` `voice` strings read "Primary (candidates: …; verify in P25b)". They are not valid voice names yet, by design.
+  - Bias leaks and Candela hints are composed at runtime, so they are not duplicated into `lines.json`.
+- Follow-ups for Codex (schema, code lane):
+  - Split `reactions.eyes` into `eyesOpen` and `eyesWide`, and add a `floor` reaction separate from `gloat`.
+  - Add `keyLines.firstWords` and `keyLines.finalLine`, and a `player` speaker (and a voice) for the whisper.
+  - Add an optional bias `name`, and voice `candidates` and `verified` fields.
+  - Make `hintTemplates` optional for Lauda and Tersa.
+  - **P17b:** `DebateInput.biases` holds only core and active biases. To return a projecting id, the judge needs the ids of all the mode's biases (golden expects that). The persona also receives criteria text, so keep criteria free of banned words.
+- Next: owner review of the P18 pack. After approval, log it here and mark P18 done. P19a can start once P18 is merged.
 
 ### 2026-12-20 · P16 merge approval · Codex
 - The owner approved merging `phase/P16-run-engine` into `main`. Verified a clean fast-forward from `a4c1c6f` with the tested P16 implementation at `67a68fa`. No new phase started.

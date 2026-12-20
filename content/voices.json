@@ -1,18 +1,18 @@
 {
   "boss": {
-    "voice": "mock",
-    "style": "Imperious"
+    "voice": "Algenib (candidates: Algenib, Charon, Orus; verify in P25b)",
+    "style": "Speak as an ancient, bored god on a stone throne: low, slow and gravelly, with dry contempt and unhurried pauses before the insult. Quiet menace, never shouting, except in an outburst, which is loud and sharp, then cold again. When he is losing, the voice wavers."
   },
   "lauda": {
-    "voice": "mock",
-    "style": "Sly"
+    "voice": "Leda (candidates: Leda, Laomedeia, Autonoe; verify in P25b)",
+    "style": "Speak as a breathless, adoring fan who is snooty to strangers: bright, quick and sing-song when praising His Divinity, sharp and dismissive to the pilgrim. Gushing, never seductive."
   },
   "tersa": {
-    "voice": "mock",
-    "style": "Precise"
+    "voice": "Kore (candidates: Kore, Pulcherrima, Erinome; verify in P25b)",
+    "style": "Speak as someone bored and impatient: clipped, flat and fast, with an audible sigh between sentences and no warmth."
   },
   "candela": {
-    "voice": "mock",
-    "style": "Warm"
+    "voice": "Sulafat (candidates: Sulafat, Vindemiatrix, Achernar; verify in P25b)",
+    "style": "Speak as a kind, ancient guardian: warm, soft and unhurried, a little sad, gently encouraging. Hints are whispered."
   }
 }

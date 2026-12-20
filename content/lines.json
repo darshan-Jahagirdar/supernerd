@@ -1,92 +1,787 @@
 [
   {
-    "id": "smirk",
+    "id": "boss-first-words",
     "speaker": "boss",
-    "text": "Check your facts."
+    "text": "Let's get you thrown out of here in a minute."
   },
   {
-    "id": "burst",
+    "id": "boss-final-line",
     "speaker": "boss",
-    "text": "How dare you!"
+    "text": "I am God of Comics."
   },
   {
-    "id": "eyes",
-    "speaker": "boss",
-    "text": "Now you have my attention."
+    "id": "player-whisper",
+    "speaker": "system",
+    "text": "…I am Super Nerd."
   },
   {
-    "id": "gloat",
+    "id": "boss-smirk-01",
     "speaker": "boss",
-    "text": "Facts. How quaint. You still don’t know me."
+    "text": "Wrong. Confidently wrong, which is my favourite kind. Go on, tell me another fairy tale."
   },
   {
-    "id": "sheep",
+    "id": "boss-smirk-02",
     "speaker": "boss",
-    "text": "Another sheep."
+    "text": "That never happened. You're not arguing with me now, pilgrim. You're arguing with the source."
   },
   {
-    "id": "projecting",
+    "id": "boss-smirk-03",
+    "speaker": "boss",
+    "text": "Bold claim. No evidence. You're not a scholar, child. You're a rumour."
+  },
+  {
+    "id": "boss-smirk-04",
+    "speaker": "boss",
+    "text": "Did you read that on a cereal box? Check your facts, then come back."
+  },
+  {
+    "id": "boss-smirk-05",
+    "speaker": "boss",
+    "text": "You dodged that question so hard I almost respected the footwork."
+  },
+  {
+    "id": "boss-smirk-06",
+    "speaker": "boss",
+    "text": "That's not an argument. That's a vibe with punctuation."
+  },
+  {
+    "id": "boss-smirk-07",
+    "speaker": "boss",
+    "text": "Interesting. Every word of it was wrong, but interesting."
+  },
+  {
+    "id": "boss-smirk-08",
+    "speaker": "boss",
+    "text": "Ah, the classic. Say it loudly and hope nobody checks. I checked."
+  },
+  {
+    "id": "boss-smirk-09",
+    "speaker": "boss",
+    "text": "Feel that? A crack just closed. Your mistakes are very healing."
+  },
+  {
+    "id": "boss-smirk-10",
+    "speaker": "boss",
+    "text": "Cite something, tourist. Anything. A page. A scene. A single frame."
+  },
+  {
+    "id": "boss-burst-01",
+    "speaker": "boss",
+    "text": "Enough! You don't get to read me like one of your cheap paperbacks!"
+  },
+  {
+    "id": "boss-burst-02",
+    "speaker": "boss",
+    "text": "Damn you! Who told you that? Who have you been talking to?"
+  },
+  {
+    "id": "boss-burst-03",
+    "speaker": "boss",
+    "text": "Silence! I am not some character for you to analyse, pilgrim!"
+  },
+  {
+    "id": "boss-burst-04",
+    "speaker": "boss",
+    "text": "How dare you! I built this collection. Every page. Every spine. Mine!"
+  },
+  {
+    "id": "boss-burst-05",
+    "speaker": "boss",
+    "text": "That is not— You know nothing about me. Nothing!"
+  },
+  {
+    "id": "boss-burst-06",
+    "speaker": "boss",
+    "text": "Stop looking at me like that. Like you've found the missing issue."
+  },
+  {
+    "id": "boss-burst-07",
+    "speaker": "boss",
+    "text": "Hell. Fine. One lucky shot. It will not happen twice!"
+  },
+  {
+    "id": "boss-burst-08",
+    "speaker": "boss",
+    "text": "You think one clever sentence makes you worthy? It doesn't. It doesn't!"
+  },
+  {
+    "id": "boss-burst-09",
+    "speaker": "boss",
+    "text": "Who let you in here? Who taught you to argue like that?"
+  },
+  {
+    "id": "boss-burst-10",
+    "speaker": "boss",
+    "text": "Wipe that look off your face. I am above this. I am above all of it!"
+  },
+  {
+    "id": "boss-eyes-open-01",
+    "speaker": "boss",
+    "text": "Hm. Now that's an argument. Fine. I'm listening."
+  },
+  {
+    "id": "boss-eyes-open-02",
+    "speaker": "boss",
+    "text": "You've earned one look, pilgrim. Don't waste it."
+  },
+  {
+    "id": "boss-eyes-open-03",
+    "speaker": "boss",
+    "text": "Well. The tourist brought a map. Continue."
+  },
+  {
+    "id": "boss-eyes-open-04",
+    "speaker": "boss",
+    "text": "Interesting. Most of them never make me open my eyes."
+  },
+  {
+    "id": "boss-eyes-open-05",
+    "speaker": "boss",
+    "text": "That had evidence in it. Real evidence. How unusual. Go on."
+  },
+  {
+    "id": "boss-eyes-open-06",
+    "speaker": "boss",
+    "text": "So you've actually read something. Let's see how deep it goes."
+  },
+  {
+    "id": "boss-eyes-open-07",
+    "speaker": "boss",
+    "text": "All right. You have my attention. That's more dangerous for you than for me."
+  },
+  {
+    "id": "boss-eyes-open-08",
+    "speaker": "boss",
+    "text": "A real case. I'd almost forgotten what one sounds like."
+  },
+  {
+    "id": "boss-eyes-wide-01",
+    "speaker": "boss",
+    "text": "Where did you learn to argue like that? Who sent you?"
+  },
+  {
+    "id": "boss-eyes-wide-02",
+    "speaker": "boss",
+    "text": "No. No, that's not how this goes. Pilgrims don't get this far."
+  },
+  {
+    "id": "boss-eyes-wide-03",
+    "speaker": "boss",
+    "text": "You sound like someone I used to know. I don't like it."
+  },
+  {
+    "id": "boss-eyes-wide-04",
+    "speaker": "boss",
+    "text": "Stop. Start again. Slower. So I can find the flaw."
+  },
+  {
+    "id": "boss-eyes-wide-05",
+    "speaker": "boss",
+    "text": "You think you could sit up here? You couldn't carry the weight of it."
+  },
+  {
+    "id": "boss-eyes-wide-06",
+    "speaker": "boss",
+    "text": "I've read everything. Everything. So why don't I have an answer for that?"
+  },
+  {
+    "id": "boss-eyes-wide-07",
+    "speaker": "boss",
+    "text": "Keep your voice down. The walls in here remember things."
+  },
+  {
+    "id": "boss-eyes-wide-08",
+    "speaker": "boss",
+    "text": "That's a dangerous thing to know, child. Very dangerous."
+  },
+  {
+    "id": "boss-gloat-01",
+    "speaker": "boss",
+    "text": "Ten questions, and you're spending them like loose change."
+  },
+  {
+    "id": "boss-gloat-02",
+    "speaker": "boss",
+    "text": "Arguments like that are why I keep the comics locked away. They'd only be misread."
+  },
+  {
+    "id": "boss-gloat-03",
+    "speaker": "boss",
+    "text": "Look at that. Not a scratch. Polished stone, as always."
+  },
+  {
+    "id": "boss-gloat-04",
+    "speaker": "boss",
+    "text": "Another pilgrim, another sermon. I'm still on the throne."
+  },
+  {
+    "id": "boss-gloat-05",
+    "speaker": "boss",
+    "text": "You aimed at the halo? You hit the air near the halo."
+  },
+  {
+    "id": "boss-gloat-06",
+    "speaker": "boss",
+    "text": "Keep going. Every weak answer makes this throne a little more comfortable."
+  },
+  {
+    "id": "boss-gloat-07",
+    "speaker": "boss",
+    "text": "I've been out-argued by better. Actually, no. I haven't."
+  },
+  {
+    "id": "boss-gloat-08",
+    "speaker": "boss",
+    "text": "Was that your best? Say yes. It'll make the walk back easier."
+  },
+  {
+    "id": "boss-floor-01",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me."
+  },
+  {
+    "id": "boss-floor-02",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. Throw all the evidence you like."
+  },
+  {
+    "id": "boss-floor-03",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. Stone doesn't crack for footnotes."
+  },
+  {
+    "id": "boss-floor-04",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. Try looking up from the page."
+  },
+  {
+    "id": "boss-floor-05",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. And you never will."
+  },
+  {
+    "id": "boss-floor-06",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. Read the room, pilgrim, not just the books."
+  },
+  {
+    "id": "boss-floor-07",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. Your arguments bounce. Ask yourself why."
+  },
+  {
+    "id": "boss-floor-08",
+    "speaker": "boss",
+    "text": "Facts. How quaint. You still don't know me. You're debating the stories. Debate me."
+  },
+  {
+    "id": "boss-sheep-01",
+    "speaker": "boss",
+    "text": "Agreeing with me? Baa. Another sheep."
+  },
+  {
+    "id": "boss-sheep-02",
+    "speaker": "boss",
+    "text": "You came all this way to repeat me back to myself? Baa."
+  },
+  {
+    "id": "boss-sheep-03",
+    "speaker": "boss",
+    "text": "A pilgrim who agrees with God. How original. Baa."
+  },
+  {
+    "id": "boss-sheep-04",
+    "speaker": "boss",
+    "text": "I don't need an echo. I have a whole cathedral for that."
+  },
+  {
+    "id": "boss-sheep-05",
+    "speaker": "boss",
+    "text": "Flattery isn't an argument. Ask Lauda. She's been trying for years."
+  },
+  {
+    "id": "boss-sheep-06",
+    "speaker": "boss",
+    "text": "If you agree with me, why are you still standing there? Go home, little lamb."
+  },
+  {
+    "id": "boss-sheep-07",
+    "speaker": "boss",
+    "text": "Baa. That's the sound your argument makes."
+  },
+  {
+    "id": "boss-sheep-08",
+    "speaker": "boss",
+    "text": "Of course I'm right. I didn't need you to tell me. Next."
+  },
+  {
+    "id": "boss-projecting-01",
     "speaker": "boss",
     "text": "Projecting, pilgrim?"
   },
   {
-    "id": "rebuttal",
+    "id": "boss-projecting-02",
     "speaker": "boss",
-    "text": "Can you defend that?"
+    "text": "Wrong bias. That one's yours, not mine. Keep it."
   },
   {
-    "id": "defeat",
+    "id": "boss-projecting-03",
     "speaker": "boss",
-    "text": "Then face my collection."
+    "text": "You've written a whole theory about me, and it's fan fiction."
   },
   {
-    "id": "dismiss",
+    "id": "boss-projecting-04",
     "speaker": "boss",
-    "text": "Back to the bridge!"
+    "text": "Cute guess. Wrong door. Knock again."
   },
   {
-    "id": "rest",
+    "id": "boss-projecting-05",
     "speaker": "boss",
-    "text": "The God of Comics is resting…"
+    "text": "That's not me. That's a costume you sewed for me."
   },
   {
-    "id": "lauda-pass",
+    "id": "boss-projecting-06",
+    "speaker": "boss",
+    "text": "Psychoanalysing a god? Get it right first. You didn't."
+  },
+  {
+    "id": "boss-projecting-07",
+    "speaker": "boss",
+    "text": "You're describing someone. Not me. Maybe try a mirror."
+  },
+  {
+    "id": "boss-projecting-08",
+    "speaker": "boss",
+    "text": "Close your notebook, detective. That case is closed, and you lost it."
+  },
+  {
+    "id": "boss-fallback-01",
+    "speaker": "boss",
+    "text": "The God of Comics is resting… Say that again."
+  },
+  {
+    "id": "boss-fallback-02",
+    "speaker": "boss",
+    "text": "I didn't catch that. I rarely bother to. Again."
+  },
+  {
+    "id": "boss-fallback-03",
+    "speaker": "boss",
+    "text": "Hm. Repeat it, pilgrim. Louder, and with evidence."
+  },
+  {
+    "id": "boss-fallback-04",
+    "speaker": "boss",
+    "text": "My attention wandered. Your argument gave it no reason to stay."
+  },
+  {
+    "id": "boss-fallback-05",
+    "speaker": "boss",
+    "text": "Say it again. Slowly. Pretend I care."
+  },
+  {
+    "id": "boss-fallback-06",
+    "speaker": "boss",
+    "text": "Silence, then. Even that beats most answers."
+  },
+  {
+    "id": "boss-fallback-07",
+    "speaker": "boss",
+    "text": "The halo hums. The throne waits. Try that once more."
+  },
+  {
+    "id": "boss-fallback-08",
+    "speaker": "boss",
+    "text": "Not worth a reply. Make the next one worth it."
+  },
+  {
+    "id": "boss-rebuttal-01",
+    "speaker": "boss",
+    "text": "Is that it? Defend it, pilgrim. I'm waiting."
+  },
+  {
+    "id": "boss-rebuttal-02",
+    "speaker": "boss",
+    "text": "Cute. Now prove it."
+  },
+  {
+    "id": "boss-rebuttal-03",
+    "speaker": "boss",
+    "text": "I've heard better arguments from the gargoyles."
+  },
+  {
+    "id": "boss-rebuttal-04",
+    "speaker": "boss",
+    "text": "Fine. Tell me why that matters. Then tell me why I should care."
+  },
+  {
+    "id": "boss-rebuttal-05",
+    "speaker": "boss",
+    "text": "Partial credit for effort. None for substance."
+  },
+  {
+    "id": "boss-rebuttal-06",
+    "speaker": "boss",
+    "text": "There's a point in there somewhere. Find it."
+  },
+  {
+    "id": "boss-rebuttal-07",
+    "speaker": "boss",
+    "text": "Hm. Go on. You're nearly interesting."
+  },
+  {
+    "id": "boss-rebuttal-08",
+    "speaker": "boss",
+    "text": "Every pilgrim thinks they're the first to say that."
+  },
+  {
+    "id": "boss-defeat-01",
+    "speaker": "boss",
+    "text": "Enough words. If you won't leave, my collection will throw you out."
+  },
+  {
+    "id": "boss-defeat-02",
+    "speaker": "boss",
+    "text": "So you can talk. Let's see if you can dodge."
+  },
+  {
+    "id": "boss-defeat-03",
+    "speaker": "boss",
+    "text": "Fine. No more debate. Catch, pilgrim."
+  },
+  {
+    "id": "boss-dismiss-01",
+    "speaker": "boss",
+    "text": "Time's up, tourist. I said a minute. I was generous."
+  },
+  {
+    "id": "boss-dismiss-02",
+    "speaker": "boss",
+    "text": "That's all your questions. Back across the bridge."
+  },
+  {
+    "id": "boss-dismiss-03",
+    "speaker": "boss",
+    "text": "Thank you for visiting. The comics stay. You go."
+  },
+  {
+    "id": "boss-dismiss-04",
+    "speaker": "boss",
+    "text": "Out. The doors close behind you. They always do."
+  },
+  {
+    "id": "boss-relic-01",
+    "speaker": "boss",
+    "text": "Decorations."
+  },
+  {
+    "id": "boss-relic-02",
+    "speaker": "boss",
+    "text": "Decorations. Next question."
+  },
+  {
+    "id": "boss-relic-03",
+    "speaker": "boss",
+    "text": "We are not discussing what's under the glass."
+  },
+  {
+    "id": "boss-relic-04",
+    "speaker": "boss",
+    "text": "That hammer is furniture. Move on."
+  },
+  {
+    "id": "lauda-greet-01",
     "speaker": "lauda",
-    "text": "You may pass."
+    "text": "Ugh, another pilgrim. His Divinity is very busy being magnificent, so make this quick."
   },
   {
-    "id": "lauda-fail",
+    "id": "lauda-greet-02",
     "speaker": "lauda",
-    "text": "Try again from the bridge."
+    "text": "Stop gawking at the doors. Gawk at the throne, like a normal person. His Divinity deserves it."
   },
   {
-    "id": "tersa-pass",
+    "id": "lauda-greet-03",
+    "speaker": "lauda",
+    "text": "Did you wipe your feet? His Divinity can smell a tourist from the bridge."
+  },
+  {
+    "id": "lauda-intro-01",
+    "speaker": "lauda",
+    "text": "His Divinity read every issue twice before you were born. Now, three truths. Well. Mostly truths."
+  },
+  {
+    "id": "lauda-intro-02",
+    "speaker": "lauda",
+    "text": "Three claims. One is false. Find it, tell me why, and maybe I'll let you pass."
+  },
+  {
+    "id": "lauda-intro-03",
+    "speaker": "lauda",
+    "text": "I'll say three things. Two are true. One is a lie. Guess wrong and you walk."
+  },
+  {
+    "id": "lauda-crush-01",
+    "speaker": "lauda",
+    "text": "He spoke to me once. Well, near me. Well, in my general direction. Best day of my life."
+  },
+  {
+    "id": "lauda-crush-02",
+    "speaker": "lauda",
+    "text": "I keep a list of everything His Divinity has ever said. It's a short list. He's very selective."
+  },
+  {
+    "id": "lauda-crush-03",
+    "speaker": "lauda",
+    "text": "If He ever opened His eyes and looked at me, I think I'd crumble. Literally. I'm stone."
+  },
+  {
+    "id": "lauda-crush-04",
+    "speaker": "lauda",
+    "text": "Don't you dare look at Him like that. Only I get to look at Him like that."
+  },
+  {
+    "id": "lauda-pass-01",
+    "speaker": "lauda",
+    "text": "Fine. You found it. Don't tell His Divinity I opened my eyes for you."
+  },
+  {
+    "id": "lauda-pass-02",
+    "speaker": "lauda",
+    "text": "Hmph. Correct. Lucky. Go on, the next gate will humble you."
+  },
+  {
+    "id": "lauda-pass-03",
+    "speaker": "lauda",
+    "text": "You're right, and I hate it. Go. And bow when you see Him. Properly."
+  },
+  {
+    "id": "lauda-pass-04",
+    "speaker": "lauda",
+    "text": "Ugh. Right answer. His Divinity would have found it faster, obviously."
+  },
+  {
+    "id": "lauda-fail-01",
+    "speaker": "lauda",
+    "text": "Wrong! Oh, that's delightful. Back to the bridge, pilgrim. I'll tell His Divinity you tried."
+  },
+  {
+    "id": "lauda-fail-02",
+    "speaker": "lauda",
+    "text": "You fell for it. Of course you did. Everything about Him sounds true."
+  },
+  {
+    "id": "lauda-fail-03",
+    "speaker": "lauda",
+    "text": "No. Off you go. His Divinity doesn't receive guests who can't read."
+  },
+  {
+    "id": "lauda-fail-04",
+    "speaker": "lauda",
+    "text": "Wrong pick, or a reason that doesn't hold. Either way, the bridge is that way. Mind the drop."
+  },
+  {
+    "id": "tersa-greet-01",
     "speaker": "tersa",
-    "text": "You may pass."
+    "text": "Ugh. Another one."
   },
   {
-    "id": "tersa-fail",
+    "id": "tersa-greet-02",
     "speaker": "tersa",
-    "text": "Try again from the bridge."
+    "text": "You. Here. Fine."
   },
   {
-    "id": "candela-pass",
-    "speaker": "candela",
-    "text": "You may pass."
+    "id": "tersa-greet-03",
+    "speaker": "tersa",
+    "text": "I don't care who you are. Let's go."
   },
   {
-    "id": "candela-fail",
+    "id": "tersa-intro-01",
+    "speaker": "tersa",
+    "text": "Three clues. Sixty seconds. Try not to waste either."
+  },
+  {
+    "id": "tersa-intro-02",
+    "speaker": "tersa",
+    "text": "Connect two. Make it make sense. Go."
+  },
+  {
+    "id": "tersa-intro-03",
+    "speaker": "tersa",
+    "text": "Clues. Theory. Sixty seconds. Questions? Too bad."
+  },
+  {
+    "id": "tersa-timer-01",
+    "speaker": "tersa",
+    "text": "Thirty seconds."
+  },
+  {
+    "id": "tersa-timer-02",
+    "speaker": "tersa",
+    "text": "Ten."
+  },
+  {
+    "id": "tersa-timer-03",
+    "speaker": "tersa",
+    "text": "Time."
+  },
+  {
+    "id": "tersa-interrupt-01",
+    "speaker": "tersa",
+    "text": "Get to the point."
+  },
+  {
+    "id": "tersa-interrupt-02",
+    "speaker": "tersa",
+    "text": "Faster."
+  },
+  {
+    "id": "tersa-interrupt-03",
+    "speaker": "tersa",
+    "text": "I asked for a theory, not a podcast."
+  },
+  {
+    "id": "tersa-pass-01",
+    "speaker": "tersa",
+    "text": "Fine. That works. Go."
+  },
+  {
+    "id": "tersa-pass-02",
+    "speaker": "tersa",
+    "text": "Two clues, one theory. Acceptable. Leave."
+  },
+  {
+    "id": "tersa-pass-03",
+    "speaker": "tersa",
+    "text": "Correct. Don't make it a whole thing."
+  },
+  {
+    "id": "tersa-pass-04",
+    "speaker": "tersa",
+    "text": "Ugh. You pass. Next gate is her problem."
+  },
+  {
+    "id": "tersa-fail-01",
+    "speaker": "tersa",
+    "text": "No. That's two guesses in a trench coat. Out."
+  },
+  {
+    "id": "tersa-fail-02",
+    "speaker": "tersa",
+    "text": "Time. Wasted. Bridge."
+  },
+  {
+    "id": "tersa-fail-03",
+    "speaker": "tersa",
+    "text": "That connects nothing. Goodbye."
+  },
+  {
+    "id": "tersa-fail-04",
+    "speaker": "tersa",
+    "text": "Wrong. I'd sigh, but you're not worth the breath."
+  },
+  {
+    "id": "candela-greet-01",
     "speaker": "candela",
-    "text": "Try again from the bridge."
+    "text": "Welcome, traveller. Sit a moment. You've come further than most."
+  },
+  {
+    "id": "candela-greet-02",
+    "speaker": "candela",
+    "text": "You have a steady look for a pilgrim. Let's see if you have a steady voice."
+  },
+  {
+    "id": "candela-greet-03",
+    "speaker": "candela",
+    "text": "I've waited here a long time. Show me what you believe."
+  },
+  {
+    "id": "candela-intro-01",
+    "speaker": "candela",
+    "text": "Pick a side. I'll push back twice, fairly. Hold your ground with something real, and the doors are yours."
+  },
+  {
+    "id": "candela-intro-02",
+    "speaker": "candela",
+    "text": "Choose, then defend. I won't be cruel. I will be thorough."
+  },
+  {
+    "id": "candela-pushback-01",
+    "speaker": "candela",
+    "text": "That's a fair start. But what would someone on the other side point to?"
+  },
+  {
+    "id": "candela-pushback-02",
+    "speaker": "candela",
+    "text": "I hear you. Is there a scene, or an issue, that proves it?"
+  },
+  {
+    "id": "candela-pushback-03",
+    "speaker": "candela",
+    "text": "Careful. That sounds close to the opposite of what you said before."
+  },
+  {
+    "id": "candela-pass-01",
+    "speaker": "candela",
+    "text": "You held, and with evidence. He was like you, once. Remember that."
+  },
+  {
+    "id": "candela-pass-02",
+    "speaker": "candela",
+    "text": "Well done. The doors will open. Lean closer. I have something for you."
+  },
+  {
+    "id": "candela-pass-03",
+    "speaker": "candela",
+    "text": "Steady and fair. The Sage would have liked you."
+  },
+  {
+    "id": "candela-pass-04",
+    "speaker": "candela",
+    "text": "You didn't flinch. Go on, and listen to him closely. He tells on himself."
+  },
+  {
+    "id": "candela-fail-01",
+    "speaker": "candela",
+    "text": "Not today, I'm afraid. You let go of your own side. Come back stronger."
+  },
+  {
+    "id": "candela-fail-02",
+    "speaker": "candela",
+    "text": "You changed your answer when I pressed. He'll press harder. Rest, and return."
+  },
+  {
+    "id": "candela-fail-03",
+    "speaker": "candela",
+    "text": "That was brave, but it wasn't evidence. The bridge will still be here tomorrow."
+  },
+  {
+    "id": "candela-fail-04",
+    "speaker": "candela",
+    "text": "I'm sorry. I'd open the doors for you if I could. Come back."
+  },
+  {
+    "id": "candela-lore-01",
+    "speaker": "candela",
+    "text": "That halo doesn't belong to the one who wears it."
+  },
+  {
+    "id": "candela-lore-02",
+    "speaker": "candela",
+    "text": "He was a reader once. The best I ever saw. Then he stopped sharing."
+  },
+  {
+    "id": "candela-lore-03",
+    "speaker": "candela",
+    "text": "The Sage kept every book open. I keep hoping someone will open them again."
   },
   {
     "id": "Mjolnir",
     "speaker": "candela",
-    "text": "Leave it under glass."
+    "text": "Those were the Sage's. The glass opens for the worthy. He tried once. Only once."
   },
   {
     "id": "Stormbreaker",
     "speaker": "candela",
-    "text": "Leave it under glass."
+    "text": "The axe was the Sage's too. It answers only to the worthy. He never looks this way."
   }
 ]

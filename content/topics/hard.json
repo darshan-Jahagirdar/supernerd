@@ -19,8 +19,9 @@
       }
     },
     "biases": [
+      "R2",
       "R12",
-      "R2"
+      "R13"
     ],
     "strong": [
       "Consider what the Surfer sensed."

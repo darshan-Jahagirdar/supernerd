@@ -27,13 +27,51 @@
       }
     },
     "biases": [
-      "R9"
+      "R9",
+      "R10"
     ],
     "strong": [
       "His machine endangered others."
     ],
     "dumb": [
       "Magneto’s."
+    ]
+  },
+  {
+    "id": "N2",
+    "question": "Should Jean Grey have kept the Phoenix?",
+    "stance": "Yes. Power should never be given up.",
+    "rationale": "The Phoenix made Jean the most powerful mutant alive.",
+    "bestCase": {
+      "boss": "In Dark Phoenix, a cosmic force made Jean far more powerful.",
+      "player": "In X2, Jean sacrificed herself to save her teammates at Alkali Lake."
+    },
+    "evidence": {
+      "normal": {
+        "boss": [
+          "836ede35cb441073cd73a84a84f11dd610c8b08a"
+        ],
+        "player": [
+          "dc75bf9ccc5a54f8227c30fa026a4526e504718e"
+        ]
+      },
+      "hard": {
+        "boss": [
+          "836ede35cb441073cd73a84a84f11dd610c8b08a"
+        ],
+        "player": [
+          "dc75bf9ccc5a54f8227c30fa026a4526e504718e"
+        ]
+      }
+    },
+    "biases": [
+      "R11"
+    ],
+    "strong": [
+      "Jean sacrificed herself to save her teammates."
+    ],
+    "dumb": [
+      "Yes. Power should never be given up."
     ]
   }
 ]

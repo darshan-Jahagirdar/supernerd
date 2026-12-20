@@ -8,15 +8,21 @@
         "hard"
       ],
       "leaks": [
-        "Flag boy."
+        "The flag boy again? Spare me.",
+        "The flag boy breaks the rules and they call it principle. Anyone else does it, it's a crime.",
+        "A shield is a frisbee for people with no ideas.",
+        "Rules for everyone, the flag boy says. Except him, he means."
       ],
       "tells": [
-        "He neglects the shield."
+        "Ask why one shield gathers dust on the lowest shelf.",
+        "Steve Rogers' shield is dusty, cracked and on the bottom shelf.",
+        "He calls Steve Rogers \"the flag boy\" and never uses his name.",
+        "On every topic about Rogers, he takes the other side."
       ],
       "criteria": {
-        "easy": "You excuse Stark but condemn Rogers",
-        "normal": "You excuse Stark but condemn Rogers",
-        "hard": "You excuse Stark but condemn Rogers"
+        "easy": "Valid if the player shows he excuses in others what he condemns in Steve Rogers, with a specific MCU example. For instance, he condemns Rogers for refusing the Sokovia Accords (the 2016 MCU film Civil War) but excuses Tony Stark, who built Ultron in secret as his own peacekeeping program (Avengers: Age of Ultron). Merely saying he hates Rogers is not enough.",
+        "normal": "Valid if the player shows he excuses in others what he condemns in Steve Rogers, with a specific example from the MCU or the Fox films. For instance, he condemns Rogers for refusing the Sokovia Accords (the 2016 MCU film Civil War) but excuses Tony Stark building Ultron in secret (Avengers: Age of Ultron). Merely saying he hates Rogers is not enough.",
+        "hard": "Valid if the player shows he excuses in others what he condemns in Steve Rogers, with a specific example from any source. For instance, he condemns Rogers' stand against registration in Civil War (2006) but excuses the pro-registration side, whose Thor clone, built by Tony Stark and Reed Richards, killed Goliath in Civil War #4. MCU examples also count. Merely saying he hates Rogers is not enough."
       },
       "topics": [
         "E1"
@@ -30,15 +36,21 @@
         "hard"
       ],
       "leaks": [
-        "Leave the hammer out of it."
+        "Decorations. Next question.",
+        "Leave that hammer out of it.",
+        "Worthiness is a story they tell people who can't win.",
+        "We are not discussing what's under the glass."
       ],
       "tells": [
-        "He avoids the glass."
+        "Notice where his gaze never falls: the two cases under glass.",
+        "He never looks at the sealed glass.",
+        "His voice drops when worthiness comes up.",
+        "He says \"that hammer\" and changes the subject."
       ],
       "criteria": {
-        "easy": "You dodge the question of worthiness",
-        "normal": "You dodge the question of worthiness",
-        "hard": "You dodge the question of worthiness"
+        "easy": "Valid if the player brings up worthiness with MCU evidence and points at his deflection. At the Avengers party in Avengers: Age of Ultron, only Steve Rogers moved Thor's hammer, slightly; in Avengers: Endgame, Rogers wields it against Thanos. His dodge, or his refusal to discuss the sealed relics, is the tell.",
+        "normal": "Valid if the player brings up worthiness with evidence from the MCU or the Fox films and points at his deflection. For instance, Steve Rogers moved Thor's hammer slightly at the party in Avengers: Age of Ultron and wields it in Avengers: Endgame. His dodge is the tell.",
+        "hard": "Valid if the player brings up worthiness with specific evidence and points at his deflection. Thor #390 (1988): Steve Rogers lifts the hammer, and Thor says only someone worthy could. MCU examples (Age of Ultron, Endgame) also count. His dodge is the tell."
       },
       "topics": [
         "E4"
@@ -52,15 +64,21 @@
         "hard"
       ],
       "leaks": [
-        "Kindness is boring."
+        "Kindness is boring. Swagger sells.",
+        "Give me a villain with style over a hero with manners.",
+        "Nice heroes are wallpaper.",
+        "The arrogant ones are the only ones worth reading."
       ],
       "tells": [
-        "He sneers at kindness."
+        "See whose faces he keeps closest: the proud ones, never the gentle.",
+        "He sneers at humble, smiling heroes.",
+        "He praises Loki, Thanos and early Tony Stark.",
+        "To him, kindness is a punchline."
       ],
       "criteria": {
-        "easy": "Tony became great by being kind",
-        "normal": "Tony became great by being kind",
-        "hard": "Tony became great by being kind"
+        "easy": "Valid if the player shows his cocky favourites became great by turning kind, with MCU evidence. Loki takes He Who Remains' place on the throne at the end of time to hold the timelines together (Loki season 2, \"Glorious Purpose\"); Tony Stark gives his life using the Stones (Avengers: Endgame).",
+        "normal": "Valid if the player shows his cocky favourites became great by turning kind, with evidence from the MCU or the Fox films: Loki taking the throne at the end of time to hold the timelines (Loki season 2, \"Glorious Purpose\") or Tony Stark's sacrifice (Avengers: Endgame).",
+        "hard": "Valid if the player shows his cocky favourites became great by turning kind, with specific evidence from any source: for instance Loki holding the timelines together (Loki season 2, \"Glorious Purpose\") or Tony Stark's sacrifice (Avengers: Endgame), or a library-cited comics example."
       },
       "topics": [
         "E3",
@@ -70,6 +88,33 @@
   ],
   "rotating": [
     {
+      "id": "R1",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Doom is the only adult in any room he enters.",
+        "Victor didn't lose. The universe failed to deserve him.",
+        "A man who rules alone never has to compromise.",
+        "Doom had a plan. Everyone else had feelings."
+      ],
+      "tells": [
+        "Count how often he polishes one mask.",
+        "Doom's mask is the only polished thing in the hall, kept like a shrine.",
+        "He always sides with Doom."
+      ],
+      "criteria": {
+        "easy": "Valid if the player uses Avengers: Doomsday, from the library only, to show Doom is no ideal and ties it to him: Doom started the incursions out of revenge, destroyed Earth-10005, and sacrificed James to rule a single rebuilt world as God Emperor. A ruler who hoards a world, like he hoards the comics.",
+        "normal": "Valid if the player shows Doom is no ideal and ties it to him. Fantastic Four (2005): Doom loses when the four fight him together (Johnny's heat, Sue's force field, then Ben and Reed freeze him with water). Doom alone loses to a family. The Easy evidence from Avengers: Doomsday also counts.",
+        "hard": "Valid if the player cites Secret Wars #9 (2016): even God Emperor Doom concedes that Reed could have done better with his power, and the Molecule Man gives that power to Reed. Ties it to him: his idol admitted someone else deserved the throne. Fantastic Four (2005) and Avengers: Doomsday evidence also count."
+      },
+      "topics": [
+        "E6"
+      ]
+    },
+    {
       "id": "R2",
       "modes": [
         "easy",
@@ -77,21 +122,53 @@
         "hard"
       ],
       "leaks": [
-        "Results first."
+        "Results matter. Tears don't.",
+        "Someone has to make the hard call. Usually me.",
+        "Thanos balanced the books. Somebody had to.",
+        "Order is worth any price."
       ],
       "tells": [
-        "He excuses the cost of victory."
+        "When he speaks of sacrifice, ask whose. It is never his own.",
+        "He backs Thanos, He Who Remains and the Illuminati.",
+        "He says \"necessary\" when he means \"convenient\"."
       ],
       "criteria": {
-        "easy": "You would reject that cost yourself",
-        "normal": "You would reject that cost yourself",
-        "hard": "You would reject that cost yourself"
+        "easy": "Valid if the player turns his logic on him: if the ends justify the means, then a pilgrim taking his throne to free the comics is justified too. Needs a specific MCU example of the logic he backs: Thanos killed Gamora on Vormir for the Soul Stone (Avengers: Infinity War), or He Who Remains built the TVA, which prunes anyone who strays (Loki season 1).",
+        "normal": "Valid if the player turns his logic on him (then taking his throne for the greater good is justified too), with a specific MCU or Fox example of the logic: Thanos killing Gamora for the Soul Stone (Avengers: Infinity War), or Magneto testing his mutation machine on Senator Kelly (X-Men, 2000).",
+        "hard": "Valid if the player turns his logic on him with a specific example: the Illuminati meeting in secret to decide the world's fate (New Avengers vol 3 #1, 2013), or acting on Ulysses' predictions before anything happens (Civil War II, 2016). He would never accept either used on him. MCU and Fox examples also count."
       },
       "topics": [
         "E1",
         "E2",
         "E9",
         "H11"
+      ]
+    },
+    {
+      "id": "R3",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Successors are cover versions. Nobody wants a cover version.",
+        "Hand a shield to someone else and it's just a shield.",
+        "The original or nothing.",
+        "Legacy is a polite word for second place."
+      ],
+      "tells": [
+        "Ask who sat on this throne before him.",
+        "He sneers at Sam Wilson carrying the shield and at Jane Foster holding the hammer.",
+        "He calls every successor \"a cover version\"."
+      ],
+      "criteria": {
+        "easy": "Valid if the player points out that he is a legacy character himself: he replaced the Sage on this throne. Stronger with MCU support: Steve Rogers chose to give Sam Wilson his shield and the mantle (Avengers: Endgame), and Sam wears it in The Falcon and the Winter Soldier.",
+        "normal": "Valid if the player points out that he is a legacy character himself: he replaced the Sage on this throne. Stronger with MCU or Fox support, such as Rogers giving Sam Wilson the shield (Avengers: Endgame).",
+        "hard": "Valid if the player points out that he is a legacy character himself: he replaced the Sage on this throne. Stronger with a cited succession from any source, such as Rogers giving Sam Wilson the shield (Avengers: Endgame) or a library-cited comics legacy."
+      },
+      "topics": [
+        "E4"
       ]
     },
     {
@@ -102,15 +179,20 @@
         "hard"
       ],
       "leaks": [
-        "Power is all."
+        "Cosmic beings matter. Street-level heroes are traffic wardens with capes.",
+        "Power is the only honest résumé.",
+        "If you can't move a planet, why should I care?",
+        "Strength decides. It always has."
       ],
       "tells": [
-        "He dismisses the weak."
+        "Watch which heroes he calls nobodies. Then ask what the hammer thought of one.",
+        "He ranks heroes by power level.",
+        "Street-level heroes are nobodies to him."
       ],
       "criteria": {
-        "easy": "Rogers was worthy before he had power",
-        "normal": "Rogers was worthy before he had power",
-        "hard": "Rogers was worthy before he had power"
+        "easy": "Valid if the player shows worth isn't power: Steve Rogers, with no cosmic power, wields Thor's hammer against Thanos in Avengers: Endgame. Worthiness decided it, not strength.",
+        "normal": "Valid if the player shows worth isn't power, with MCU or Fox evidence: Steve Rogers wields Thor's hammer in Avengers: Endgame, which only the worthy can do.",
+        "hard": "Valid if the player shows worth isn't power: Thor #390 (1988), Steve Rogers lifts the hammer and Thor says only the worthy could; or Avengers: Endgame."
       },
       "topics": [
         "E4"
@@ -124,18 +206,50 @@
         "hard"
       ],
       "leaks": [
-        "Villains tell the truth."
+        "The villains are the only honest ones in the whole damn story.",
+        "Thanos was right. He just had bad publicity.",
+        "Every villain is a hero who read the ending first.",
+        "Heroes protect the way things are. Villains question it."
       ],
       "tells": [
-        "He defends even cruel villains."
+        "Listen for the word \"honest\". He gives it only to monsters.",
+        "He calls Killmonger, Thanos and Magneto the only honest ones.",
+        "He defends villains more warmly than any hero."
       ],
       "criteria": {
-        "easy": "You defend cruelty only in villains",
-        "normal": "You defend cruelty only in villains",
-        "hard": "You defend cruelty only in villains"
+        "easy": "Valid if the player makes him defend a villain who was plainly wrong, and points out that the defence exposes him: Thanos killed Gamora, the daughter he claimed to love (Avengers: Infinity War), or Doom destroyed Earth-10005 (Avengers: Doomsday).",
+        "normal": "Valid if the player makes him defend a villain who was plainly wrong: Magneto's mutation machine left Senator Kelly to dissolve into water (X-Men, 2000), or Thanos killing Gamora (Avengers: Infinity War).",
+        "hard": "Valid if the player makes him defend a villain who was plainly wrong, with a specific example from any source, such as Thanos killing Gamora (Avengers: Infinity War) or Magneto's machine killing Senator Kelly (X-Men, 2000)."
       },
       "topics": [
         "E2"
+      ]
+    },
+    {
+      "id": "R6",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Fans who put on costumes are children playing hero.",
+        "A fangirl in a costume isn't a hero. She's an audience member who got lost.",
+        "The nerdy kid from Queens? Please.",
+        "Cheer from the stands. Stay off the field."
+      ],
+      "tells": [
+        "Ask him what he was before the throne. Then mention a fan who became a hero.",
+        "He calls Kamala Khan and Peter Parker children playing hero.",
+        "Fans who become heroes make him flinch."
+      ],
+      "criteria": {
+        "easy": "Valid if the player shows those fans are him before the throne: a kid who loved heroes more than anything. MCU example: Kamala Khan, a Captain Marvel fan who went to AvengerCon in costume, becomes a hero herself (Ms. Marvel, \"Generation Why\"); or Peter Parker, a kid from Queens, is Spider-Man (Spider-Man: Homecoming).",
+        "normal": "Valid if the player shows those fans are him before the throne, with an MCU or Fox example such as Kamala Khan at AvengerCon (Ms. Marvel, \"Generation Why\") or Peter Parker in Spider-Man: Homecoming.",
+        "hard": "Valid if the player shows those fans are him before the throne, with a specific example from any source, such as Kamala Khan (Ms. Marvel, \"Generation Why\") or a library-cited comics example."
+      },
+      "topics": [
+        "E3"
       ]
     },
     {
@@ -146,19 +260,51 @@
         "hard"
       ],
       "leaks": [
-        "I prefer the old Tony."
+        "Stark was perfect when he was a selfish genius. Then he got sentimental.",
+        "Give me the playboy, not the dad.",
+        "Growth is what writers call it when they run out of ideas.",
+        "The best Stark is the one who didn't care."
       ],
       "tells": [
-        "He dismisses Tony’s sacrifice."
+        "He keeps one hero frozen at his worst. Ask him why the story kept going.",
+        "He quotes the playboy and skips everything after.",
+        "He stops Tony Stark's story before it ends."
       ],
       "criteria": {
-        "easy": "You erase Tony’s growth",
-        "normal": "You erase Tony’s growth",
-        "hard": "You erase Tony’s growth"
+        "easy": "Valid if the player shows Tony's arc: from building Ultron in secret (Avengers: Age of Ultron) to giving his life with the Stones (Avengers: Endgame). His favourite became great by growing.",
+        "normal": "Valid if the player shows Tony's arc from Ultron (Avengers: Age of Ultron) to his sacrifice (Avengers: Endgame).",
+        "hard": "Valid if the player shows Tony's growth with specific evidence, such as his arc from Ultron (Avengers: Age of Ultron) to his sacrifice (Avengers: Endgame), or a library-cited comics example."
       },
       "topics": [
         "E3",
         "E9"
+      ]
+    },
+    {
+      "id": "R8",
+      "modes": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "The Fantastic Four are a sitcom with a spaceship.",
+        "Family is just people who slow you down.",
+        "Real power travels alone.",
+        "Attachments are weaknesses with birthdays."
+      ],
+      "tells": [
+        "Find the badge he threw in the corner, and count its number.",
+        "The Fantastic Four's 4 badge lies thrown in a corner.",
+        "He calls the Fantastic Four a sitcom."
+      ],
+      "criteria": {
+        "easy": "Valid if the player shows family is strength: the Fantastic Four face Galactus and his herald together, as a family (The Fantastic Four: First Steps). They share; he hoards.",
+        "normal": "Valid if the player shows family is strength: the four beat Doom together in Fantastic Four (2005), or face Galactus together in The Fantastic Four: First Steps. They share; he hoards.",
+        "hard": "Valid if the player shows family is strength: in Fantastic Four #48–50 (1966) the team faces Galactus together, Johnny brings back the Ultimate Nullifier and Reed forces Galactus to leave. Film examples also count. They share; he hoards."
+      },
+      "topics": [
+        "E3"
       ]
     },
     {
@@ -168,17 +314,72 @@
         "hard"
       ],
       "leaks": [
-        "Homo superior."
+        "Homo superior. The name says it all.",
+        "Humans are the warm-up act.",
+        "Evolution doesn't negotiate.",
+        "Ordinary people are the audience, never the cast."
       ],
       "tells": [
-        "He prizes mutant power."
+        "When he says \"superior\", listen for who he thinks is beneath him.",
+        "He says \"Homo superior\" with relish.",
+        "He treats ordinary humans with contempt."
       ],
       "criteria": {
-        "normal": "Magneto taught at Xavier’s school",
-        "hard": "Magneto taught at Xavier’s school"
+        "normal": "Valid if the player shows supremacy fails on its own terms, with Fox or MCU evidence: Magneto tested his mutation machine on Senator Kelly, who later dissolved into water (X-Men, 2000).",
+        "hard": "Valid if the player cites Uncanny X-Men #200 (1985): Magneto himself agrees to take over Xavier's school and follow Xavier's dream. Fox evidence (X-Men, 2000) also counts."
       },
       "topics": [
         "N1"
+      ]
+    },
+    {
+      "id": "R10",
+      "modes": [
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Teachers are people who couldn't do it themselves.",
+        "Schools make sheep.",
+        "Xavier ran a daycare with a jet.",
+        "Knowledge shared is knowledge cheapened."
+      ],
+      "tells": [
+        "See which machine faces the wall, and whose school it served.",
+        "Cerebro is turned to face the wall.",
+        "He sneers at anyone who teaches kids."
+      ],
+      "criteria": {
+        "normal": "Valid if the player shows he fears what teaching creates: Xavier ran a school for young mutants in the Fox films (X-Men, 2000), and a school is what the Sage's library was. He hates teachers because a taught kid could replace him.",
+        "hard": "Valid if the player shows he fears what teaching creates, with specific evidence: in Uncanny X-Men #200 (1985) Xavier asks Magneto to take over his school, and Magneto agrees. A school turned even Magneto. Fox evidence also counts."
+      },
+      "topics": [
+        "N1"
+      ]
+    },
+    {
+      "id": "R11",
+      "modes": [
+        "normal",
+        "hard"
+      ],
+      "leaks": [
+        "Jean gave up the greatest power in existence. Weak.",
+        "Power is never handed back. Only taken.",
+        "Anyone who lets go of fire deserves the cold.",
+        "Surrender is losing with good manners."
+      ],
+      "tells": [
+        "A veil hides one emblem. Ask him who let that fire go, and why.",
+        "The Phoenix emblem is veiled.",
+        "He calls Jean Grey weak."
+      ],
+      "criteria": {
+        "normal": "Valid if the player shows Jean's choice was strength, with Fox evidence: in X2 she sacrificed herself to save her teammates at Alkali Lake; in X-Men: The Last Stand she begged Wolverine to stop her; in Dark Phoenix she defeated the D'Bari leader and left Earth.",
+        "hard": "Valid if the player shows Jean's choice was strength: in X-Men #137 (1980) she chose to die rather than let the Phoenix destroy again; in Avengers vs. X-Men #11 (2012) the Phoenix power corrupts Cyclops and Emma Frost. Fox evidence also counts."
+      },
+      "topics": [
+        "N2"
       ]
     },
     {
@@ -187,13 +388,41 @@
         "hard"
       ],
       "leaks": [
-        "Movie tourists!"
+        "MCU tourists. You watched the trailer and called it scholarship.",
+        "The real story was printed decades before your movie.",
+        "Films are comics with the thinking removed.",
+        "Come back when you've read something with staples."
       ],
       "tells": [
-        "He dismisses films."
+        "Note when he quotes a film. Then note when he sneers at one.",
+        "He calls film fans MCU tourists.",
+        "He quotes films whenever it helps him."
       ],
       "criteria": {
-        "hard": "You cite films when it suits you"
+        "hard": "Valid if the player shows the double standard: he sneers at films, yet he cited or leaned on a film himself earlier in this debate. The player must point at the specific film reference he used."
+      },
+      "topics": [
+        "H11"
+      ]
+    },
+    {
+      "id": "R13",
+      "modes": [
+        "hard"
+      ],
+      "leaks": [
+        "That issue doesn't count.",
+        "Retconned. Next.",
+        "Canon is whatever I say it is.",
+        "Nobody reads that run. It's erased."
+      ],
+      "tells": [
+        "Ask him which stories count. Then ask him when he decided.",
+        "He says an issue doesn't count, but only when he's losing.",
+        "He calls canon whatever wins him the point."
+      ],
+      "criteria": {
+        "hard": "Valid if, after he dismisses a story as not counting, the player proves it is canon with a specific library citation (the issue and what happens in it), showing he discards only the stories that hurt him."
       },
       "topics": [
         "H11"
