@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P18 and P16 are merged. P17a is next in the server lane. P10 is next in the art lane. **P19a is built on `phase/P19a-easy-topics` and awaits the owner's spot-review** (E1, E4, E7 and the S1–S4 cards); P19b follows in the content lane.
+- **Next phase** — P18 and P16 are merged. P17a is next in the server lane. P10 is next in the art lane. P19a is merged (owner approved the spot-review). P19b is next in the content lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -41,7 +41,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P17a | Gemini client, retrieval and cost | Codex | todo | |
 | P17b | Judge and persona | Codex | todo | |
 | P18 | Characters content | Claude Code | done | 2026-12-20 |
-| P19a | Easy topics E1–E7 + playtest cards | Claude Code | doing (awaiting owner spot-review) | 2026-12-20 |
+| P19a | Easy topics E1–E7 + playtest cards | Claude Code | done | 2026-12-20 |
 | P19b | Easy topics E8–E14 + remaining Easy cards | Claude Code | todo | |
 | P19c | Easy gate challenges | Claude Code | todo | |
 | P20a | Normal content | Claude Code | todo | |
@@ -97,6 +97,9 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ## Log
 
+### 2026-12-20 · P19a merge approval · Claude Code
+- The owner approved P19a's spot-review (E1, E4, E7, S1–S4) and said "merge P19a". Fast-forwarded `main` to the P19a branch and pushed. No new phase started.
+
 ### 2026-12-20 · P19a · Claude Code (awaiting owner spot-review)
 - Done: real Easy topics **E1–E7** on `phase/P19a-easy-topics` (from `main` at `ffdc919`), each with question, stance, rationale, both best cases, evidence keys per side, linked biases, and strong/dumb markers. Real Easy cards for **S1–S4**. The fixture E9 is removed, so the Easy pool is exactly E1–E7; P19b writes the real E9.
 - Files: `content/topics/easy.json`, `content/biases.json` (topic links only), `content/souvenirs.json` (S1–S4 cards and topics only), `progress.md`.
@@ -108,7 +111,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
   - **Vitest 42/42 PASS**, including the 1,000-seed selection test.
   - **Selection check PASS** (`selectRun`, 10,000 seeds per mode, Easy pool = E1–E7 only): 0 failures of the rule that 2 distinct topics give chances at 2 different active rotating biases, one of them Candela's hint. Every eligible rotating bias appeared as the hint: Easy 8/8 (R1 1067, R2 2045, R3 1904, R4 772, R5 1544, R6 780, R7 1117, R8 771), Normal 11/11, Hard 13/13. Each of E1–E7 is drawn in about 69–76% of runs.
   - **Tone lint PASS**: no topic field (question, stance, rationale, best cases, markers) or card says "Captain America" or "Mjolnir". This includes film titles, because `engine.ts` speaks `question + stance` as one boss line. Each question plus stance is under 45 words.
-  - **Owner spot-review: pending** (E1, E4, E7 and the four cards were sent to the orchestrator).
+  - **Owner spot-review: APPROVED** (owner, 2026-12-20, relayed by the orchestrator), with the owner's OK to merge.
 - Decisions / deviations:
   - The questions are worded so the boss can say them aloud: E4 is "Who is worthy to lift Thor's hammer, and why?" and E7 is "Is Sam Wilson the real successor to Steve Rogers?". The owner can choose the literal GD-10 wording if the question is ever shown without being spoken.
   - **P18 correction:** Killmonger burning the herb garden **is** in the library (`b489cc30…`, `845eaa32…`), so E5 cites it.
