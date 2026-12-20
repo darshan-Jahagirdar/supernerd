@@ -3,10 +3,10 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P05 merged at `d378764`. P06 passed on `phase/P06-art-pipeline`, awaiting owner review and merge approval. P07a requires owner sign-off. P15 remains independent.
+- **Next phase:** P05 merged at `d378764`. P06 viewer and performance checks passed on `phase/P06-art-pipeline`. Merge held for output licensing. P07a has not started. P15 remains independent.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers:** none.
+- **Blockers:** P06 requires verified rights to the image-to-3D output under the owner’s merge criteria.
 - **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
@@ -24,7 +24,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P03 | Entities and aliases | Claude Code | done | 2026-12-20 |
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | done | 2026-12-20 |
-| P06 | Art pipeline test | Astra | done | 2026-12-20 |
+| P06 | Art pipeline test | Astra | blocked | 2026-12-20 |
 | P07a | Environment greybox | Astra | todo | |
 | P07b | Environment final art | Astra | todo | |
 | P08 | God of Comics statue | Astra | todo | |
@@ -96,18 +96,24 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ## Log
 
+### 2026-12-20 · P06 merge review · Astra
+- **Viewer PASS.** Visually checked the three compressed assets together in local Chrome. Candela’s closed lids, gilt circlet and glowing fissure, the arch’s layered mouldings and quatrefoil, and the shield’s dusty finish and continuous fracture are visible.
+- **Performance PASS.** Confirmed MacBook Air, Apple M5, High, 1920×1080. Repeat run 718 frames in 6 seconds (119.7 fps), above 60 fps. Original 20-second run and per-asset metrics below.
+- **Art conventions PASS for the static samples.** A12 scale, naming, packed sources, materials and delivery conventions are suitable for the next phase. No amendments proposed.
+- **Merge held.** [MediaPipe’s response on the exact Face Landmarker task](https://github.com/google-ai-edge/mediapipe-samples/issues/407) confirms Apache 2.0 for the underlying models. The [documented outputs](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker) are landmarks. No explicit output ownership, CC0, CC BY or equivalent grant was verified. The owner’s output-rights condition remains open. No merge or P07a work.
+
 ### 2026-12-20 · P06 · Astra
 - Based on latest main `d378764`. Read the preflight log with `git show`, no preflight merge. It confirmed Blender 5.2.0 LTS, MCP 1.0.0, Cycles, native Meshopt export, both references, Git LFS 3.8.1, M5, Chrome, Node 24 and Vite 8. The live Blender process closed during temporary scene setup. Used isolated Blender MCP background sessions for exports and bakes.
 - Owner-approved setup: installed checksum-verified arm64 gltfpack 1.3 with Basis encoding. Wired KTX2Loader and local JS/WASM into the dev viewer alongside Meshopt. Repeated viewer keys compare assets at equal display height. High caps DPR at 1.5, `&quality=low` at 1. Temporary textured torus passed in Chrome before art (1,536 triangles, 1 call).
 - Chose local MediaPipe Face Landmarker plus surface fitting for Candela. Free local inference, no credit cap, Apache-2.0 code, no separate output licence identified. See [art provenance and re-export](art/LICENSES.md) for quality limits and rights. No spend or uploads to generation services.
 - Chrome 159 on Apple M5 Metal, owner-authorized local automation. All three visible on High at 1280×720 CSS, 1920×1080 buffer with antialiasing. After warm-up, 2,400 frame intervals in 20.0001 s, **120.0 fps**, p95 9.3 ms, max 9.5 ms. Viewer-only measurement. FPS below is shared across the same run.
 
-  | GLB under public/assets | Triangles | Bytes | Calls | Combined fps |
-  |---|---:|---:|---:|---:|
-  | gate/candela.glb | 49,903 | 2,063,676 | 4 | 120 |
-  | gate/arch.glb | 26,124 | 1,065,472 | 1 | 120 |
-  | hall/shield.glb | 10,018 | 1,785,288 | 4 | 120 |
-  | Total | 86,045 | 4,914,436 | 9 | 120 |
+  | GLB under public/assets | Triangles | Bytes | MB | Calls | Combined fps |
+  |---|---:|---:|---:|---:|---:|
+  | gate/candela.glb | 49,903 | 2,063,676 | 2.064 | 4 | 120 |
+  | gate/arch.glb | 26,124 | 1,065,472 | 1.065 | 1 | 120 |
+  | hall/shield.glb | 10,018 | 1,785,288 | 1.785 | 4 | 120 |
+  | Total | 86,045 | 4,914,436 | 4.914 | 9 | 120 |
 
 - Checks: all packed LFS sources reopened, applied transforms, metre scale, base centres, named anchors, +Y up. Re-export and `art/pack.mjs` reproduced all three deliveries byte for byte. Meshopt, ETC1S colour, UASTC normals, ≤1024², arch trim sheet and Cycles UV2 diffuse bake via emissive texture. Khronos validator found zero errors, with unsupported compression/texture warnings on packed files. Typecheck, lint, 5 tests and build passed (existing >500 kB bundle warning).
 - A12 conventions confirmed for static samples. Candela's eyelids are closed and unrigged. These tests do not establish full-body reconstruction quality. Keep production greybox names and anchors stable. No locked document changes.
