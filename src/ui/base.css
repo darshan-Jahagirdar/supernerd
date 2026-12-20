@@ -62,3 +62,16 @@ aside output { font: .8rem monospace; }
 aside label, aside input { display: block; width: 100%; }
 aside button { padding: .4rem .6rem; margin: .3rem .35rem .3rem 0; cursor: pointer; }
 aside button[aria-pressed=true] { background: var(--gold); color: #121929; }
+aside.comparison {
+  inset: auto 4vw 3vh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  width: auto;
+  max-height: 20vh;
+  padding: .6rem 1.2rem;
+}
+aside.comparison h2 { margin: 0; }
+aside.comparison label { width: auto; }

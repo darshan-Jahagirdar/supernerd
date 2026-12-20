@@ -83,19 +83,22 @@ async function start(canvas: HTMLCanvasElement, status: Element) {
   scene.background = new THREE.Color(0x080e1b);
   scene.add(new THREE.HemisphereLight(0xfff4df, 0x8ba5cf, 1.4));
   const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 100);
+  const query = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+  const paths = query?.getAll('viewer') ?? [];
+  const quality = query?.get('quality') === 'low' ? 'Low' : 'High';
+  const pixelRatioCap = paths.length ? (quality === 'High' ? 1.5 : 1) : 2;
   function resize() {
     camera.aspect = canvas.clientWidth / canvas.clientHeight;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatioCap));
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   }
   resize();
   window.addEventListener('resize', resize);
 
-  const path = new URLSearchParams(location.search).get('viewer');
-  if (import.meta.env.DEV && path !== null) {
+  if (import.meta.env.DEV && paths.length) {
     const { viewAsset } = await import('./viewer');
-    await viewAsset(path, renderer, scene, camera);
+    await viewAsset(paths, renderer, scene, camera, quality);
   } else {
     const update = preview(scene, camera);
     renderer.setAnimationLoop((time) => {

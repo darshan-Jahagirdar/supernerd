@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import basisJS from 'three/addons/libs/basis/basis_transcoder.js?url';
+import basisWasm from 'three/addons/libs/basis/basis_transcoder.wasm?url';
 import { safeText } from '../ui/safeText';
 
 function slider(
@@ -84,38 +87,74 @@ function clipControls(panel: HTMLElement, root: THREE.Object3D, clips: THREE.Ani
 }
 
 export async function viewAsset(
-  path: string,
+  path: string | string[],
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
   camera: THREE.PerspectiveCamera,
+  quality: 'High' | 'Low' = 'High',
 ) {
-  const url = new URL(path, location.origin);
-  if (url.origin !== location.origin || !/\.glb$/i.test(url.pathname))
-    throw new Error('Expected local GLB');
+  const paths = Array.isArray(path) ? path : [path];
+  const urls = paths.map((path) => {
+    const url = new URL(path, location.origin);
+    if (url.origin !== location.origin || !/\.glb$/i.test(url.pathname))
+      throw new Error('Expected local GLB');
+    return url;
+  });
+  // Vite can prebundle KTX2Loader away from its sibling Basis files.
   const manager = new THREE.LoadingManager();
   manager.setURLModifier((resource) => {
-    const resolved = new URL(resource, url);
+    if (resource === 'basis/basis_transcoder.js') return basisJS;
+    if (resource === 'basis/basis_transcoder.wasm') return basisWasm;
+    const resolved = new URL(resource, location.origin);
     if (resolved.origin !== location.origin && resolved.protocol !== 'data:')
       throw new Error('External GLB resource');
     return resolved.href;
   });
-  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
-  const { scene: model, animations } = await loader.loadAsync(url.href);
+  const ktx2 = new KTX2Loader(manager).setTranscoderPath('basis/').detectSupport(renderer);
+  const loader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx2);
+  const assets = await Promise.all(urls.map((url) => loader.loadAsync(url.href))).finally(() =>
+    ktx2.dispose(),
+  );
+  const model = new THREE.Group();
+  let offset = 0;
+  for (const asset of assets) {
+    // Repeated viewer parameters create a comparison at equal display heights.
+    // Keep the authored root, scale, animation targets and anchors intact.
+    const slot = new THREE.Group();
+    slot.add(asset.scene);
+    if (assets.length > 1) {
+      const box = new THREE.Box3().setFromObject(slot);
+      const size = box.getSize(new THREE.Vector3());
+      const height = size.y || size.x || 1;
+      const width = size.x / height;
+      slot.scale.setScalar(1 / height);
+      slot.position.copy(box.getCenter(new THREE.Vector3())).multiplyScalar(-1 / height);
+      slot.position.x += offset + width / 2;
+      offset += width + 0.18;
+    }
+    model.add(slot);
+  }
   scene.add(model);
   const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.position.set(3, 5, 4);
   scene.add(key);
 
-  const bounds = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere());
+  const box = new THREE.Box3().setFromObject(model);
+  const bounds = box.getBoundingSphere(new THREE.Sphere());
   const radius = bounds.radius > 0 ? bounds.radius : 1;
   const halfAngle = Math.atan(
     Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(1, camera.aspect),
   );
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(bounds.center);
-  camera.position
-    .copy(bounds.center)
-    .add(new THREE.Vector3(0, 0, (1.1 * radius) / Math.sin(halfAngle)));
+  const halfSize = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  const distance =
+    assets.length === 1
+      ? (1.1 * radius) / Math.sin(halfAngle)
+      : halfSize.z +
+        (1.15 * Math.max(halfSize.y, halfSize.x / camera.aspect)) /
+          Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  camera.position.copy(bounds.center).add(new THREE.Vector3(0, 0, distance));
   camera.near = radius / 1000;
   camera.far = radius * 100;
   camera.updateProjectionMatrix();
@@ -124,11 +163,12 @@ export async function viewAsset(
   renderer.domElement.setAttribute('aria-label', 'GLB preview. Drag to orbit and scroll to zoom.');
 
   const panel = document.createElement('aside');
+  if (assets.length > 1) panel.className = 'comparison';
   const stats = document.createElement('output');
   const title = document.createElement('h2');
-  safeText(title, url.pathname.split('/').pop() || 'Asset');
+  safeText(title, urls.map((url) => url.pathname.split('/').pop()).join(' · ') || 'Asset');
   panel.append(stats, title);
-  const mixer = clipControls(panel, model, animations);
+  const mixers = assets.map((asset) => clipControls(panel, asset.scene, asset.animations));
   const materials = new Set<THREE.Material>();
   model.traverse((object) => {
     if (
@@ -157,14 +197,17 @@ export async function viewAsset(
   let start = previous;
   let frames = 0;
   renderer.setAnimationLoop((now) => {
-    mixer.update(Math.max(0, (now - previous) / 1000));
+    for (const mixer of mixers) mixer.update(Math.max(0, (now - previous) / 1000));
     previous = now;
     renderer.render(scene, camera);
     frames++;
     if (now - start >= 500) {
       const { calls, triangles } = renderer.info.render;
       const fps = Math.round((frames * 1000) / (now - start));
-      safeText(stats, `${fps} fps · ${calls} calls · ${triangles} triangles`);
+      safeText(
+        stats,
+        `${quality} · ${fps} fps · ${calls} ${calls === 1 ? 'call' : 'calls'} · ${triangles} triangles`,
+      );
       start = now;
       frames = 0;
     }

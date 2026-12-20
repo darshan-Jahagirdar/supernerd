@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P05 done on `phase/P05-embed-load`, awaiting architect review and the owner's merge OK. P06 (art) and P15 (code) can run in their own lanes.
+- **Next phase:** P05 merged at `d378764`. P06 passed on `phase/P06-art-pipeline`, awaiting owner review and merge approval. P07a requires owner sign-off. P15 remains independent.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers:** none.
@@ -24,7 +24,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P03 | Entities and aliases | Claude Code | done | 2026-12-20 |
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | done | 2026-12-20 |
-| P06 | Art pipeline test | Astra | todo | |
+| P06 | Art pipeline test | Astra | done | 2026-12-20 |
 | P07a | Environment greybox | Astra | todo | |
 | P07b | Environment final art | Astra | todo | |
 | P08 | God of Comics statue | Astra | todo | |
@@ -95,6 +95,23 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P06 · Astra
+- Based on latest main `d378764`. Read the preflight log with `git show`, no preflight merge. It confirmed Blender 5.2.0 LTS, MCP 1.0.0, Cycles, native Meshopt export, both references, Git LFS 3.8.1, M5, Chrome, Node 24 and Vite 8. The live Blender process closed during temporary scene setup. Used isolated Blender MCP background sessions for exports and bakes.
+- Owner-approved setup: installed checksum-verified arm64 gltfpack 1.3 with Basis encoding. Wired KTX2Loader and local JS/WASM into the dev viewer alongside Meshopt. Repeated viewer keys compare assets at equal display height. High caps DPR at 1.5, `&quality=low` at 1. Temporary textured torus passed in Chrome before art (1,536 triangles, 1 call).
+- Chose local MediaPipe Face Landmarker plus surface fitting for Candela. Free local inference, no credit cap, Apache-2.0 code, no separate output licence identified. See [art provenance and re-export](art/LICENSES.md) for quality limits and rights. No spend or uploads to generation services.
+- Chrome 159 on Apple M5 Metal, owner-authorized local automation. All three visible on High at 1280×720 CSS, 1920×1080 buffer with antialiasing. After warm-up, 2,400 frame intervals in 20.0001 s, **120.0 fps**, p95 9.3 ms, max 9.5 ms. Viewer-only measurement. FPS below is shared across the same run.
+
+  | GLB under public/assets | Triangles | Bytes | Calls | Combined fps |
+  |---|---:|---:|---:|---:|
+  | gate/candela.glb | 49,903 | 2,063,676 | 4 | 120 |
+  | gate/arch.glb | 26,124 | 1,065,472 | 1 | 120 |
+  | hall/shield.glb | 10,018 | 1,785,288 | 4 | 120 |
+  | Total | 86,045 | 4,914,436 | 9 | 120 |
+
+- Checks: all packed LFS sources reopened, applied transforms, metre scale, base centres, named anchors, +Y up. Re-export and `art/pack.mjs` reproduced all three deliveries byte for byte. Meshopt, ETC1S colour, UASTC normals, ≤1024², arch trim sheet and Cycles UV2 diffuse bake via emissive texture. Khronos validator found zero errors, with unsupported compression/texture warnings on packed files. Typecheck, lint, 5 tests and build passed (existing >500 kB bundle warning).
+- A12 conventions confirmed for static samples. Candela's eyelids are closed and unrigged. These tests do not establish full-body reconstruction quality. Keep production greybox names and anchors stable. No locked document changes.
+- Review locally after `npm run dev` at `/?viewer=/assets/gate/candela.glb&viewer=/assets/gate/arch.glb&viewer=/assets/hall/shield.glb`. The viewer stays dev-only. Next: owner approval before merge and P07a.
 
 ### 2026-12-20 · P05 · Claude Code
 - Done: the library is live in the shared Supernerd project (ref `khrqcjirwrbjnyyltalq`, Mumbai; the CLI link, the `.env` URL and the project name were checked to match). It holds 59,578 chunks with 512-dim `gemini-embedding-001` vectors, 7,656 sources, 128,947 entities, 1,440 entity links and 262,857 aliases. `match_chunks` runs hybrid search (A8.3), and RLS denies all client access.
