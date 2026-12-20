@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — The owner approved merging P16. P17a is next in the server lane. P10 is next in the art lane. P18 (content lane) is built on `phase/P18-characters` and awaits the owner's review of the persona and key lines.
+- **Next phase** — The owner approved merging P16. P17a is next in the server lane. P10 is next in the art lane. P18 is done on `phase/P18-characters` (owner approved the persona and lines); it awaits the owner's merge OK. P19a is next in the content lane after the merge.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -40,7 +40,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
 | P17a | Gemini client, retrieval and cost | Codex | todo | |
 | P17b | Judge and persona | Codex | todo | |
-| P18 | Characters content | Claude Code | doing (awaiting owner review) | 2026-12-20 |
+| P18 | Characters content | Claude Code | done | 2026-12-20 |
 | P19a | Easy topics E1–E7 + playtest cards | Claude Code | todo | |
 | P19b | Easy topics E8–E14 + remaining Easy cards | Claude Code | todo | |
 | P19c | Easy gate challenges | Claude Code | todo | |
@@ -99,13 +99,14 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ### 2026-12-20 · P18 · Claude Code
 - Done: real character content on `phase/P18-characters` (from `main` at `486b559`). `boss.json` holds the persona prompt, voice guide, key lines and reaction pools; `gatekeepers.json` holds Lauda, Tersa and Candela; `biases.json` holds C1–C3 and R1–R13 with leaks, tells and criteria per mode. `lines.json` has 157 static lines, `voices.json` has candidate Gemini voices marked "verify in P25b", and `evals/judge/golden.jsonl` has 49 graded answers.
-- Files: `content/boss.json`, `gatekeepers.json`, `biases.json`, `lines.json`, `voices.json`; `content/topics/{easy,normal,hard}.json` (link fixes only, plus placeholder N2); `evals/judge/golden.jsonl`, `evals/judge/README.md`; `progress.md`.
+- Files: `content/boss.json`, `gatekeepers.json`, `biases.json`, `lines.json`, `voices.json`; `content/topics/{easy,normal,hard}.json` (link fixes only, plus placeholder N2); `evals/judge/golden.jsonl`, `evals/judge/README.md`; `game-design.md` (GD-8, GD-9, owner-approved); `progress.md`.
 - Checks:
   - **`npm run content:check` PASS**: schemas, cross-references and anchors pass, and Supabase verified 11 unique chunk keys and their modes. Vitest 42/42 and typecheck pass.
   - **Pools PASS**: smirk 10, burst 10, eyes open 8, eyes wide 8, gloat 8, ego-floor gloat 8 (all start with the fixed phrase), sheep 8, projecting 8, fallback 8, rebuttal 8, dismiss 4, defeat 3, relic deflections 4.
   - **Tone lint PASS**: no boss line or leak says "Captain America" or "Mjolnir" (criteria avoid both too, because the persona sees them). No f-words. The longest boss line is 18 words.
   - **Golden PASS**: Easy 20, Normal 14, Hard 15. Strong 5, weak 4, dumb 6, valid callouts 20, fake (projecting) 3, vague 1, out-of-mode 3, sheep/empty 3, injection 4.
-  - **Owner review: PENDING.** The persona and key lines await approval through the orchestrator. Do not mark P18 done until it is logged.
+  - **Owner review: APPROVED (owner, 2026-12-20, relayed by the orchestrator)** with one change. The owner said, verbatim: "he doesnt call flag man, he calls steve rogers, something users can know easily". So "the flag boy" is gone everywhere. He says "Steve Rogers" (or "Rogers") and "Sam Wilson" (or "Wilson"), and still never says the title "Captain America". Refusing the title is the tell. This updated the persona prompt, the voice guide, the C1 leaks (now 5, including a Sam Wilson line) and a tell, and two golden answers (g19, g45). `content:check` and 42/42 tests pass after the change.
+  - **Design change (owner-approved, 2026-12-20):** `game-design.md` GD-8 "How he sounds" and the GD-9 core table (Hates Cap) now say he calls him Steve Rogers / Sam Wilson, never the title Captain America, instead of "the flag boy".
 - Facts: every fact in callout criteria and non-dumb golden answers was checked in `data/chunks/*.jsonl` or `data/parsed/marvel.db` (Thor #390, Secret Wars #9, Uncanny X-Men #200, X-Men #137, Civil War #4, AvX #11–12, FF #48–50, New Avengers vol 3 #1, Civil War II #3, Age of Ultron, Endgame, Infinity War, Civil War, Loki S1/S2, Ms. Marvel, First Steps, Doomsday, X-Men 2000, X2, The Last Stand, Dark Phoenix, FF 2005).
   - **Unverified, left out:** Killmonger burning the herb garden, and He Who Remains' "multiversal war" (neither is in the library chunks). Charles's childhood in First Class is not in the chunks either, so that golden item was replaced.
   - **Date correction:** the library dates Secret Wars #9 as 2016 (released January 13, 2016). GD-9 says 2015. The content uses 2016.
@@ -123,7 +124,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
   - Add an optional bias `name`, and voice `candidates` and `verified` fields.
   - Make `hintTemplates` optional for Lauda and Tersa.
   - **P17b:** `DebateInput.biases` holds only core and active biases. To return a projecting id, the judge needs the ids of all the mode's biases (golden expects that). The persona also receives criteria text, so keep criteria free of banned words.
-- Next: owner review of the P18 pack. After approval, log it here and mark P18 done. P19a can start once P18 is merged.
+- Next: the owner's OK to merge `phase/P18-characters`. P19a can start once P18 is merged.
 
 ### 2026-12-20 · P16 merge approval · Codex
 - The owner approved merging `phase/P16-run-engine` into `main`. Verified a clean fast-forward from `a4c1c6f` with the tested P16 implementation at `67a68fa`. No new phase started.

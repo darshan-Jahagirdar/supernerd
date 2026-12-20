@@ -162,7 +162,7 @@ All three are female, giant stone faces on the cathedral facade. Each opens her 
 ### How he sounds
 - Short and cutting, usually under 45 words a reply (which also keeps voice cost down).
 - He talks down to the player ("pilgrim", "child", "tourist").
-- He never says "Captain America"; it's "the flag boy".
+- He calls Cap by his plain name: "Steve Rogers" (or "Rogers"), and Sam as "Sam Wilson" (or "Wilson"). He never says the title "Captain America". Refusing the title is the tell, and players spot it easily (owner, 2026-12-20).
 - He never says "Mjolnir"; it's "that hammer", or he changes the subject.
 - Occasional mild swearing (PG-13).
 
@@ -193,7 +193,7 @@ All three are female, giant stone faces on the cathedral facade. Each opens her 
 ### Core: always on, every run, every mode
 | Bias | How it leaks | Calling it out |
 |---|---|---|
-| **Hates Cap** | "The flag boy". Twists every Cap topic against him. Cap's shield is dusty, cracked and on the bottom shelf. | Show him he excuses in others what he condemns in Cap. |
+| **Hates Cap** | Calls him "Steve Rogers" (and Sam "Sam Wilson"), never the title "Captain America". Twists every Cap topic against him. Cap's shield is dusty, cracked and on the bottom shelf. | Show him he excuses in others what he condemns in Cap. |
 | **Fears Mjolnir (and Stormbreaker)** | Never looks at the sealed glass. Changes the subject. His voice drops. | Bring up worthiness (*Age of Ultron* party scene, *Endgame*; Hard: *Thor* #390). He deflects, and the deflection is the tell. |
 | **Cocky over kind** | Loves Loki, Thanos and early Tony. Sneers at the humble, nice, smiling heroes. | Show him that his cocky favourites became great by turning kind (Loki in *Loki* S2, Tony in *Endgame*). |
 

@@ -8,15 +8,16 @@
         "hard"
       ],
       "leaks": [
-        "The flag boy again? Spare me.",
-        "The flag boy breaks the rules and they call it principle. Anyone else does it, it's a crime.",
+        "Steve Rogers again? Spare me.",
+        "Rogers breaks the rules and they call it principle. Anyone else does it, it's a crime.",
         "A shield is a frisbee for people with no ideas.",
-        "Rules for everyone, the flag boy says. Except him, he means."
+        "Rules for everyone, Rogers says. Except Steve Rogers, he means.",
+        "Sam Wilson inherited a shield. Nothing else."
       ],
       "tells": [
         "Ask why one shield gathers dust on the lowest shelf.",
         "Steve Rogers' shield is dusty, cracked and on the bottom shelf.",
-        "He calls Steve Rogers \"the flag boy\" and never uses his name.",
+        "He says Steve Rogers or Sam Wilson, never the title they carried.",
         "On every topic about Rogers, he takes the other side."
       ],
       "criteria": {
