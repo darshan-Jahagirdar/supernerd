@@ -3,10 +3,10 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P05 done on `phase/P05-embed-load`, awaiting architect review and the owner's merge OK. P06 (art) and P15 (code) can run in their own lanes.
+- **Next phase:** P05 is on `main` at `d378764`. P06 art preflight complete. P06 asset work and P15 code can run in their own lanes.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers:** none.
+- **Blockers:** P06 can start modeling. KTX2 encoding and viewer support are needed before compressed asset sign-off (see preflight log).
 - **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
@@ -24,7 +24,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P03 | Entities and aliases | Claude Code | done | 2026-12-20 |
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | done | 2026-12-20 |
-| P06 | Art pipeline test | Astra | todo | |
+| P06 | Art pipeline test (preflight checked, assets pending) | Astra | todo | |
 | P07a | Environment greybox | Astra | todo | |
 | P07b | Environment final art | Astra | todo | |
 | P08 | God of Comics statue | Astra | todo | |
@@ -95,6 +95,12 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P06 preflight only · Codex orchestration
+- Verified local and remote main at P05. Blender 5.2.0 LTS with MCP 1.0.0 responded to live read-only scene queries. Leave Blender running. A separate factory-startup CLI test exported a temporary 2,228-byte GLB with `EXT_meshopt_compression`. Cycles available. Sandbox Metal detection failed, then the approved headless run succeeded.
+- Git LFS 3.8.1 tracks `.blend`. Both concept references present. Apple M5, Chrome, Node 24.18.0 and Vite 8.4.4 available. Viewer module transformed and Meshopt round-trip passed.
+- Missing: no `gltfpack`, `ktx`, `toktx` or `basisu` encoder found. P00 viewer sets Meshopt only (`src/game/viewer.ts:102`). Code lane needs to wire `KTX2Loader` and its Basis transcoder before testing GLBs that require KTX2.
+- Next: arrange encoder and viewer support. P06 still owns image-to-3D selection and licence review, the three assets and the combined Chrome performance check. No art created or FPS measured. No Computer Use.
 
 ### 2026-12-20 · P05 · Claude Code
 - Done: the library is live in the shared Supernerd project (ref `khrqcjirwrbjnyyltalq`, Mumbai; the CLI link, the `.env` URL and the project name were checked to match). It holds 59,578 chunks with 512-dim `gemini-embedding-001` vectors, 7,656 sources, 128,947 entities, 1,440 entity links and 262,857 aliases. `match_chunks` runs hybrid search (A8.3), and RLS denies all client access.
