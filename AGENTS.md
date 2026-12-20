@@ -9,6 +9,7 @@ Supernerd: a desktop-browser 3D debate game against the God of Comics, plus a ci
 4. Before ending, update `progress.md` (the phase board and a log entry). If you didn't finish, log exactly where you stopped.
 
 ## Hard rules
+- Codex must get the owner's explicit permission before using Computer Use, including browser or desktop automation. To save usage limits, ask the owner to do manual steps and report the result when they can. Never ask them to share secrets in chat.
 - Secrets live in env vars only. Never commit, log or send them to the client.
 - `data/` is huge and gitignored. Query the SQLite DBs; never open dumps or DBs as text.
 - Pipeline code: Python 3.9 stdlib, run as `python3 -E -s pipeline/<script>.py` from the repo root.

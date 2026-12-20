@@ -7,13 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "biome lint src api shared vite.config.ts",
+    "lint": "biome lint src api server shared vite.config.ts",
     "test": "vitest run",
     "content:check": "node -e \"process.exit(0)\""
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",
     "@google/genai": "3.12.0",
+    "@supabase/supabase-js": "2.120.1",
     "@tweenjs/tween.js": "25.0.0",
     "@vercel/og": "1.4.0",
     "postprocessing": "6.39.6",
