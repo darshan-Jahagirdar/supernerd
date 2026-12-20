@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P03 done on `phase/P03-entities-aliases`, awaiting architect review and the owner's merge OK. P04 follows the P03 merge. P06 (art) and P15 (code) can run in their own lanes.
+- **Next phase:** P04 done on `phase/P04-chunker`, awaiting architect review and the owner's merge OK. P05 (embed and load) follows the P04 merge. P06 (art) and P15 (code) can run in their own lanes.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers:** none.
@@ -22,7 +22,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P01 | Accounts and wiring | You + Codex | done | 2026-12-20 |
 | P02 | Films and series extraction | Claude Code | done | 2026-12-20 |
 | P03 | Entities and aliases | Claude Code | done | 2026-12-20 |
-| P04 | Chunker and v1 scope | Claude Code | todo | |
+| P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | todo | |
 | P06 | Art pipeline test | Astra | todo | |
 | P07a | Environment greybox | Astra | todo | |
@@ -76,8 +76,9 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
   - Doomsday content is included.
 - **`data/parsed/films.db`** (~0.4 MB, P02): 16 Fox films, 1,209 film appearances, 13 plot sections (12 films), and `mcu_media_flags` for all 900 `mcu.db` media (83 animated).
 - **`data/parsed/library.db`** (~46 MB, P03): 137,049 entities (128,947 in scope: MCU 8,221 easy, Fox 455 normal, comics 120,271 hard), 262,857 aliases (97,310 distinct names), 4,547 entity links (1,162 `same_as`, 3,385 `variant_of`). Built by `pipeline/build_entities.py` in ~35 s; query it with `pipeline/resolver.py`.
+- **`data/chunks/*.jsonl`** (P04, ~87 MB, gitignored): 59,578 chunks, ~16.0M tokens (chars/4), est. 292.5 MB in Postgres (A8.5 flat: 268.1 MB). Easy 31,621 · Normal 779 · Hard 27,178. Built by `pipeline/chunk.py` in ~16 s; `report.json` holds the size report.
 - **Redirect targets are resolved** in both DBs. MCU variant pages are titled `Name/Variant`.
-- **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`, `extract_films.py` (P02), `build_entities.py` + `resolver.py` (P03). Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
+- **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`, `extract_films.py` (P02), `build_entities.py` + `resolver.py` (P03), `chunk.py` (P04). Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
 
 ---
 
@@ -93,6 +94,44 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P04 · Claude Code
+- Done: `pipeline/chunk.py` reads `mcu.db`, `marvel.db`, `films.db` and `library.db` read-only and writes `data/chunks/{easy,normal,hard}.jsonl` plus `report.json`. Each chunk has `key` = sha1(source|page|section|ordinal), `source`, `page`, `section`, `ordinal`, `mode_min`, `kind`, `entity_ids` (library.db ids, ≤ 12, only ids whose mode ≤ the chunk's), `url` (Fandom page + section anchor), `tokens` and `text`. Text is cleaned wikitext with one header line, such as `[MCU character] Iron Man | Biography > Early Life > Losing His Parents`, and is ≤ 1,400 chars (≈ 350 tokens).
+- Files: `pipeline/chunk.py` (new), `progress.md`.
+- Checks:
+  - Size report: pass, within budget.
+
+    | Mode | Chunks | Tokens (chars/4) | Est. MB | A8.5 flat MB |
+    |---|---|---|---|---|
+    | Easy | 31,621 | 8,425,410 | 154.9 | 142.3 |
+    | Normal | 779 | 145,959 | 3.4 | 3.5 |
+    | Hard | 27,178 | 7,412,955 | 134.1 | 122.3 |
+    | **Total** | **59,578 / 60,000** | **15,984,324** | **292.5 / 300** | **268.1** |
+
+    Est. MB = per chunk 1,536 B halfvec + ~1,400 B HNSW + ~150 B row overhead + text and metadata bytes + 0.5 × text bytes for tsvector/GIN. Average 268 tokens, max 350.
+  - 10 random chunks per mode inspected (two seeds): pass. Clean prose, no markup, right `mode_min` and source. Automated scan over all 59,578 chunks: 0 hits for `{{ }} [[ ]] <tag> ''' {| |}`; 0 chunks with the wrong `mode_min`; Easy is 100% `mcu`, Normal and Hard 100% `marvel`; Normal holds only the 16 films and Fox entities.
+  - Two runs: pass. Keys diff = 0 in all three files, and the files are byte-identical (sha1 match).
+  - Easy spot query (keyword grep: Winter Soldier/Bucky + Howard/Maria/parents + kill/assassinated + Stark/Tony): pass. 28 Easy chunks (Iron Man "Losing His Parents", Maria Stark "Killed by Winter Soldier", Winter Soldier "Assassination of the Starks", Howard Stark, Zemo, Vasily Karpov and others), all `mcu`, 0 comics markers. The 2 comics matches sit in `hard` only.
+- Scope as built:
+  - **Easy:** 807 live-action media pages (movies, tv, seasons, episodes, web series, one-shots; lead, Synopsis, Plot and recaps). The 83 animated media are skipped. Documentaries are left out as meta. 4,450 in-scope MCU character bios (lead, Biography/History, Powers and Abilities). Relationships, Appearances, Trivia, Equipment, Behind the Scenes and the like are left out.
+  - **Animated sections inside live-action bios:** P02's page flags missed these (Uatu's bio is mostly *What If...?* arcs). `chunk.py` streams the MCU Wiki's `Module:References/data` from the dump: 1,520 `{{Ref|CODE}}` codes, 126 of them animated. A bio section is dropped when every source it cites is animated media. 206 sections were dropped.
+  - **Normal:** 16 Fox films. Each gets an overview chunk (year, director, writers, reality, featured/antagonist/supporting characters) plus the 13 plot sections. 455 Fox entities (characters, teams, items); 422 have a History and are chunked.
+  - **Hard:** the 68 issues GD-10 cites. Series cited without a number are taken whole: *New Avengers* Vol 3 #1–33, *X-Men: Schism* #1–5, *Secret Empire* #0–10, *Infinity Gauntlet* #1–6. Plus the 13 listed issues (*Civil War* #7, *AvX* #11–12, *Secret Wars* (2015) #9, *FF* #5 and #48–50, *X-Men* #135 and #137, *House of M* #7, *Captain America: Steve Rogers* #1, *Civil War II* #3). Each issue chunk carries its featured characters and antagonists as entity ids. 12 event/story pages: Civil War, AvX, Secret Wars (2015), Galactus Trilogy, Time Runs Out, Infinity (2013), Dark Phoenix Saga, Schism, House of M, Secret Empire, Civil War II, Infinity Gauntlet (overview + Synopsis/Notes/Trivia). Publishing banners such as "All-New, All-Different Marvel" are excluded. History for the top 2,000 comics characters, which covers every character with ≥ 37 comic issues (from Peter Parker (Earth-616) to Peter Parker (Earth-77640)).
+  - **Trimmed: nothing.** The budget loop (Hard characters added in rank order until 60k chunks or 300 MB) took all 2,000.
+- Decisions / deviations:
+  - `marvel.db` `pages.params` already holds the full History and Synopsis text (Peter Parker's params are 437 KB), so the Marvel XML dump is not streamed. Only the MCU dump is read, once, for the Ref module (~4 s).
+  - Hard characters are ranked by **distinct comic issues appeared in** (marvel.db `appearances` ⨝ `issues`), not library `pop`. `pop` also counts animated-episode appearances (for example Earth-12041).
+  - **Packing:** a page's text streams paragraph by paragraph (sentence by sentence when needed) into chunks of ≤ 1,400 chars. A chunk may run on into the next section, and that section opens with its heading inline. The chunk's `section` is the section it starts in, plus ` ... <last heading>` when it runs on. Per-section chunks gave 44.8k Easy chunks averaging 193 tokens and left room for only 248 Hard characters. Packing gives 31.6k chunks averaging 266 tokens and fits all 2,000.
+  - Tokens are estimated as chars/4 (stdlib only, no tokenizer). P05 should check the real Gemini token count on a sample.
+  - I wrote my own `clean_prose()` in `chunk.py`. `wikitext.clean` joins lines with `; ` and leaves `[[File:…]]` captions behind. The new cleaner keeps the text of inline templates (`{{WP|…}}`, `{{DC|…|label}}`, `{{Power|…}}`), renders `{{cl|X Vol 1 7}}` as "X #7", and drops all other templates, refs, files, galleries and tables. `wikitext.py` is unchanged.
+- Follow-ups:
+  - **Headroom is thin:** est. 292.5 MB against 300. P05 must measure `pg_database_size`. If it's over, apply the A8.5 fallback (512 dims) before trimming Hard. `HARD_CHARACTERS` and `MAX_MB` in `chunk.py` trim Hard in rank order.
+  - Embedding size for P05: ~16.0M tokens (est.), about $2.40 at $0.15/M. Recheck against current rates (A16).
+  - MCU event, conflict, team and item pages (for example "Assassination of Howard and Maria Stark") aren't in Easy, because A8.5 lists only media and bios. Adding them would mean trimming Hard. That's for the owner to decide.
+  - The animated-section filter can't classify a section with no `{{Ref}}`, or Ref codes added after the 2026-11-24 dump. The leads of mostly animated characters (Uatu) stay in.
+  - The biggest Hard pages are Reed Richards (Earth-616) with 487 chunks, Peter Parker (Earth-1610) 344 and Wolverine (Earth-616) 338. A per-character cap would free room if it's needed.
+  - Dropping templates loses some text, such as the `{{MessageBox}}` intro of *Time Runs Out*'s synopsis. Deadpool, Deadpool 2, New Mutants and Fantastic Four (2015) still have no plot (P02), so they only get an overview chunk.
+- Next: P05 (Embed and load) after the P04 merge.
 
 ### 2026-12-20 · P03 · Claude Code
 - Done: `pipeline/build_entities.py` builds a new `data/parsed/library.db` (other DBs opened read-only). Tables: `entities` (id, name, kind, universe, mode_min, title, source, reality, pop), `aliases` (alias_norm, entity_id, mode_min, weight, source), `entity_links` (a, b, relation, method, confidence), plus `disambig` and `recovered` (raw rows, for review and `--reuse-disambig`). It also writes `data/review/links_top200.csv`. `pipeline/resolver.py` has `norm()` and `resolve(db, text, mode)` (best entity per universe the mode allows, plus candidates and links). `pipeline/test_resolver.py` is the acceptance test.
