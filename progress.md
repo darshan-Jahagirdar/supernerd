@@ -3,10 +3,10 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P15 implementation is on `phase/P15-auth-caps`. Finish preview sign-in verification before P16. P10 is next in the art lane.
+- **Next phase** — P15 passed live verification and the owner approved merging it. P16 is next in the server lane. P10 is next in the art lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers** — P15 needs the exact preview redirect and an owner Google sign-in check (see log). The P06 licensing caveat remains documented below.
+- **Blockers** — None for P15. The P06 licensing caveat remains documented below.
 - **Key handoff** — Scope server credentials separately for each trusted preview. The P15 branch has both public Supabase settings, the service key and daily budget only.
 - **Migrations** — Use `supabase db query --linked -f supabase/migrations/<file>.sql` for each new reviewed file in numeric order. Verify the linked project and existing objects first, test changes in a rollback transaction, verify access after applying, then record the file here. Applied through 101–104 and 201. This workflow has no CLI migration history. Do not mix in `db push`, replay the library files or reset the shared project.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
@@ -36,7 +36,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P12 | Engine core | Codex | todo | |
 | P13 | Interaction and evidence cards | Codex | todo | |
 | P14 | Engraving, dialogue and reactions | Codex | todo | |
-| P15 | App schema, auth and caps | Codex | blocked | 2026-12-20 |
+| P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
 | P16 | Run engine (no AI) | Codex | todo | |
 | P17a | Gemini client, retrieval and cost | Codex | todo | |
 | P17b | Judge and persona | Codex | todo | |
@@ -96,6 +96,11 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P15 live verification and merge approval · Codex
+- **Google return and caps PASS.** The owner confirmed the redirect and supplied a signed-in screenshot on the exact P15 preview showing the chosen handle, 3 runs and 10 questions remaining. A fresh PKCE request confirmed Supabase stored that exact return URL.
+- **Session and handle PASS.** Vercel recorded eight HTTP 200 responses for `GET /api/me` and one for `POST /api/me/handle`, including successful reads after the save. The stored handle matched the screenshot. The SQL test also rejected a case-only duplicate. This resolves the earlier blocker.
+- Owner approved merging `phase/P15-auth-caps` into `main`. Verified a clean fast-forward from `3f90032`. No further schema or Auth settings changes.
 
 ### 2026-12-20 · P15 · Codex
 - Built from `origin/main` at `3f90032`. Added `201_app_schema.sql`, `content/config.json`, `shared/api.ts` contracts for all 12 routes, Google PKCE title sign-in, handle selection, `server/auth`, `server/limits` and both me endpoints. No later endpoints implemented.
