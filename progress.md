@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P14 awaits review on `phase/P14-engraving-reactions`. Next in code after merge is P13, then P23★. P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P14 is merged. Next in code is P13, then P23★. P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -96,6 +96,10 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P14 merged · Codex
+- With owner approval, fast-forwarded `main` to P14 commit `5709be8`. All 79 tests, typecheck, lint and build passed on `main`. The Three.js CommonJS and bundle-size warnings remain.
+- Next — P13.
 
 ### 2026-12-21 · P14 · Codex (awaiting review)
 - Done — `npm run dev` → `/?mock=debate` or `/?mock=gate`. Each loop exercises smirk, burst, eyes, gloat, sheep and projecting. T previews your answer on the floor, Enter commits it, Esc cancels. The queue accepts `Line[]` and same-origin static audio.
