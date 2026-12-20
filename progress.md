@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P12 is complete on `phase/P12-engine-core` and awaits review and the owner's merge OK. Next in code is P14, then P13 and P23★. P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P12 is merged. Next in code is P14, then P13 and P23★. P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -96,6 +96,10 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P12 merged · Codex
+- With owner approval, fast-forwarded `main` to `6e3eda6` from `phase/P12-engine-core`. All 73 tests, typecheck, lint and build passed on `main`. The existing bundle-size warning remains.
+- Next — P14.
 
 ### 2026-12-21 · P12 · Codex (awaiting review)
 - Done — `npm run dev` → `/?walk&stats`. Start walk, hold W through the facade into the hall. Esc pauses and exposes High/Low. Add `&benchmark` for the timed route. The dev walk stubs gate replies and ends at debate lock. The regular account screen and dev asset viewer remain available.
