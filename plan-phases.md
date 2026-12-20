@@ -57,7 +57,7 @@ SHIP         P28 ─► P29 ─► P30
 | 2 | P12 | P03 | P07a (incl. placeholder statue) |
 | 3 | P15 → P16 | P04 | P10 |
 | 4 | P14 | P05 → P18 | — (wait for P23★) |
-| 5 | P17a → P17b → P13 | P19a | — |
+| 5 | P13 | P19a, then P17a → P17b (Claude Code) | — |
 | 6 | **P23★ early playtest** | P19b → P19c | — |
 | 7 | P22 | P20a → P20b | P07b, P08, P09a → P09b |
 | 8 | (P24 waits for P11 + P21) | P21 (after P11) | P11 |
@@ -354,7 +354,7 @@ SHIP         P28 ─► P29 ─► P30
   - A scripted mock run through the API reaching both **win** and **thrown out**.
 
 ### P17a: Gemini client, retrieval and cost
-- **Lane:** code · **Depends on:** P16, P05 (including the promotional credit check)
+- **Owner:** Claude Code (reassigned from Codex by the owner, 2026-12-20) · **Lane:** code · **Depends on:** P16, P05 (including the promotional credit check)
 - **Read:** AGENTS.md · progress.md · A7.1 (step 3 only) · A7.2 · A7.4 · A8.3 · A8.4 · A8.6 · A10 (`config.json` only) · A16 (Gemini billing)
 - **Build:**
   - `server/ai/gemini.ts`: model tiers from config (verify the current model IDs and prices on the pricing page, and write them to config and the log), 15 s timeouts, one retry, usage → `cost_usd`.
@@ -367,7 +367,7 @@ SHIP         P28 ─► P29 ─► P30
   - The kill switch trips in a test with a tiny budget.
 
 ### P17b: Judge and persona
-- **Lane:** code · **Depends on:** P17a, P18
+- **Owner:** Claude Code (reassigned from Codex by the owner, 2026-12-20) · **Lane:** code · **Depends on:** P17a, P18
 - **Read:** AGENTS.md · progress.md · A7.1 · A7.3 · A10 (boss, gatekeepers, biases) · GD-10 (rubric) · `evals/` format
 - **Build:**
   - Prompt builders (with data blocks), the judge (schema), the persona (schema), the output check.

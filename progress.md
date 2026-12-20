@@ -38,8 +38,8 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P14 | Engraving, dialogue and reactions | Codex | todo | |
 | P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
 | P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
-| P17a | Gemini client, retrieval and cost | Codex | todo | |
-| P17b | Judge and persona | Codex | todo | |
+| P17a | Gemini client, retrieval and cost | Claude Code | doing | |
+| P17b | Judge and persona | Claude Code | todo | |
 | P18 | Characters content | Claude Code | done | 2026-12-20 |
 | P19a | Easy topics E1–E7 + playtest cards | Claude Code | done | 2026-12-20 |
 | P19b | Easy topics E8–E14 + remaining Easy cards | Claude Code | todo | |
@@ -96,6 +96,11 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P17a/P17b reassigned · Claude Code (architect)
+- Decision (owner): Claude Code takes P17a and P17b from Codex, to share the load across limits. They run one at a time in this folder (no parallel sessions). Codex keeps P12, P14 and P13.
+- Docs: owner lines added to P17a/P17b in `plan-phases.md`, wave 5 updated, board updated.
+- Next: P17a (Claude Code), then P17b. Codex then runs P12 → P14 → P13 → P23★.
 
 ### 2026-12-20 · P19a merge approval · Claude Code
 - The owner approved P19a's spot-review (E1, E4, E7, S1–S4) and said "merge P19a". Fast-forwarded `main` to the P19a branch and pushed. No new phase started.
