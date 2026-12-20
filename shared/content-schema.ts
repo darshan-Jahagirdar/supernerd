@@ -15,7 +15,8 @@ const distinct = (items: string[]) => new Set(items).size === items.length;
 const ids = z.array(id).refine(distinct);
 const positive = z.int().positive();
 const amount = z.number().nonnegative();
-const tier = z.strictObject({ model: text, inputPerMillion: amount, outputPerMillion: amount });
+const tier = z.strictObject({ model: text });
+const rate = z.strictObject({ inputPerMillion: amount, outputPerMillion: amount });
 export const configSchema = z.strictObject({
   caps: z.strictObject({
     runs: positive,
@@ -43,9 +44,19 @@ export const configSchema = z.strictObject({
       'Invalid floor or crack thresholds',
     ),
   counter: z.strictObject({ seconds: positive, hits: positive.max(4) }),
-  tiers: z.strictObject({ judge: tier, persona: tier, embedding: tier }),
-  retrieval: z.strictObject({ vector: amount, text: amount }),
-});
+  tiers: z.strictObject({
+    judge: tier,
+    persona: tier,
+    embedding: tier.extend({ dims: positive }),
+  }),
+  // USD per 1M tokens from the Gemini pricing page, checked on the given date.
+  // A tier's model (or its MODEL_* override) must be listed here, or calls fail closed.
+  prices: z.strictObject({ checked: z.iso.date(), rates: z.record(text, rate) }),
+  retrieval: z.strictObject({ vector: amount, text: amount, k: positive.max(50) }),
+}).refine(
+  (c) => Object.values(c.tiers).every((t) => t.model in c.prices.rates),
+  'Every model tier needs a price',
+);
 export type Scoring = z.infer<typeof configSchema>['scoring'];
 
 export const reactionSchema = z.enum(['smirk', 'burst', 'eyes', 'gloat', 'sheep', 'projecting']);

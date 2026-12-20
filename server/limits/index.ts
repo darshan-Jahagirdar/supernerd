@@ -53,9 +53,26 @@ export async function withTurn<T>(
   }
 }
 
-// With no argument, only check the kill switch. Pass a cost to charge atomically.
-export async function checkSpend(usd = 0) {
+function dailyBudget() {
   const budget = Number(process.env.DAILY_BUDGET_USD);
-  if (!Number.isFinite(budget) || budget <= 0 || !Number.isFinite(usd) || usd < 0) return false;
+  return Number.isFinite(budget) && budget > 0 ? budget : null;
+}
+
+// The kill switch (A7.4). With no argument, only check it: true while today's
+// spend is under DAILY_BUDGET_USD. Pass a cost to charge it only if it fits.
+export async function checkSpend(usd = 0) {
+  const budget = dailyBudget();
+  if (budget === null || !Number.isFinite(usd) || usd < 0) return false;
   return z.boolean().parse(await callLimit('sn_spend', { p_budget: budget, p_usd: usd }));
+}
+
+// Record what model calls actually cost (from server/ai Meter). Spend already made
+// is always counted, even past the budget, so the next checkSpend() trips.
+// Returns whether the switch is still open after this charge.
+export async function recordSpend(usd: number) {
+  if (!Number.isFinite(usd) || usd < 0) throw new Error('Invalid spend');
+  const budget = dailyBudget();
+  if (usd === 0) return budget !== null && (await checkSpend());
+  const total = z.coerce.number().parse(await callLimit('sn_record_spend', { p_usd: usd }));
+  return budget !== null && total < budget;
 }

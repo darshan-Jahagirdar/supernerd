@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome lint src api server shared vite.config.ts",
     "test": "vitest run",
-    "content:check": "node --env-file-if-exists=.env --import tsx server/content/check.ts"
+    "content:check": "node --env-file-if-exists=.env --import tsx server/content/check.ts",
+    "library:live": "node --env-file-if-exists=.env --import tsx server/library/live.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

@@ -3,12 +3,12 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P18 and P16 are merged. P17a is next in the server lane. P10 is next in the art lane. P19a is merged (owner approved the spot-review). P19b is next in the content lane.
+- **Next phase** — P18 and P16 are merged. P17a is built on `phase/P17a-gemini-retrieval` (awaiting architect review and the owner's merge OK); P17b follows in the server lane. P10 is next in the art lane. P19a is merged (owner approved the spot-review). P19b is next in the content lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
 - **Key handoff** — P16 uses fixture content, mock tiers and zero cost rates. Scope credentials separately for each trusted preview. The run handlers need the public Supabase settings, service key and daily budget.
-- **Migrations** — Use `supabase db query --linked -f supabase/migrations/<file>.sql` for each new reviewed file in numeric order. Verify the linked project and existing objects first, test changes in a rollback transaction, verify access after applying, then record the file here. Applied through 101–104 and 201–202. This workflow has no CLI migration history. Do not mix in `db push`, replay the library files or reset the shared project.
+- **Migrations** — Use `supabase db query --linked -f supabase/migrations/<file>.sql` for each new reviewed file in numeric order. Verify the linked project and existing objects first, test changes in a rollback transaction, verify access after applying, then record the file here. Applied through 101–104 and 201–203. This workflow has no CLI migration history. Do not mix in `db push`, replay the library files or reset the shared project.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
 
@@ -38,7 +38,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P14 | Engraving, dialogue and reactions | Codex | todo | |
 | P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
 | P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
-| P17a | Gemini client, retrieval and cost | Claude Code | doing | |
+| P17a | Gemini client, retrieval and cost | Claude Code | done | 2026-12-20 |
 | P17b | Judge and persona | Claude Code | todo | |
 | P18 | Characters content | Claude Code | done | 2026-12-20 |
 | P19a | Easy topics E1–E7 + playtest cards | Claude Code | done | 2026-12-20 |
@@ -96,6 +96,33 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P17a · Claude Code (awaiting architect review)
+- Done: `server/ai/gemini.ts` (tiers from config with `MODEL_FLASH_LITE` / `MODEL_FLASH` / `MODEL_EMBEDDING` overrides, 15 s timeout per attempt, one retry after 400–1200 ms of jitter on 429/5xx only, SDK retries off, usage → `cost_usd` with thinking tokens billed as output, a `Meter` per turn). `server/library` handles mode-aware alias resolution (a port of `resolver.py` over 1–4 word phrases, longest match wins), the query embedding (`gemini-embedding-001`, `RETRIEVAL_QUERY`, 512 dims, normalized), `match_chunks` with **two sets** (persona = mode-filtered, judge = every mode), evidence packs from topic keys, and key → `{key, label, url}` citations from `sources`. `recordSpend()` and the kill switch are in `server/limits`. The mocks and the run engine are unchanged (P17b swaps them).
+- Files: `server/ai/gemini.ts` (+test), `server/library/{aliases,citations,retrieve,index,live}.ts` (+`library.test.ts`), `server/limits/index.ts` (+test), `server/db/accounts.ts`, `server/db/runs.ts` (citations moved to the library), `server/run/cards.ts` (import only), `shared/content-schema.ts`, `content/config.json`, `package.json` (`library:live`), `supabase/migrations/203_spend_record.sql`, `supabase/tests/spend_record.sql`, `progress.md`.
+- Models and prices (verified 2026-12-20 on the Gemini pricing page, aistudio.google.com/docs/pricing, Standard paid tier, USD per 1M tokens; IDs confirmed by `models.list` and one tiny call each):
+  - judge `gemini-3.1-flash-lite` (stable): in $0.25 (text), out $1.50. No 2027 change shown.
+  - persona `gemini-3.8-flash` (stable): in $0.75 / out $3.75 through 2026-12-31, then **$1.50 / $7.50 from 2027-01-01**. Config carries the 2027 rates, so cost errs high until then.
+  - embedding `gemini-embedding-001`: in $0.15. No 2027 change shown. It must stay this model, to match the stored vectors (D7).
+  - Also priced in config as allowed overrides: `gemini-3.5-flash-lite` ($0.30 / $2.50) and `gemini-3.6-flash` ($1.50 / $7.50 from 2027). An override to an unpriced model fails closed. `gemini-2.5-flash-lite` ($0.10 / $0.40) is listed but is legacy (2.5 access is limited for new projects), and `gemini-2.5-flash` is deprecated.
+- Checks:
+  - **Six P05 smoke queries through `retrieve()`: PASS** (`npm run library:live`, k = 6, 0 out-of-mode persona rows in all six). Easy "Why did Bucky kill Tony's parents": persona 6/6 MCU, **zero comics** (Nomad, Iron Man "Zemo's Secret" and "Losing His Parents", Winter Soldier, Maria Stark "Killed by Winter Soldier"); the judge set is 6 Earth-616 rows (Maria Stark, Anthony Stark, Barnes). Easy Thanos: persona 6 MCU (Thanos "Snap", Infinity War Plot); judge 5 MCU + Infinity Gauntlet #1 (1991). Normal Jean Grey: persona 6 Fox (Earth-10005/41578, Dark Phoenix (2019) Plot); judge 6 comics. Normal Laura: persona 6 Fox (Laura Earth-17315, Logan (2017) Plot); judge 6 comics. Hard Schism: 6 comics (Schism #1–2). Hard AvX: 6 comics (AvX #11–12, Scott Summers).
+  - **Citations: PASS.** The E1 player pack (8 keys) plus one Hard key all map to DB labels and https wiki URLs, e.g. "Captain America: Civil War (2016)", "Infinity Gauntlet #1 (1991)".
+  - **Kill switch: PASS.** The vitest case with a $0.00001 budget trips after one charge crosses it. The live SQL test `supabase/tests/spend_record.sql` (rollback) trips at t0 + $0.00001.
+  - **`npm test` 55/55, `typecheck`, `lint`, `build` (the existing >500 kB warning remains) and `content:check` (72 keys verified) all PASS.**
+  - Latency: 1.0–2.5 s per `retrieve()` (both sets). On this Mac, each Supabase DNS lookup adds ~5 s (the AAAA timeout P05 noted), giving 6–16 s; an IPv4-only lookup takes 0.03 s. That's local only; production DNS doesn't have this problem.
+- Spend: **≈ $0.00015** in all (two generation calls $0.000105, 19 query embeddings ≈ $0.00004 at chars/4, which overestimates). Nothing was written to `spend_daily`.
+- Decisions / deviations:
+  - **Migration 203 (new, code lane):** `sn_record_spend(p_usd)` always adds the actual cost and returns the day's total. `sn_spend` refuses a charge that would cross the budget and stores nothing, so the spend that crosses would go uncounted and the switch could never trip. It was applied the P15 way: verified the linked ref, rehearsed with the test in one rolled-back transaction, applied once, then the post-apply test passed. anon/authenticated can't execute it; service_role can. Additive only.
+  - **Config shape:** `tiers.{judge,persona,embedding}.model` (plus `embedding.dims`) and a `prices.rates` table keyed by model ID, with the check date. The schema requires every tier model to have a price. `retrieval.k = 6` (A7.1).
+  - Retrieval puts entity-filtered rows first, then fills to k with plain mode-filtered rows. The judge set is `match_chunks` with mode `hard` (every mode). Citations join through the chunk key, because `sources.id` is a 60-bit integer that a JSON number can't carry exactly in JS.
+  - Embedding cost uses chars/4, because the Gemini API returns no token count for embeddings.
+- Follow-ups:
+  - **P17b:** call `recordSpend(meter.total)` once per turn and store it as the turn's `cost_usd`. Set a thinking budget or level on the persona: a 16-token test reply from `gemini-3.8-flash` was all thinking tokens (empty text).
+  - **A7.4 vs P16:** `postTurn` still refuses turns in progress once the budget is spent. A7.4 says runs in progress may finish. Architect or owner to decide; unchanged here.
+  - **P03 data:** in Easy, the alias "bucky" resolves only to the variant "Bucky Barnes/New York Time Heist" (w0.59), not "Winter Soldier" (#15901). The plain fill covers it here, but the main MCU pages may be missing common nicknames.
+  - The 2027-01-01 Flash price doubling is in config already. Re-check prices before launch (P30).
+- Next: architect review, then the owner's merge OK for P17a. Then P17b.
 
 ### 2026-12-20 · P17a/P17b reassigned · Claude Code (architect)
 - Decision (owner): Claude Code takes P17a and P17b from Codex, to share the load across limits. They run one at a time in this folder (no parallel sessions). Codex keeps P12, P14 and P13.

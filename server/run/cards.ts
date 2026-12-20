@@ -1,5 +1,5 @@
 import { content, line } from '../content/index.js';
-import { citations } from '../db/runs.js';
+import { citations } from '../library/citations.js';
 import { RunError, type Run, type Inspect } from './state.js';
 
 function souvenir(id: string) {

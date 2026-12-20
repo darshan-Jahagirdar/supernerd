@@ -30,23 +30,44 @@
   },
   "tiers": {
     "judge": {
-      "model": "mock",
-      "inputPerMillion": 0,
-      "outputPerMillion": 0
+      "model": "gemini-3.1-flash-lite"
     },
     "persona": {
-      "model": "mock",
-      "inputPerMillion": 0,
-      "outputPerMillion": 0
+      "model": "gemini-3.8-flash"
     },
     "embedding": {
-      "model": "mock",
-      "inputPerMillion": 0,
-      "outputPerMillion": 0
+      "model": "gemini-embedding-001",
+      "dims": 512
     }
   },
   "retrieval": {
     "vector": 0.7,
-    "text": 0.3
+    "text": 0.3,
+    "k": 6
+  },
+  "prices": {
+    "checked": "2026-12-20",
+    "rates": {
+      "gemini-3.1-flash-lite": {
+        "inputPerMillion": 0.25,
+        "outputPerMillion": 1.5
+      },
+      "gemini-3.5-flash-lite": {
+        "inputPerMillion": 0.3,
+        "outputPerMillion": 2.5
+      },
+      "gemini-3.8-flash": {
+        "inputPerMillion": 1.5,
+        "outputPerMillion": 7.5
+      },
+      "gemini-3.6-flash": {
+        "inputPerMillion": 1.5,
+        "outputPerMillion": 7.5
+      },
+      "gemini-embedding-001": {
+        "inputPerMillion": 0.15,
+        "outputPerMillion": 0
+      }
+    }
   }
 }

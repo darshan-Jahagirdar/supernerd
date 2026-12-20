@@ -1,7 +1,7 @@
 import { createServiceClient } from './service.js';
 
 export async function callLimit(
-  name: 'sn_api_call' | 'sn_consume' | 'sn_claim_turn' | 'sn_spend',
+  name: 'sn_api_call' | 'sn_consume' | 'sn_claim_turn' | 'sn_spend' | 'sn_record_spend',
   args: Record<string, unknown>,
 ): Promise<unknown> {
   const { data, error } = await createServiceClient().rpc(name, args);

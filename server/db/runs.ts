@@ -1,6 +1,4 @@
 import { z } from 'zod';
-import { citationSchema } from '../../shared/api.js';
-import { modes, modeSchema, type Mode } from '../../shared/content-schema.js';
 import type { Run, Journal } from '../run/state.js';
 import { createServiceClient } from './service.js';
 
@@ -53,27 +51,4 @@ export async function replay(user: string, id: string, seq: number): Promise<unk
     .maybeSingle();
   if (error) throw error;
   return data?.response ?? null;
-}
-
-export async function citations(keys: string[], mode: Mode) {
-  if (!keys.length) return [];
-  const { data, error } = await createServiceClient()
-    .from('chunks')
-    .select('key,mode_min,sources!inner(label,url)')
-    .in('key', keys);
-  if (error) throw error;
-  const rows = z
-    .array(
-      z.object({
-        key: z.string(),
-        mode_min: modeSchema,
-        sources: citationSchema.omit({ key: true }),
-      }),
-    )
-    .parse(data);
-  return keys.map((key) => {
-    const row = rows.find((r) => r.key === key && modes.indexOf(r.mode_min) <= modes.indexOf(mode));
-    if (!row) throw new Error('Unavailable evidence');
-    return citationSchema.parse({ key, ...row.sources });
-  });
 }

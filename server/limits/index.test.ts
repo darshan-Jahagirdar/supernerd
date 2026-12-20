@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { callLimit, releaseTurn } from '../db/accounts.js';
-import { checkSpend, consume, takeApiSlot, withTurn } from './index.js';
+import { checkSpend, consume, recordSpend, takeApiSlot, withTurn } from './index.js';
 
 vi.mock('../db/accounts.js', () => ({ callLimit: vi.fn(), releaseTurn: vi.fn() }));
 const rpc = vi.mocked(callLimit);
@@ -58,4 +58,29 @@ it('checks spend without charging, respects denial and fails closed on invalid i
   expect(rpc).toHaveBeenCalledWith('sn_spend', { p_budget: 1.25, p_usd: 0 });
   expect(await checkSpend(0.1)).toBe(false);
   await expect(checkSpend()).rejects.toThrow();
+});
+
+it('records actual spend past the budget and trips the kill switch with a tiny budget', async () => {
+  // In-memory spend_daily with the same rules as sn_spend and sn_record_spend.
+  let day = 0;
+  rpc.mockImplementation(async (name, args) => {
+    if (name === 'sn_record_spend') {
+      day += Number(args.p_usd);
+      return day;
+    }
+    if (name === 'sn_spend') return day < Number(args.p_budget);
+    throw new Error(name);
+  });
+  vi.stubEnv('DAILY_BUDGET_USD', '0.00001');
+  expect(await checkSpend()).toBe(true);
+  expect(await recordSpend(0.000004)).toBe(true);
+  expect(await checkSpend()).toBe(true);
+  expect(await recordSpend(0.00002)).toBe(false);
+  expect(day).toBeCloseTo(0.000024, 12);
+  expect(await checkSpend()).toBe(false);
+  expect(await recordSpend(0)).toBe(false);
+  await expect(recordSpend(-1)).rejects.toThrow('Invalid spend');
+  await expect(recordSpend(Number.NaN)).rejects.toThrow('Invalid spend');
+  vi.stubEnv('DAILY_BUDGET_USD', '');
+  expect(await recordSpend(0.1)).toBe(false);
 });
