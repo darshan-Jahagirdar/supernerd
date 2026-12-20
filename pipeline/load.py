@@ -11,6 +11,7 @@ keys, so a stopped load can simply run again. Nothing is ever deleted or truncat
 are no longer produced stay until someone removes them on purpose.
 
 Chunks are loaded only when data/embeddings/ holds a current vector for them (same text hash).
+The 768-dim cached vectors are cut to the DB's 512 dims and renormalized (migration 102).
 Settings come from the environment or the ignored .env: VITE_SUPABASE_URL,
 SUPABASE_SERVICE_ROLE_KEY (request header only), GEMINI_API_KEY (for --smoke).
 --size runs SQL through the Supabase CLI (`supabase db query --linked`), which must be linked.
@@ -42,6 +43,7 @@ MODE_RANK = {'easy': 1, 'normal': 2, 'hard': 3}
 TABLES = ('sources', 'entities', 'entity_links', 'aliases', 'chunks')
 PK = {'sources': 'id', 'entities': 'id', 'entity_links': 'a,b,relation',
       'aliases': 'alias_norm,entity_id', 'chunks': 'key'}
+WORKERS = [4]   # chunk batches in flight; lower it if batches hit the 8 s timeout as HNSW grows
 BATCH = {'sources': 2000, 'entities': 4000, 'entity_links': 4000, 'aliases': 5000, 'chunks': 50}
 SOURCE_KIND = {'movie': 'film', 'one-shot': 'film', 'film': 'film', 'episode': 'episode',
                'tv': 'series', 'season': 'series', 'web_series': 'series', 'issue': 'issue'}
@@ -49,6 +51,10 @@ SUFFIX = re.compile(r'\s*\((?:film|TV series|one-shot|web series)\)$')
 TRAILING_PAREN = re.compile(r'\s*\([^()]*\)$')
 YEAR = re.compile(r'(1[89]\d\d|20\d\d)')
 CLI = os.environ.get('SUPABASE_CLI') or '/opt/homebrew/bin/supabase'
+# Vectors are cached at 768 dims; the DB holds 512 (A8.5 fallback, migration 102). The model is
+# Matryoshka, so the first 512 values, renormalized, equal the API's 512-dim output.
+CACHE_DIMS = 768
+DB_DIMS = 512
 
 # On the owner's Mac every DNS lookup of the Supabase host takes ~5 s (measured 2026-12-20;
 # the AAAA query times out, the A record is fine), which made each request ~5 s. Cache
@@ -197,7 +203,7 @@ def with_embeddings(chunks, cache):
             continue
         r = dict(c)
         del r['h']
-        r['embedding'] = vec_text(embed.unpack(hit[1]))
+        r['embedding'] = vec_text(embed.normalize(embed.unpack(hit[1])[:DB_DIMS]))
         out.append(r)
     return out, missing
 
@@ -295,7 +301,7 @@ def do_load(tables, sources, ents, links, aliases, chunks):
         print('  chunks: %d with vectors, %d already in the DB, %d to send'
               % (len(chunks), len(chunks) - len(todo), len(todo)), flush=True)
         if todo:
-            upsert('chunks', todo, workers=4)
+            upsert('chunks', todo, workers=WORKERS[0])
 
 
 SIZE_SQL = """
@@ -357,10 +363,10 @@ def do_smoke(k):
     model = embed.model_name()
     texts = [q for _, q in SMOKE]
     tokens = embed.count_tokens(texts, model)
-    vecs, _ = embed.embed_texts(texts, 'RETRIEVAL_QUERY', 768, model)
+    vecs, _ = embed.embed_texts(texts, 'RETRIEVAL_QUERY', DB_DIMS, model)
     tokens = tokens if tokens is not None else sum(embed.est_tokens(t) for t in texts)
     embed.write_ledger({'time': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'run': 'smoke-queries',
-                        'model': model, 'dims': 768, 'texts': len(texts), 'tokens': tokens,
+                        'model': model, 'dims': DB_DIMS, 'texts': len(texts), 'tokens': tokens,
                         'tokens_est_chars4': sum(embed.est_tokens(t) for t in texts),
                         'token_source': 'countTokens', 'usd_per_m': embed.USD_PER_M,
                         'usd': round(tokens * embed.USD_PER_M / 1e6, 6), 'seconds': 0})
@@ -398,11 +404,16 @@ def main():
     ap.add_argument('--size', action='store_true', help='measure the live DB size')
     ap.add_argument('--smoke', action='store_true', help='run the six smoke queries')
     ap.add_argument('--k', type=int, default=8)
-    ap.add_argument('--dims', type=int, default=768)
+    ap.add_argument('--workers', type=int, default=4, help='parallel chunk batches')
+    ap.add_argument('--batch', type=int, default=0, help='chunk rows per request (default 50)')
+    ap.add_argument('--cache-dims', type=int, default=CACHE_DIMS)
     a = ap.parse_args()
     if not (a.export or a.load or a.size or a.smoke):
         ap.error('pick at least one of --export, --load, --size, --smoke')
     tables = [t.strip() for t in a.tables.split(',') if t.strip()]
+    WORKERS[0] = max(1, a.workers)
+    if a.batch:
+        BATCH['chunks'] = a.batch
     for t in tables:
         if t not in TABLES:
             ap.error('unknown table %s' % t)
@@ -410,7 +421,7 @@ def main():
     if a.export or a.load:
         sources, chunks = chunk_rows()
         ents, links, aliases = library_rows()
-        cache = embed.read_cache(embed.cache_path(embed.model_name(), a.dims))
+        cache = embed.read_cache(embed.cache_path(embed.model_name(), a.cache_dims))
         loadable, missing = with_embeddings(chunks, cache)
         print('rows: %d sources, %d entities, %d links, %d aliases, %d chunks '
               '(%d with current vectors, %d without)' % (len(sources), len(ents), len(links),

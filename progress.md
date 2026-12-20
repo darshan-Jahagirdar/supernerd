@@ -3,12 +3,12 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P05 in progress on `phase/P05-embed-load`, **paused at the billing check** (see the P05 log entry). P06 (art) and P15 (code) can run in their own lanes.
+- **Next phase:** P05 done on `phase/P05-embed-load`, awaiting architect review and the owner's merge OK. P06 (art) and P15 (code) can run in their own lanes.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers:** P05 full embedding waits for the owner to confirm in AI Studio billing that the sample charge came from promotional credits, and for a storage choice (768 dims projects over A8.5's 350 MB).
+- **Blockers:** none.
 - **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
-- **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. First deduction check in P05.
+- **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
 
 ## Phase board
@@ -23,7 +23,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P02 | Films and series extraction | Claude Code | done | 2026-12-20 |
 | P03 | Entities and aliases | Claude Code | done | 2026-12-20 |
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
-| P05 | Embed and load | Claude Code | doing | 2026-12-20 |
+| P05 | Embed and load | Claude Code | done | 2026-12-20 |
 | P06 | Art pipeline test | Astra | todo | |
 | P07a | Environment greybox | Astra | todo | |
 | P07b | Environment final art | Astra | todo | |
@@ -77,8 +77,9 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 - **`data/parsed/films.db`** (~0.4 MB, P02): 16 Fox films, 1,209 film appearances, 13 plot sections (12 films), and `mcu_media_flags` for all 900 `mcu.db` media (83 animated).
 - **`data/parsed/library.db`** (~46 MB, P03): 137,049 entities (128,947 in scope: MCU 8,221 easy, Fox 455 normal, comics 120,271 hard), 262,857 aliases (97,310 distinct names), 4,547 entity links (1,162 `same_as`, 3,385 `variant_of`). Built by `pipeline/build_entities.py` in ~35 s; query it with `pipeline/resolver.py`.
 - **`data/chunks/*.jsonl`** (P04, ~87 MB, gitignored): 59,578 chunks, ~16.0M tokens (chars/4), est. 292.5 MB in Postgres (A8.5 flat: 268.1 MB). Easy 31,621 · Normal 779 · Hard 27,178. Built by `pipeline/chunk.py` in ~16 s; `report.json` holds the size report.
+- **Supabase library** (P05, live in the shared project): 59,578 chunks (`halfvec(512)`, gemini-embedding-001), 7,656 sources, 128,947 entities, 1,440 entity links, 262,857 aliases. `pg_database_size` 310.7 MB. Migrations 101–104 applied with `supabase db query --linked -f`. The vector cache (768 dims) is at `data/embeddings/`. Embedding spend: $2.05.
 - **Redirect targets are resolved** in both DBs. MCU variant pages are titled `Name/Variant`.
-- **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`, `extract_films.py` (P02), `build_entities.py` + `resolver.py` (P03), `chunk.py` (P04). Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
+- **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`, `extract_films.py` (P02), `build_entities.py` + `resolver.py` (P03), `chunk.py` (P04), `embed.py` + `load.py` (P05). Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
 
 ---
 
@@ -95,17 +96,36 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ## Log
 
-### 2026-12-20 · P05 (paused at the billing check) · Claude Code
-- Done so far:
-  - `supabase/migrations/101_library_schema.sql` applied to the shared project with `supabase db query --linked -f` (the CLI was already logged in; it uses the Management API, so no DB password). It creates only `sources`, `entities`, `entity_links`, `aliases`, `chunks` (`halfvec(768)`, stored `tsv`, HNSW cosine, GIN on `tsv` and `entity_ids`), `match_chunks` and RLS deny-all. It is idempotent and drops nothing. The DB was empty before (11 MB, no migration history).
-  - Loaded through PostgREST upserts (service role): 7,656 sources, 128,947 entities, 1,440 links (both ends in scope), 262,857 aliases and the 300 sample chunks.
-  - Sample: 300 chunks (100 per mode, lowest sha1 keys), **62,700 tokens (countTokens) = $0.0094**, plus a 5-text 512-dim check of 1,382 tokens ($0.0002) and 6 smoke queries of 66 tokens. Ledger: `data/embeddings/ledger.jsonl`. Real tokens are 0.86 × the chars/4 estimate, so the full run projects to ~13.7M tokens ≈ **$2.06**.
-  - Mock test before the first paid call (A8.5): batches ≤ 100, a 429 retry, resume, no double embedding, unit-norm vectors.
-- Checks so far: anon key gets `permission denied` on the tables and on `match_chunks`. The RPC returns in-mode rows on the sample (server time 31 ms). `pg_database_size` = 61.2 MB with the sample.
-- **Size finding:** the sample measures 4.3 KB of heap and TOAST per chunk (vector 1.5 KB, text 0.9 KB, stored tsvector 1.06 KB) plus ~2 KB of HNSW. Projected totals with the 58 MB already loaded: 768 dims ≈ 450 MB; 512 dims ≈ 385 MB; 512 dims with `tsv` as an expression index instead of a stored column ≈ 320 MB. The target is 350 MB. P04's 292.5 MB estimate undercounted the stored tsvector and the HNSW tuples.
-- The API's 512-dim output equals our 768-dim vectors truncated and renormalized (cosine 1.00000 on 5 texts), so the 512 fallback needs no re-embedding.
-- This Mac's DNS lookup of the Supabase host takes ~5 s each time; `load.py` caches lookups per process.
-- **Stopped at:** before the full embedding. Waiting for (1) the owner to confirm in AI Studio billing that the sample charge came from promotional credits with Prepay funds unchanged, and (2) the storage choice. Next: `python3 -E -s pipeline/embed.py --full --max-usd 3`, then load, measure, run the smoke queries.
+### 2026-12-20 · P05 · Claude Code
+- Done: the library is live in the shared Supernerd project (ref `khrqcjirwrbjnyyltalq`, Mumbai; the CLI link, the `.env` URL and the project name were checked to match). It holds 59,578 chunks with 512-dim `gemini-embedding-001` vectors, 7,656 sources, 128,947 entities, 1,440 entity links and 262,857 aliases. `match_chunks` runs hybrid search (A8.3), and RLS denies all client access.
+- Files: `supabase/migrations/101_library_schema.sql`, `102_library_512_dims.sql`, `103_library_computed_tsv.sql`, `104_library_match_speed.sql`; `pipeline/embed.py`, `pipeline/load.py`, `pipeline/envfile.py` (all new); `architecture.md` (A8.3, A8.5, A9 chunks row); `.gitignore` (`supabase/.temp/`); `progress.md`.
+- Checks:
+  - **DB size: pass.** `pg_database_size` = **310.7 MB** against the 350 MB target, indexes included. `chunks` 252.2 MB (HNSW 77.6, text GIN 22.2, entity_ids GIN 4.1, PK 5.2, source_id 0.7), aliases 30.4, entities 14.8, sources 1.9, entity_links 0.2, and Supabase's base ~11 MB.
+  - **Six smoke queries: pass** (k = 8, query embedded with `RETRIEVAL_QUERY` at 512 dims; 0 out-of-mode rows in all six).
+    - Easy "Why did Bucky kill Tony's parents": 8/8 MCU. Nomad (Siberia), Iron Man (Zemo's Secret; Losing His Parents), Winter Soldier (Assassination of the Starks), Maria Stark (Killed by Winter Soldier). Zero comics.
+    - Easy "What happened when Thanos snapped his fingers…": 8/8 MCU. Thanos "Snap", Avengers: Infinity War (2018) Plot.
+    - Normal "How did Jean Grey become the Dark Phoenix": 8/8 Fox. Jean Grey (Earth-10005, Earth-41578), Dark Phoenix (2019) Plot, Phoenix Force.
+    - Normal "Who is Laura and how is she connected to Logan": 7 Fox + 1 MCU (X-23, which Normal allows). Laura (Earth-17315), Logan (2017) Plot.
+    - Hard "Why did Cyclops and Wolverine split the X-Men in Schism": 8/8 comics. X-Men: Schism #1–2 (2011), Schism (Event), Wolverine and Cyclops (Earth-616).
+    - Hard "What happened when the Phoenix Force possessed Cyclops during Avengers vs. X-Men": 8/8 comics. AvX #11–12 (2012), Avengers vs. X-Men (Event), Scott Summers and Emma Frost (Earth-616).
+  - **Spend: $2.0488 in all** (`data/embeddings/ledger.jsonl`, tokens from `countTokens`): full run 13,594,157 tokens $2.0391, sample 62,700 tokens $0.0094, 512-dim check 1,382 tokens $0.0002, smoke queries 4 × 66 tokens. Real tokens came to 0.85 × the chars/4 estimate. The owner reported the Prepay balance still at ₹500 after the sample, which fits charges coming from promotional credits.
+  - Access: the anon key gets `permission denied` on every library table and on `match_chunks`. `EXPLAIN` shows the keyword filter on `chunks_text_fts_gin` and the vector search on `chunks_embedding_hnsw` (with a mode filter and iterative scan).
+  - Mock test before the first paid request (A8.5): batches of ≤ 100, a 429 retry, resume, no double embedding, unit-norm vectors.
+- Decisions / deviations:
+  - **Storage (owner, 2026-12-20):** the sample measured 6.9 KB per chunk at 768 dims with a stored tsvector, so ≈ 450 MB in all. The owner chose the A8.5 fallback (512 dims), then "Switch to 320 MB": a GIN expression index on `to_tsvector('english', text)` instead of the stored `tsv` column. A8.3, A8.5 and A9 are updated. Nothing was trimmed.
+  - **Matryoshka:** the API's 512-dim output equals our 768-dim vectors truncated and renormalized (cosine 1.00000 on 5 texts). So the cache stays at 768 (`data/embeddings/gemini-embedding-001-768.jsonl`), and `load.py` cuts to 512 on load. Migration 102 converted the sample rows the same way, in SQL.
+  - **Applying SQL:** `supabase db query --linked -f <migration>` (the CLI was logged in; it uses the Management API, so no DB password). Migrations 101–104 are idempotent and drop only the `tsv` column and index that P05 created. There is no `supabase_migrations` history table. If a later phase uses `supabase db push`, it will try to re-run 101–104, which is safe. **Loading:** PostgREST upserts with the service role key.
+  - **match_chunks speed (104):** without a stored tsvector, ranking an OR keyword query re-tokenized every matching row (7.5 s for ~20k rows; the API role times out at 8 s). Keyword candidates are now the rows matching the most query words (all, then all but one, …), capped at 500. They are ranked by `ts_rank` over all the words. The score stays 0.7 × similarity + 0.3 × ts_rank. Server time is 0.3–1.0 s per query.
+  - The output column is `chunk_entity_ids`, because Postgres rejects an OUT column named like the `entity_ids` parameter. The function also takes optional `w_vec` / `w_text` weights (default 0.7 / 0.3).
+  - Schema extras beyond A9: `sources.wiki`, `entities.mode_min` and `title`, `chunks.ordinal`, `kind` and `anchor` (the URL section fragment). `sources.id` is the first 15 hex digits of sha1(`wiki|title`), so it stays stable. Labels follow A8.6, for example "Loki S2: Glorious Purpose (2023)" and "New Avengers Vol 3 #30 (2015)".
+  - This Mac's DNS lookup of the Supabase host takes ~5 s each time (the AAAA query times out). `load.py` caches lookups per process.
+  - Load batches hit the 8 s statement timeout once HNSW passed ~50k rows with 4 threads. The rest loaded with `--workers 1 --batch 20`; the upsert resumes by skipping keys already in the DB.
+- Follow-ups:
+  - P17a: embed queries at **512 dims** with `RETRIEVAL_QUERY`. Call `match_chunks` with the service role, and expect `chunk_entity_ids` in the output. Reranking may be worth it: vector similarities sit close together (0.67–0.75), and the text rank adds little (0.3 × ~0.05).
+  - Headroom is ~39 MB under 350 for app data (P15). Aliases (30 MB, 245k of them Hard) are the next lever if space gets tight.
+  - `load.py` never deletes. After a re-chunk (A8.7), rows whose keys no longer exist need a deliberate cleanup step.
+  - The migrations aren't recorded in `supabase_migrations.schema_migrations`. P15 should pick one way to apply migrations (CLI `db push` with history, or the same `db query -f`) and stick to it.
+- Next: architect review, then the owner's merge OK for P05. P06 (art) and P15 (code) can run in their own lanes.
 
 ### 2026-12-20 · P04 · Claude Code
 - Done: `pipeline/chunk.py` reads `mcu.db`, `marvel.db`, `films.db` and `library.db` read-only and writes `data/chunks/{easy,normal,hard}.jsonl` plus `report.json`. Each chunk has `key` = sha1(source|page|section|ordinal), `source`, `page`, `section`, `ordinal`, `mode_min`, `kind`, `entity_ids` (library.db ids, ≤ 12, only ids whose mode ≤ the chunk's), `url` (Fandom page + section anchor), `tokens` and `text`. Text is cleaned wikitext with one header line, such as `[MCU character] Iron Man | Biography > Early Life > Losing His Parents`, and is ≤ 1,400 chars (≈ 350 tokens).

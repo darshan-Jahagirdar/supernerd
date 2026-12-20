@@ -309,7 +309,7 @@ All endpoints:
    - Export CSV/SQL and load it into Supabase.
 
 ### A8.3 Retrieval (Postgres)
-- `chunks(key, source_id, section, mode_min, entity_ids int[], text, embedding halfvec(768), tsv tsvector)`
+- `chunks(key, source_id, section, ordinal, mode_min, kind, entity_ids int[], anchor, text, embedding halfvec(512))`, with an HNSW index on `embedding` and a GIN **expression** index on `to_tsvector('english', text)`. There is no stored `tsvector` column (owner, 2026-12-20, to fit A8.5).
 - `match_chunks(query_embedding, query_text, mode, entity_ids, k)` runs a **hybrid** search:
   1. Filter by mode, plus entities when given.
   2. Rank by `0.7 × vector similarity + 0.3 × ts_rank` (weights tunable).
@@ -324,6 +324,7 @@ All endpoints:
 ### A8.5 Storage budget (Supabase free: 500 MB per project)
 - **Target: ≤ 350 MB total** for library and app, **measured on the live DB including indexes** (`pg_database_size`), not estimated.
 - **≤ 60k chunks.** Per chunk: a 768-dim `halfvec` ≈ 1.5 KB, text ≈ 1.2 KB, its HNSW index entry ≈ 1–1.5 KB, plus tsvector/GIN ≈ 0.5 KB. That's ≈ 4.5 KB, so about 270 MB, which leaves room for app data.
+- **Measured in P05 (2026-12-20):** on the 300-chunk sample, 768 dims with a stored `tsvector` came to ~6.9 KB per chunk (heap + TOAST 4.3 KB, of which 1.06 KB was the tsvector, plus HNSW ~2 KB). That projected to ≈ 450 MB in all. The owner chose 512 dims plus a GIN expression index instead of a stored `tsvector` (target ≈ 320 MB). Live result: **`pg_database_size` = 310.7 MB** for 59,578 chunks, made up of `chunks` 252.2 MB (HNSW 77.6, text GIN 22.2, entity GIN 4.1, PK 5.2), aliases 30.4, entities 14.8, sources 1.9 and Supabase's own ~11 MB. That leaves ~39 MB of the 350 MB target for app data.
 - **If it's over:** first drop to 512 dims (gemini-embedding-001 supports it), then trim Hard.
 - **Priority when trimming:**
   1. Easy and Normal complete.
@@ -350,7 +351,7 @@ All endpoints:
 | `entities` | `id, name, kind (character\|team\|item\|event), universe` |
 | `entity_links` | `a, b, relation (same_as\|variant_of)` |
 | `aliases` | `alias_norm, entity_id, mode_min, weight` |
-| `chunks` | `key PK, source_id, section, mode_min, entity_ids int[], text, embedding halfvec(768), tsv` + HNSW and GIN indexes |
+| `chunks` | `key PK, source_id, section, ordinal, mode_min, kind, entity_ids int[], anchor, text, embedding halfvec(512)` + HNSW, GIN on `to_tsvector('english', text)` and GIN on `entity_ids` |
 
 ### App: `supabase/migrations/2xx_app_*.sql`
 | Table | Key columns |
