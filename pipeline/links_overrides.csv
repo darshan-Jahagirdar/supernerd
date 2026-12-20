@@ -1,0 +1,48 @@
+action,a_source,a_title,b_source,b_title,relation,note
+set,mcu,Kilgrave,marvel,Zebediah Killgrave (Earth-616),same_as,MCU renamed him Kevin Thompson; comics name differs
+set,mcu,Molly Hernandez,marvel,Molly Hayes (Earth-616),same_as,Runaways: MCU surname Hernandez = comics Hayes
+set,mcu,Alice Hernandez,marvel,Alice Hayes (Earth-616),same_as,Runaways: MCU surname Hernandez = comics Hayes
+set,mcu,Gene Hernandez,marvel,Gene Hayes (Earth-616),same_as,Runaways: MCU surname Hernandez = comics Hayes
+set,mcu,Jiaying,marvel,Jiaying (Earth-616),same_as,Comics Jiaying has 1 appearance so the one-word rule drops her
+set,mcu,Shades,marvel,Shades (Álvarez) (Earth-616),same_as,Hernan Alvarez; one-word name with a small comics page
+remove,mcu,Sarge,marvel,*,same_as,MCU Sarge is Pachakutiq; codename match to Lucas Evans was wrong
+set,mcu,Wasp,marvel,Hope Pym (Earth-982),same_as,MCU Wasp is Hope van Dyne; codename matched her mother Janet. Comics Hope is MC2 (Earth-982)
+remove,mcu,F.R.I.D.A.Y.,marvel,*,same_as,Codename match to Smartship Friday was wrong; no Earth-616 page
+set,marvel,John Allerdyce (Earth-41578),marvel,St. John Allerdyce (Earth-616),same_as,Pyro; comics title has St.
+set,marvel,Peter Maximoff (Earth-10005),marvel,Pietro Maximoff (Earth-616),same_as,Fox Quicksilver is Peter; comics Pietro
+set,marvel,Peter Maximoff (Earth-41578),marvel,Pietro Maximoff (Earth-616),same_as,Fox Quicksilver is Peter; comics Pietro
+set,marvel,Edie Lehnsherr (Earth-10005),marvel,Edie Eisenhardt (Earth-616),same_as,Magneto's mother; comics surname Eisenhardt
+set,marvel,Edie Lehnsherr (Earth-41578),marvel,Edie Eisenhardt (Earth-616),same_as,Magneto's mother; comics surname Eisenhardt
+set,marvel,Jakob Lehnsherr (Earth-10005),marvel,Jakob Eisenhardt (Earth-616),same_as,Magneto's father; comics surname Eisenhardt
+set,marvel,Jakob Lehnsherr (Earth-41578),marvel,Jakob Eisenhardt (Earth-616),same_as,Magneto's father; comics surname Eisenhardt
+set,marvel,Laura (Earth-17315),marvel,Laura Kinney (Earth-616),same_as,X-23 in Logan
+set,marvel,Roberto DaCosta (Earth-41578),marvel,Roberto Da Costa (Earth-616),same_as,Sunspot; spelling differs
+set,marvel,Lucas Bishop (Earth-41578),marvel,Lucas Bishop (Earth-1191),same_as,The wiki files comics Bishop under his home reality
+set,marvel,William Stryker Jr. (Earth-10005),marvel,William Stryker (Earth-616),same_as,Fox films call him Jr.; comics William Stryker
+set,marvel,William Stryker Jr. (Earth-41578),marvel,William Stryker (Earth-616),same_as,Fox films call him Jr.; comics William Stryker
+none,mcu,Deke Shaw,,,,MCU original (Agents of S.H.I.E.L.D.)
+none,mcu,Lincoln Campbell,,,,MCU original (Agents of S.H.I.E.L.D.)
+none,mcu,Malcolm Ducasse,,,,MCU original (Agents of S.H.I.E.L.D.)
+none,mcu,Daniel Sousa,,,,MCU original (Agent Carter)
+none,mcu,Dinah Madani,,,,MCU original (The Punisher)
+none,mcu,Antoine Triplett,,,,No Earth-616 page in the Marvel Database
+none,mcu,Gideon Malick,,,,No Earth-616 page in the Marvel Database
+none,mcu,Madame Gao,,,,MCU original (Netflix Defenders saga)
+none,mcu,J.A.R.V.I.S.,,,,No Earth-616 page in the Marvel Database
+none,marvel,Dopinder (Earth-10005),,,,Fox original (Deadpool)
+none,mcu,Aida,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Enoch,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,James Davis,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Magistrate,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Matthew Ellis,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Piper,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Adina Johnson,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Darius Davis,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,James Connors,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Watcher Informant,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Eddy Costa,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Marci Stahl,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,mcu,Sheila Rivera,,,,No Earth-616 match found (MCU original or minor); owner may add one
+none,marvel,David North (Earth-41578),,,,Agent Zero; no Earth-616 page in the Marvel Database
+none,marvel,Flea (Earth-41578),,,,Fox original
+none,marvel,James O'Hoolihan (Earth-121698),,,,Fox original
