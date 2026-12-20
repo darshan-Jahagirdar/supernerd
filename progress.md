@@ -3,10 +3,10 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase:** P05 merged at `d378764`. P06 viewer and performance checks passed on `phase/P06-art-pipeline`. Merge held for output licensing. P07a has not started. P15 remains independent.
+- **Next phase:** P06 complete. P07a awaits owner approval to start. P15 remains independent.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
-- **Blockers:** P06 requires verified rights to the image-to-3D output under the owner’s merge criteria.
+- **Blockers:** None for the P06 merge. The output licensing caveat remains documented below.
 - **Key handoff:** Required A16 settings present locally, in production settings and on the trusted P01 branch. Scope server credentials separately for each trusted preview. Verify the exact P15 return URL before testing sign-in.
 - **Gemini (D22):** Tier 1 active, ₹750 monthly project cap verified, auto-reload off. Use eligible promotional credits only. Follow A16 before billable work. P05 spent $2.05 on embeddings; the owner saw Prepay unchanged at ₹500 after the sample.
 - **Git:** `origin` = github.com/darshan-Jahagirdar/supernerd (**public**, owner's choice). P00 merged to `main` and pushed. Vercel production deploy succeeded. New phases branch off `main` (flow in `plan-phases.md` step 6).
@@ -24,7 +24,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P03 | Entities and aliases | Claude Code | done | 2026-12-20 |
 | P04 | Chunker and v1 scope | Claude Code | done | 2026-12-20 |
 | P05 | Embed and load | Claude Code | done | 2026-12-20 |
-| P06 | Art pipeline test | Astra | blocked | 2026-12-20 |
+| P06 | Art pipeline test | Astra | done | 2026-12-20 |
 | P07a | Environment greybox | Astra | todo | |
 | P07b | Environment final art | Astra | todo | |
 | P08 | God of Comics statue | Astra | todo | |
@@ -95,6 +95,10 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P06 merge approval · Astra
+- The owner approved merging P06 after reviewing the output licensing caveat. An explicit licence for the landmark output remains unverified. The approval lifts the merge hold.
+- Git found no conflicts with main at `d378764`. P07a has not started.
 
 ### 2026-12-20 · P06 merge review · Astra
 - **Viewer PASS.** Visually checked the three compressed assets together in local Chrome. Candela’s closed lids, gilt circlet and glowing fissure, the arch’s layered mouldings and quatrefoil, and the shield’s dusty finish and continuous fracture are visible.
