@@ -24,7 +24,13 @@ import time
 
 from wikitext import clean, first_link, iter_pages, line_tags, resolve_redirects, template_params
 
-KIND_RE = re.compile(r'^\s*\{\{\s*Marvel Database:\s*([A-Za-z ]+?)\s+Template', re.I)
+# The infobox, at the start of a line anywhere in the first INFOBOX_WINDOW characters. Big pages
+# (Peter Parker (Earth-616), S.H.I.E.L.D.) open with other templates or prose before it, and some
+# put it right after a notice template's closing braces or a one-line comment
+# ("}}{{Marvel Database:Character Template", "<!-- note -->{{Marvel Database:...").
+KIND_RE = re.compile(r'^(?:[ \t]*(?:\}\}|<!--.*?-->|-->))*[ \t]*(\{\{)\s*Marvel Database:\s*([A-Za-z ]+?)\s+Template',
+                     re.I | re.M)
+INFOBOX_WINDOW = 30000
 REALITY_IN_TITLE_RE = re.compile(r'\(([^()]+)\)\s*$')
 ISSUE_TITLE_RE = re.compile(r'^(.*?) Vol (\d+) (.+)$')
 APPEARING_KEY_RE = re.compile(r'^Appearing(\d+)$')
@@ -124,11 +130,11 @@ def main(dump, out, patches=()):
         if redirect is not None:
             buf['redirects'].append((title, redirect))
             continue
-        m = KIND_RE.match(text[:400])
+        m = KIND_RE.search(text[:INFOBOX_WINDOW])
         if not m:
             continue
-        kind = m.group(1).strip().lower().replace(' ', '_')
-        params, _ = template_params(text)
+        kind = m.group(2).strip().lower().replace(' ', '_')
+        params, _ = template_params(text, m.start(1))
         reality = reality_of(title, params)
         name = clean(params.get('Name') or params.get('Title') or '') or None
         buf['pages'].append((title, kind, reality, name,

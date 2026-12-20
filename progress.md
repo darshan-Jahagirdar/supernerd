@@ -65,17 +65,17 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
   - Marvel: 232,298,146 bytes, sha256 `2e3c18ac…be9`.
   - MCU: 66,543,211 bytes, sha256 `af504d9d…3b36`.
   - Each archive holds one XML file, checked for DOCTYPE/ENTITY.
-- **`data/parsed/marvel.db`** (~1.0 GB):
-  - Characters 106,677; issues 72,107; appearances 1,692,755; realities 4,848; redirects 81,721; pages 269,415.
-  - Item pages 3,700; film pages 303.
-  - Earth-616 characters: 37,876.
+- **`data/parsed/marvel.db`** (~1.0 GB, rebuilt in P03 with the parser fix):
+  - Characters 106,880; issues 72,166; appearances 1,694,517; realities 4,875; redirects 81,721; pages 270,031.
+  - Item pages 3,727; film pages 307.
+  - Earth-616 characters: 38,003.
 - **`data/parsed/mcu.db`** (~175 MB):
   - Characters 9,320.
   - Media 900: 55 movies, 36 tv, 77 seasons, 691 episodes, 21 web series, 10 one-shots, 10 documentaries.
   - Media appearances 44,894.
   - Doomsday content is included.
 - **`data/parsed/films.db`** (~0.4 MB, P02): 16 Fox films, 1,209 film appearances, 13 plot sections (12 films), and `mcu_media_flags` for all 900 `mcu.db` media (83 animated).
-- **`data/parsed/library.db`** (~46 MB, P03): 137,078 entities (128,976 in scope: MCU 8,221 easy, Fox 455 normal, comics 120,300 hard), 262,928 aliases (97,353 distinct names), 4,547 entity links (1,162 `same_as`, 3,385 `variant_of`). Built by `pipeline/build_entities.py` in ~35 s; query it with `pipeline/resolver.py`.
+- **`data/parsed/library.db`** (~46 MB, P03): 137,049 entities (128,947 in scope: MCU 8,221 easy, Fox 455 normal, comics 120,271 hard), 262,857 aliases (97,310 distinct names), 4,547 entity links (1,162 `same_as`, 3,385 `variant_of`). Built by `pipeline/build_entities.py` in ~35 s; query it with `pipeline/resolver.py`.
 - **Redirect targets are resolved** in both DBs. MCU variant pages are titled `Name/Variant`.
 - **Pipeline:** `pipeline/wikitext.py`, `parse_marvel.py`, `parse_mcu.py`, `topup.py`, `extract_films.py` (P02), `build_entities.py` + `resolver.py` (P03). Run as `python3 -E -s pipeline/<script>.py <dump> <out.db> [patch.xml …]`. Patches are listed oldest first, and the newest copy of a page wins.
 
@@ -96,21 +96,25 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ### 2026-12-20 · P03 · Claude Code
 - Done: `pipeline/build_entities.py` builds a new `data/parsed/library.db` (other DBs opened read-only). Tables: `entities` (id, name, kind, universe, mode_min, title, source, reality, pop), `aliases` (alias_norm, entity_id, mode_min, weight, source), `entity_links` (a, b, relation, method, confidence), plus `disambig` and `recovered` (raw rows, for review and `--reuse-disambig`). It also writes `data/review/links_top200.csv`. `pipeline/resolver.py` has `norm()` and `resolve(db, text, mode)` (best entity per universe the mode allows, plus candidates and links). `pipeline/test_resolver.py` is the acceptance test.
-- Files: `pipeline/build_entities.py`, `resolver.py`, `test_resolver.py`, `links_overrides.csv`, `alias_overrides.csv` (all new), `progress.md`.
+- Files: `pipeline/build_entities.py`, `resolver.py`, `test_resolver.py`, `links_overrides.csv`, `alias_overrides.csv` (all new), `pipeline/parse_marvel.py` (infobox fix), `progress.md`.
 - Checks:
   - Resolver test: pass, 30/30 (10 names × 3 modes). Easy gives only the MCU entity. Normal adds the Fox entity where one exists. Hard adds Earth-616. Tony and Iron Man → Iron Man / Anthony Stark (Earth-616). Logan and Wolverine → Wolverine / James Howlett (Earth-41578, the Fox Wolverine in 7 films) / James Howlett (Earth-616). Doom and Victor von Doom → Doctor Doom / Victor von Doom (Earth-121698) / (Earth-616). Wanda and Scarlet Witch → Scarlet Witch / Wanda Maximoff (Earth-616). Sam Wilson → Captain America / Samuel Wilson (Earth-616). Captain America → MCU Captain America (Sam) in Easy, and Steven Rogers (Earth-616) in Hard.
-  - Counts: 137,078 entities. In scope: 128,976 (MCU 8,221, Fox 455, comics 120,300). 262,928 aliases (easy 15,911, normal 1,482, hard 245,535). Links: 1,143 automatic + 19 override `same_as`, and 3,385 `variant_of` (MCU `Name/Variant` → main page). Disambiguation: 554 MCU and 11,923 Marvel pages, 57,206 rows, 35.6k resolved to entities.
+  - Counts: 137,049 entities. In scope: 128,947 (MCU 8,221, Fox 455, comics 120,271). 262,857 aliases (easy 15,911, normal 1,482, hard 245,464). Links: 1,143 automatic + 19 override `same_as`, and 3,385 `variant_of` (MCU `Name/Variant` → main page). Disambiguation: 554 MCU and 11,923 Marvel pages, 57,206 rows, 35.6k resolved to entities.
   - Coverage: 868/4,104 in-scope MCU main characters are linked to comics (most of the rest are MCU originals or minor), covering 50% of live-action character appearances. 271/389 Fox characters are linked. Top-200 review: MCU 126/150 and Fox 46/50 linked. Every unmatched row has a reviewed `none` or `remove` note. 25 in-scope entities have no alias (names that normalize to nothing).
   - Determinism: two runs give identical entities, aliases and links (hash match). Full run 34 s wall time, including streaming both dumps.
 - Decisions / deviations:
   - Universes: `mcu` = mcu.db characters, teams, items and events with at least one live-action appearance (animated-only ones get `mode_min` NULL and no aliases: 4,870 characters). `fox` = marvel.db pages in the 6 Fox film realities plus other characters listed in Fox films. `comics` = everything else in marvel.db. Earth-199999 pages are not entities. They only bridge MCU names to Earth-616 titles (642 links).
   - Alias weight = source weight × (1 + log10(1 + appearances))². For a shared name, the character with the most appearances wins within each universe. One-word alias-field entries are demoted (Peggy Carter's cover name "Wanda").
   - Auto-matching order: Earth-199999 bridge, then `<name> (Earth-616)` through redirects, then multi-word real name, then codename. One-word and sub-page matches need prominence. The wiki sometimes redirects `X (Earth-616)` to a home reality (Gamora → Earth-7528, Bishop → Earth-1191), and those count as the comics entity.
-  - **marvel.db gap, recovered here:** `parse_marvel.py` looks for the infobox only in a page's first 400 characters. It skipped 327 pages, including Peter Parker (Earth-616), Loki Laufeyson (Earth-616), Henry McCoy (Earth-616) and S.H.I.E.L.D. `build_entities.py` recovers their fields from the dump without changing marvel.db.
+  - **marvel.db parser fix (owner: "Fix it, then merge"):** `parse_marvel.py` looked for the infobox only in a page's first 400 characters, so it skipped big pages such as Peter Parker (Earth-616). It now searches the first 30k characters for an infobox at the start of a line, after optional `}}` or one-line `<!-- -->` comments, and parses that template. marvel.db was rebuilt (47 s).
+    - Counts, before → after: pages 269,415 → 270,031 (+616); characters 106,677 → 106,880 (+203); Earth-616 characters 37,876 → 38,003; issues 72,107 → 72,166; appearances 1,692,755 → 1,694,517; realities 4,848 → 4,875; items 3,700 → 3,727; teams 6,976 → 7,008; organizations 5,131 → 5,151; film pages 303 → 307. Redirects unchanged at 81,721. No kind shrank.
+    - Now present: Peter Parker (Earth-616) (history 290,584 chars), Henry McCoy (Earth-616) (221,276), Loki Laufeyson (Earth-616) (37,449) and S.H.I.E.L.D. (Earth-616) (organization, 37,030-char page). Appearance links pointing at a redirect: 0.
+    - `films.db` rebuilt from the new marvel.db is byte-for-byte the same data (hash match), so it was left as is.
+    - The dump-recovery workaround in `build_entities.py` was removed.
+    - 33 minor pages still have their infobox mid-line, after a message box, `<br />` or the end of a multi-line comment. The line anchor skips them on purpose, so a template quoted in prose can't match. Among them are Thanos (Earth-199999) and Gamora (Earth-199999), which are bridge-only. Their MCU characters still link through `name_616`.
   - Extra file `pipeline/alias_overrides.csv` (2 rows: "Logan" for the Fox Wolverines, whose pages lack it). The disambiguation parse fit in this phase, so there's no `P03-cont`.
   - **Owner skim:** in `pipeline/links_overrides.csv`, check the 19 `set` rows. Look hardest at Wasp → Hope Pym (Earth-982), Lucas Bishop → Earth-1191 and the Runaways Hernandez → Hayes rows. The 26 `none` rows mean no counterpart found.
 - Follow-ups:
-  - Fix `parse_marvel.py`'s 400-character infobox check (data lane) so marvel.db holds those 327 pages. Then the P04 chunker sees Peter Parker's History.
   - About 42k character titles in issue appearances are red links (no page). They aren't entities.
   - MCU base titles change when the wiki renames (Steve Rogers → Nomad, Captain America = Sam), so entity titles can drift between dumps. Ids are stable only for the same inputs.
 - Next: P04 (Chunker and v1 scope) after the P03 merge. It can use `library.db` entity ids for chunk `entity_ids`.

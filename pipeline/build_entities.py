@@ -12,14 +12,8 @@ Outputs:
     data/parsed/library.db   rebuilt from scratch each run
     data/review/links_top200.csv
 
---reuse-disambig copies the disambig and recovered tables from the previous
-library.db instead of streaming both dumps again (about 30 s).
-
-Recovered pages: parse_marvel.py only looks for the infobox in a page's first
-400 characters, so some big pages (Peter Parker (Earth-616), Loki Laufeyson
-(Earth-616), S.H.I.E.L.D.) are missing from marvel.db. The same dump stream
-that reads disambiguation pages recovers their infobox fields here, without
-changing marvel.db.
+--reuse-disambig copies the disambig table from the previous library.db
+instead of streaming both dumps again (about 30 s).
 
 Tables (A9, plus a few debugging columns):
     entities      id, name, kind, universe (mcu|fox|comics), mode_min, title,
@@ -27,7 +21,6 @@ Tables (A9, plus a few debugging columns):
     aliases       alias_norm, entity_id, mode_min, weight, source
     entity_links  a, b, relation (same_as|variant_of), method, confidence
     disambig      source, page, target, is_main   (raw disambiguation rows)
-    recovered     title, kind, reality, name, current_alias, aliases  (pages marvel.db missed)
 
 Universes and modes (A8.1):
     mcu     mcu.db characters, teams, items and events that appear in at least
@@ -51,7 +44,6 @@ import sys
 import time
 from collections import Counter, defaultdict
 
-from parse_marvel import reality_of
 from resolver import norm
 from wikitext import LINK_RE, clean, iter_pages, norm_title, template_params
 
@@ -96,7 +88,6 @@ TITLE_WORDS = {'mr', 'mrs', 'ms', 'miss', 'mister', 'dr', 'doctor', 'captain', '
                'agent', 'detective', 'officer', 'prince', 'princess', 'baron', 'baroness',
                'count', 'countess', 'madame', 'the', 'sergeant', 'commander', 'admiral'}
 DISAMBIG_RE = re.compile(r'\{\{\s*disambig', re.I)
-TEMPLATE_RE = re.compile(r'\{\{\s*Marvel Database:\s*(Character|Team|Organization|Item|Event)\s+Template', re.I)
 DISAMBIG_SUFFIX = ' (disambiguation)'
 IMAGE_RE = re.compile(r'\.(jpe?g|png|gif|webp|svg)\s*$', re.I)
 FIELD_RE = re.compile(r'^\|\s*([\w ]+?)\s*=\s*(.*)$')
@@ -234,28 +225,17 @@ def disambig_rows(source, title, text):
     return rows
 
 
-def scan_dumps(known_marvel):
-    """Stream both dumps once: disambiguation rows, plus marvel pages that marvel.db missed."""
-    rows, recovered = [], []
+def scan_disambig():
+    """Stream both dumps once for their disambiguation pages."""
+    rows = []
     for source, dump, patches in (('mcu', MCU_DUMP, MCU_PATCHES), ('marvel', MARVEL_DUMP, [])):
         t0, n = time.time(), 0
         for title, redirect, text in iter_pages(dump, patches):
-            if redirect is not None:
-                continue
-            if DISAMBIG_RE.search(text) or '[[Category:Disambiguations]]' in text:
+            if redirect is None and (DISAMBIG_RE.search(text) or '[[Category:Disambiguations]]' in text):
                 n += 1
                 rows.extend(disambig_rows(source, title, text))
-            elif source == 'marvel' and title not in known_marvel:
-                m = TEMPLATE_RE.search(text)
-                if m:
-                    params, _ = template_params(text, m.start())
-                    recovered.append((
-                        title, m.group(1).lower(), reality_of(title, params),
-                        clean(params.get('Name') or params.get('Title') or '') or None,
-                        clean(params.get('CurrentAlias')) or None, clean(params.get('Aliases')) or None))
         print(f'  scan {source}: {n} disambiguation pages, {time.time() - t0:.0f}s')
-    print(f'  recovered {len(recovered)} marvel pages missing from marvel.db')
-    return rows, recovered
+    return rows
 
 
 # ---------------------------------------------------------------- build
@@ -294,7 +274,7 @@ class Builder:
             self.alias[k] = (round(w, 4), source)
 
 
-def load_marvel(b, mdb, fdb, recovered):
+def load_marvel(b, mdb, fdb):
     fox_realities = {r for (r,) in fdb.execute('SELECT DISTINCT reality FROM films')}
     film_chars = {e for (e,) in fdb.execute(
         f"SELECT DISTINCT entity FROM film_appearances WHERE role IN ({','.join('?' * len(CHAR_ROLES))})",
@@ -306,12 +286,6 @@ def load_marvel(b, mdb, fdb, recovered):
     chars = {}
     for row in mdb.execute('SELECT title, name, current_alias, reality, aliases FROM characters'):
         chars[row[0]] = row
-    extra_pages = []
-    for title, kind, reality, name, codename, aliases in recovered:
-        if kind == 'character':
-            chars.setdefault(title, (title, name, codename, reality, aliases))
-        else:
-            extra_pages.append((title, kind, reality, name))
     bridge = []
     for title, name, codename, reality, aliases in chars.values():
         if reality == MCU_REALITY:
@@ -333,7 +307,7 @@ def load_marvel(b, mdb, fdb, recovered):
 
     for title, kind, reality, name in mdb.execute(
             f"SELECT title, kind, reality, name FROM pages WHERE kind IN ({','.join('?' * len(MARVEL_KINDS))})",
-            list(MARVEL_KINDS)).fetchall() + extra_pages:
+            list(MARVEL_KINDS)):
         if kind == 'character' or reality == MCU_REALITY:
             continue
         universe = 'fox' if reality in fox_realities else 'comics'
@@ -643,8 +617,6 @@ CREATE TABLE entities (id INTEGER PRIMARY KEY, name TEXT, kind TEXT, universe TE
 CREATE TABLE aliases (alias_norm TEXT, entity_id INTEGER, mode_min TEXT, weight REAL, source TEXT);
 CREATE TABLE entity_links (a INTEGER, b INTEGER, relation TEXT, method TEXT, confidence REAL);
 CREATE TABLE disambig (source TEXT, page TEXT, target TEXT, is_main INTEGER);
-CREATE TABLE recovered (title TEXT PRIMARY KEY, kind TEXT, reality TEXT, name TEXT, current_alias TEXT,
-                        aliases TEXT);
 """
 INDEXES = """
 CREATE UNIQUE INDEX idx_ent_title ON entities(source, title);
@@ -656,7 +628,7 @@ CREATE INDEX idx_links_b ON entity_links(b);
 """
 
 
-def write_db(b, links, disambig, recovered, path):
+def write_db(b, links, disambig, path):
     if os.path.exists(path):
         os.remove(path)
     db = sqlite3.connect(path)
@@ -675,7 +647,6 @@ def write_db(b, links, disambig, recovered, path):
                    sorted((b.by_key[ak]['id'], b.by_key[bk]['id'], rel, method, conf)
                           for (ak, bk), (rel, method, conf) in links.items()))
     db.executemany('INSERT INTO disambig VALUES (?,?,?,?)', disambig)
-    db.executemany('INSERT INTO recovered VALUES (?,?,?,?,?,?)', recovered)
     db.executescript(INDEXES)
     db.commit()
     return db
@@ -759,15 +730,13 @@ def main(argv):
     if '--reuse-disambig' in argv and os.path.exists(OUT_DB):
         old = ro(OUT_DB)
         disambig = old.execute('SELECT source, page, target, is_main FROM disambig').fetchall()
-        recovered = old.execute('SELECT * FROM recovered').fetchall()
-        print(f'  reused {len(disambig)} disambig rows, {len(recovered)} recovered pages')
+        print(f'  reused {len(disambig)} disambig rows')
         old.close()
     else:
-        known = {t for (t,) in mdb.execute('SELECT title FROM pages')}
-        disambig, recovered = scan_dumps(known)
+        disambig = scan_disambig()
     print('loading entities')
     load_mcu(b, udb, fdb)
-    chars, bridge = load_marvel(b, mdb, fdb, recovered)
+    chars, bridge = load_marvel(b, mdb, fdb)
     redirects = {'marvel': dict(mdb.execute('SELECT src, dst FROM redirects')),
                  'mcu': dict(udb.execute('SELECT src, dst FROM redirects'))}
     add_redirect_aliases(b, mdb, 'marvel')
@@ -776,7 +745,7 @@ def main(argv):
     apply_alias_overrides(b, ALIAS_OVERRIDES)
     links = build_links(b, mdb, chars, bridge, redirects, disambig_main)
     apply_overrides(b, links, OVERRIDES)
-    db = write_db(b, links, disambig, recovered, OUT_DB)
+    db = write_db(b, links, disambig, OUT_DB)
     n = write_top200(db, TOP_CSV)
     report(db)
     print(f'wrote {OUT_DB} and {TOP_CSV} ({n} rows) in {time.time() - t0:.0f}s')
