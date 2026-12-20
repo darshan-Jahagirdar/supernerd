@@ -15,7 +15,12 @@ const distinct = (items: string[]) => new Set(items).size === items.length;
 const ids = z.array(id).refine(distinct);
 const positive = z.int().positive();
 const amount = z.number().nonnegative();
-const tier = z.strictObject({ model: text });
+// thinkingLevel: optional Gemini thinking level for the tier (LOW keeps short
+// persona replies from coming back as thinking only). Models differ in the levels they accept.
+const tier = z.strictObject({
+  model: text,
+  thinkingLevel: z.enum(['MINIMAL', 'LOW', 'MEDIUM', 'HIGH']).optional(),
+});
 const rate = z.strictObject({ inputPerMillion: amount, outputPerMillion: amount });
 export const configSchema = z.strictObject({
   caps: z.strictObject({
@@ -53,6 +58,9 @@ export const configSchema = z.strictObject({
   // A tier's model (or its MODEL_* override) must be listed here, or calls fail closed.
   prices: z.strictObject({ checked: z.iso.date(), rates: z.record(text, rate) }),
   retrieval: z.strictObject({ vector: amount, text: amount, k: positive.max(50) }),
+  // Which judge and persona the run engine uses. "mock" keeps P16's deterministic
+  // fixtures (tests, and a fallback if the model is unavailable). AI_PROVIDER overrides it.
+  provider: z.enum(['gemini', 'mock']),
 }).refine(
   (c) => Object.values(c.tiers).every((t) => t.model in c.prices.rates),
   'Every model tier needs a price',
@@ -67,6 +75,9 @@ export const bossSchema = z.strictObject({
   keyLines: z.strictObject({ rebuttal: id, defeat: id, dismiss: id }),
   reactions: z.record(reactionSchema, z.array(id).min(1)),
   fallback: z.array(id).min(1),
+  // The output check (A7.1 step 8) replaces a reply containing any of these,
+  // matched case-insensitively on word boundaries. "boss" applies to him only.
+  blocklist: z.strictObject({ boss: z.array(text), everyone: z.array(text) }),
 });
 const keeper = z.strictObject({
   persona: text,

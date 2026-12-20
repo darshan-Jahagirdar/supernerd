@@ -81,5 +81,28 @@
     "boss-fallback-06",
     "boss-fallback-07",
     "boss-fallback-08"
-  ]
+  ],
+  "blocklist": {
+    "boss": [
+      "Captain America",
+      "Mjolnir",
+      "Mjölnir",
+      "Mjoelnir",
+      "flag boy"
+    ],
+    "everyone": [
+      "fuck",
+      "f*ck",
+      "motherfucker",
+      "shit",
+      "bitch",
+      "cunt",
+      "bastard",
+      "retard",
+      "faggot",
+      "nigger",
+      "spoiler warning",
+      "spoiler alert"
+    ]
+  }
 }

@@ -274,7 +274,7 @@ All endpoints:
 
 ### A7.4 Cost accounting and the kill switch
 - Every model call records its tokens. `cost_usd` is computed from rates in `content/config.json`.
-- `spend_daily` sums the day's cost. When it passes `DAILY_BUDGET_USD`, **new runs and library questions are refused** with an in-character line ("The God of Comics is resting. Come back tomorrow."). Runs already in progress may finish.
+- `spend_daily` sums the day's cost. When it passes `DAILY_BUDGET_USD`, **new runs and library questions are refused** with an in-character line ("The God of Comics is resting. Come back tomorrow."). **Runs already in progress finish:** their turns are not refused (owner decision, 2026-12-20; `postTurn` follows it from P17b). Every turn still records its actual cost.
 - The per-user caps are in A13.
 - The daily limit covers app traffic. Count offline embedding jobs, evaluations and voice generation against the separate Gemini project cap as well (A16, A18).
 

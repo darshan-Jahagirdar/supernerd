@@ -30,10 +30,12 @@
   },
   "tiers": {
     "judge": {
-      "model": "gemini-3.1-flash-lite"
+      "model": "gemini-3.1-flash-lite",
+      "thinkingLevel": "LOW"
     },
     "persona": {
-      "model": "gemini-3.8-flash"
+      "model": "gemini-3.8-flash",
+      "thinkingLevel": "LOW"
     },
     "embedding": {
       "model": "gemini-embedding-001",
@@ -69,5 +71,6 @@
         "outputPerMillion": 0
       }
     }
-  }
+  },
+  "provider": "gemini"
 }

@@ -1,7 +1,7 @@
 import type { Line } from '../../shared/api.js';
 import type { Gate, Mode } from '../../shared/content-schema.js';
-import { verdictSchema, type GateInput, type Judge, type Persona } from '../ai/contracts.js';
-import { MockJudge, MockPersona } from '../ai/mock.js';
+import { verdictSchema, type DebateInput, type GateInput } from '../ai/contracts.js';
+import { type Ai, createAi, Meter } from '../ai/index.js';
 import { content, line } from '../content/index.js';
 import { play } from './cards.js';
 import { nextAttack } from './counter.js';
@@ -10,8 +10,6 @@ import { availableTopics, selectRun } from './selection.js';
 import { finish, RunError, type Journal, type Reply, type Run, type Turn } from './state.js';
 
 const { config, challenges, gatekeepers, biases, boss } = content;
-const judge: Judge = new MockJudge();
-const persona: Persona = new MockPersona();
 
 function selected<T extends { id: string }>(items: T[], id: string) {
   const item = items.find((i) => i.id === id);
@@ -79,15 +77,15 @@ export function begin(mode: Mode, recent: string[]) {
   return { run, lines: [prompt(run, 'lauda')] };
 }
 
-async function gateTurn(run: Run, gate: Gate, text: string, response: Reply) {
-  const input = gateInput(run, gate, text);
-  const passed = await judge.gate(input);
+async function gateTurn(ai: Ai, run: Run, gate: Gate, text: string, response: Reply) {
+  const input = await ai.retriever.gate(gateInput(run, gate, text));
+  const passed = await ai.judge.gate(input);
   if (passed && input.gate === 'candela' && !input.previous) {
     run.secrets.previous = text;
     response.lines.push({ speaker: gate, text: input.challenge.pushbacks[0] });
     return { passed };
   }
-  response.lines.push({ speaker: gate, text: await persona.gate(input, passed) });
+  response.lines.push({ speaker: gate, text: await ai.persona.gate(input, passed) });
   if (!passed) response.outcome = finish(run, 'thrown_out');
   else if (gate === 'candela') {
     const hint = selected(biases.rotating, run.secrets.hint);
@@ -112,20 +110,24 @@ function ask(run: Run): Line {
   return { speaker: 'boss', text: `${topic.question} ${run.secrets.lastClaim}` };
 }
 
-async function debate(run: Run, text: string, ids: string[], response: Reply) {
+async function debate(ai: Ai, run: Run, text: string, ids: string[], response: Reply) {
   const { mode, secrets: s } = run;
   const topic = currentTopic(run);
   const { cards, relevant } = await play(run, ids, topic.id);
-  const input = {
+  const input: DebateInput = await ai.retriever.debate({
     mode,
     text,
     topic,
-    cards,
+    cards: cards.map((c) => ({ ...c, mode })),
     lastClaim: s.lastClaim,
     snippets: [],
-    biases: [...biases.core, ...biases.rotating.filter((b) => s.active.includes(b.id))],
-  };
-  const verdict = verdictSchema.parse(await judge.debate(input));
+    verify: [],
+    // The judge sees every bias of the mode, so a callout of an inactive one can
+    // be named and played as "projecting"; the persona acts out only this run's.
+    biases: [...biases.core, ...biases.rotating].filter((b) => b.modes.includes(mode)),
+    acted: [...biases.core, ...biases.rotating.filter((b) => s.active.includes(b.id))],
+  });
+  const verdict = verdictSchema.parse(await ai.judge.debate(input));
   const before = run.ego;
   const score = scoreTurn(
     { ego: before, called: s.called, active: s.active, core: biases.core.map((b) => b.id) },
@@ -133,7 +135,7 @@ async function debate(run: Run, text: string, ids: string[], response: Reply) {
     relevant,
     config.scoring,
   );
-  const { reply, cited_keys } = await persona.debate(input, verdict, score.reactions);
+  const { reply, cited_keys } = await ai.persona.debate(input, verdict, score.reactions);
   const allowed = new Map([...cards, ...input.snippets].map((c) => [c.citation.key, c.citation]));
   response.citations = [...allowed.values()].filter((c) => cited_keys.includes(c.key));
   response.lines.push({ speaker: 'boss', text: reply });
@@ -164,7 +166,8 @@ async function debate(run: Run, text: string, ids: string[], response: Reply) {
   };
 }
 
-export async function advance(run: Run, turn: Turn): Promise<Journal> {
+export async function advance(run: Run, turn: Turn, meter = new Meter()): Promise<Journal> {
+  const ai = createAi(meter);
   const { stage, seq, cardIds = [] } = turn;
   if (stage !== run.stage || seq !== run.seq) throw new RunError('unexpected_turn');
   if (stage !== 'debate' && cardIds.length) throw new RunError('invalid_cards');
@@ -192,18 +195,24 @@ export async function advance(run: Run, turn: Turn): Promise<Journal> {
     case 'lauda':
     case 'tersa':
     case 'candela':
-      journal.verdict = await gateTurn(run, run.stage, text, response);
+      journal.verdict = await gateTurn(ai, run, run.stage, text, response);
       break;
     case 'hall':
       run.stage = 'debate';
       response.lines.push(ask(run));
       break;
     case 'debate':
-      Object.assign(journal, await debate(run, text, cardIds, response));
+      Object.assign(journal, await debate(ai, run, text, cardIds, response));
       break;
     default:
       throw new RunError('wrong_stage');
   }
   response.stage = run.stage;
+  // A7.4: every model call's tokens and actual cost, stored with the turn.
+  journal.usage = {
+    inputTokens: meter.calls.reduce((n, c) => n + c.inputTokens, 0),
+    outputTokens: meter.calls.reduce((n, c) => n + c.outputTokens, 0),
+  };
+  journal.cost_usd = meter.total;
   return journal;
 }

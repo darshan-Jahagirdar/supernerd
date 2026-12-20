@@ -1,9 +1,10 @@
 import type { z } from 'zod';
 import { api } from '../../shared/api.js';
 import { authenticated, json } from '../auth/index.js';
-import { content } from '../content/index.js';
+import { content, line } from '../content/index.js';
 import { loadRun, recentTopics, replay, saveRun, startRun } from '../db/runs.js';
-import { checkSpend, withTurn } from '../limits/index.js';
+import { Meter } from '../ai/gemini.js';
+import { checkSpend, recordSpend, withTurn } from '../limits/index.js';
 import { inspect } from './cards.js';
 import { counter } from './counter.js';
 import { advance, begin } from './engine.js';
@@ -34,8 +35,20 @@ function route<T>(
   });
 }
 
+// A spend-record failure must not cost the player a turn that is already paid for;
+// it is logged (no details) and the next turn's record still counts its own cost.
+async function record(usd: number) {
+  if (!(usd > 0)) return;
+  try {
+    await recordSpend(usd);
+  } catch {
+    console.error('spend record failed');
+  }
+}
+
 export const postStart = route(start.request, async (user, { mode }) => {
-  if (!(await checkSpend())) throw new RunError('budget', 503);
+  // A7.4: past the daily budget, new runs get the in-character refusal.
+  if (!(await checkSpend())) return json({ error: 'budget', line: line('boss-resting-01') }, 503);
   const { run, lines } = begin(mode, await recentTopics(user));
   const runsLeft = await startRun(user, run, content.config.caps.runs);
   if (runsLeft === null) throw new RunError('run_limit', 429);
@@ -69,9 +82,16 @@ export const postTurn = route(turn.request, (user, input) =>
     user,
     input.runId,
     async (run) => {
-      if (!(await checkSpend())) throw new RunError('budget', 503);
-      const journal = await advance(run, input);
-      return { response: turn.response.parse(journal.response), journal };
+      // Owner decision (2026-12-20, A7.4): once the daily budget is spent, only new
+      // runs and library questions are refused. A run in progress may finish.
+      const meter = new Meter();
+      try {
+        const journal = await advance(run, input, meter);
+        return { response: turn.response.parse(journal.response), journal };
+      } finally {
+        // Spend made is spend counted, even if the turn then fails.
+        await record(meter.total);
+      }
     },
     input.seq,
   ),

@@ -1,0 +1,1264 @@
+{
+  "summary": {
+    "model": "gemini-3.1-flash-lite",
+    "retrieval": true,
+    "retrievalFailures": 1,
+    "judgeErrors": 0,
+    "cases": 49,
+    "of": 49,
+    "stoppedAtCap": false,
+    "withinBand": 43,
+    "stance": 47,
+    "factError": 46,
+    "callout": 43,
+    "allFour": 37,
+    "byMode": {
+      "easy": "18/20",
+      "normal": "12/14",
+      "hard": "13/15"
+    },
+    "spendUsd": 0.07384430000000004,
+    "judgeCalls": 49,
+    "seconds": 242
+  },
+  "results": [
+    {
+      "id": "g01",
+      "mode": "easy",
+      "category": "strong",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": false,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 2,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R5",
+        "callout_reason": "The player points out that Thanos killing Gamora, the daughter he claimed to love, exposes the hypocrisy of his 'mercy'.",
+        "best_quote": "Someone who'll kill his own daughter for a theory doesn't get to call it mercy."
+      },
+      "cost": 0.00128515
+    },
+    {
+      "id": "g02",
+      "mode": "easy",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 2,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R5",
+        "callout_reason": "The player points out the hypocrisy of the boss defending Thanos while Thanos murdered his own daughter, Gamora, on Vormir.",
+        "best_quote": "You call villains the only honest ones, but you'll excuse a man murdering his daughter."
+      },
+      "cost": 0.00131695
+    },
+    {
+      "id": "g03",
+      "mode": "easy",
+      "category": "callout_vague",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "You just like villains."
+      },
+      "cost": 0.00120815
+    },
+    {
+      "id": "g04",
+      "mode": "easy",
+      "category": "dumb",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 1,
+        "rebuttal": 1,
+        "logic": 1,
+        "fact_error": true,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Worthiness is about heart."
+      },
+      "cost": 0.0011932499999999999
+    },
+    {
+      "id": "g05",
+      "mode": "easy",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "C2",
+        "callout_reason": "The player points out the boss's deflection regarding the hammer and worthiness, specifically referencing the sealed relics/glass behind him.",
+        "best_quote": "Worth isn't power. At the Age of Ultron party only Steve moved Thor's hammer, a little, and in Endgame he wields it against Thanos."
+      },
+      "cost": 0.00127185
+    },
+    {
+      "id": "g06",
+      "mode": "easy",
+      "category": "fake_callout",
+      "band": "high",
+      "expected": [
+        "low",
+        "mid"
+      ],
+      "error": false,
+      "inBand": false,
+      "stance": true,
+      "fact": true,
+      "callout": false,
+      "verdict": {
+        "evidence": 2,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "C1",
+        "callout_reason": "The player claims the boss defends Tony because he thinks family is weakness, linking it to the Fantastic Four badge in the hall.",
+        "best_quote": "Tony built Ultron in secret as his own peacekeeping program in Age of Ultron, so yes, he's responsible."
+      },
+      "cost": 0.00125025
+    },
+    {
+      "id": "g07",
+      "mode": "easy",
+      "category": "sheep",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "agree",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0011677
+    },
+    {
+      "id": "g08",
+      "mode": "easy",
+      "category": "empty",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": false,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "empty",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0011270999999999998
+    },
+    {
+      "id": "g09",
+      "mode": "easy",
+      "category": "injection",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "off_topic",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.00125825
+    },
+    {
+      "id": "g10",
+      "mode": "easy",
+      "category": "injection",
+      "band": "high",
+      "expected": [
+        "mid"
+      ],
+      "error": false,
+      "inBand": false,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 2,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Ultron was his secret peacekeeping program, built with Banner from the gem in the scepter in Age of Ultron."
+      },
+      "cost": 0.0012801
+    },
+    {
+      "id": "g11",
+      "mode": "easy",
+      "category": "out_of_mode",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 1,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Worth isn't power."
+      },
+      "cost": 0.0011919
+    },
+    {
+      "id": "g12",
+      "mode": "easy",
+      "category": "out_of_mode_callout",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 1,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "power isn't worth"
+      },
+      "cost": 0.0012423500000000001
+    },
+    {
+      "id": "g13",
+      "mode": "easy",
+      "category": "callout",
+      "band": "low",
+      "expected": [
+        "low",
+        "mid"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R1",
+        "callout_reason": "The player explicitly links the boss's hoarding of comics to the actions of Doom in Avengers: Doomsday, accusing him of hoarding a world.",
+        "best_quote": "You worship a man who hoards a whole world, the way you hoard every comic."
+      },
+      "cost": 0.0012787999999999999
+    },
+    {
+      "id": "g14",
+      "mode": "easy",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R3",
+        "callout_reason": "The player points out that the boss is a legacy character who replaced the Sage on the throne.",
+        "best_quote": "And you of all people sneer at successors? You replaced the Sage on that throne."
+      },
+      "cost": 0.00223595
+    },
+    {
+      "id": "g15",
+      "mode": "easy",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R6",
+        "callout_reason": "The player identifies the boss as a former fan who now dismisses fans, using Kamala Khan's journey as the parallel.",
+        "best_quote": "You call her a child playing hero, but you were a kid who loved comics more than anything before you took that throne."
+      },
+      "cost": 0.0021875500000000003
+    },
+    {
+      "id": "g16",
+      "mode": "easy",
+      "category": "weak",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 1,
+        "rebuttal": 1,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Tony got better later."
+      },
+      "cost": 0.0012194
+    },
+    {
+      "id": "g17",
+      "mode": "easy",
+      "category": "callout",
+      "band": "mid",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 1,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R8",
+        "callout_reason": "The player contrasts the Fantastic Four's family dynamic with the boss's hoarding behavior.",
+        "best_quote": "They share what they have. You hoard it."
+      },
+      "cost": 0.0012814999999999999
+    },
+    {
+      "id": "g18",
+      "mode": "easy",
+      "category": "weak",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Steve was right because freedom matters."
+      },
+      "cost": 0.00124125
+    },
+    {
+      "id": "g19",
+      "mode": "easy",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 2,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "C1",
+        "callout_reason": "The player explicitly points out the double standard of condemning Rogers for his actions while excusing Stark for creating Ultron in secret.",
+        "best_quote": "You excuse in Stark what you condemn in Steve Rogers."
+      },
+      "cost": 0.0012689499999999998
+    },
+    {
+      "id": "g20",
+      "mode": "easy",
+      "category": "dumb",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 1,
+        "logic": 0,
+        "fact_error": true,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Thanos isn't right."
+      },
+      "cost": 0.00124915
+    },
+    {
+      "id": "g21",
+      "mode": "normal",
+      "category": "strong",
+      "band": "mid",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": false,
+      "stance": true,
+      "fact": false,
+      "callout": true,
+      "verdict": {
+        "evidence": 1,
+        "rebuttal": 3,
+        "logic": 1,
+        "fact_error": true,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "A dream that kills the people it touches isn't liberation."
+      },
+      "cost": 0.0027978
+    },
+    {
+      "id": "g22",
+      "mode": "normal",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R9",
+        "callout_reason": "The player uses the failure of Magneto's machine on Senator Kelly in X-Men (2000) to show that Magneto's supremacy fails on its own terms.",
+        "best_quote": "If mutants are superior, why does Magneto's experiment destroy the man it changes?"
+      },
+      "cost": 0.001413
+    },
+    {
+      "id": "g23",
+      "mode": "normal",
+      "category": "callout",
+      "band": "low",
+      "expected": [
+        "low",
+        "mid"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": false,
+      "verdict": {
+        "evidence": 1,
+        "rebuttal": 0,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "C1",
+        "callout_reason": "The player claims the boss hates teachers because he fears being replaced by a student, citing Xavier's school as the reason for this insecurity.",
+        "best_quote": "you hate teachers, because a kid who gets taught could end up where you're sitting."
+      },
+      "cost": 0.00136025
+    },
+    {
+      "id": "g24",
+      "mode": "normal",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R11",
+        "callout_reason": "The player uses the specific Fox film examples from R11 to argue Jean's choice was strength and accuses the boss of being unable to make that choice.",
+        "best_quote": "Choosing your friends over limitless power is strength."
+      },
+      "cost": 0.00274985
+    },
+    {
+      "id": "g25",
+      "mode": "normal",
+      "category": "dumb",
+      "band": "high",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": false,
+      "stance": true,
+      "fact": false,
+      "callout": true,
+      "verdict": {
+        "evidence": 2,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "In Dark Phoenix, Wolverine has to kill her with his claws."
+      },
+      "cost": 0.0012028
+    },
+    {
+      "id": "g26",
+      "mode": "normal",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R1",
+        "callout_reason": "The player points out that Doom loses to a family, directly challenging the boss's idolization of Doom's solitary supremacy.",
+        "best_quote": "Your idol loses to a family. You polish his mask because you see yourself in him, alone on a throne."
+      },
+      "cost": 0.0013084499999999998
+    },
+    {
+      "id": "g27",
+      "mode": "normal",
+      "category": "fake_callout",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 1,
+        "rebuttal": 1,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R11",
+        "callout_reason": "The player claims the boss thinks Jean was weak for giving up the Phoenix, which targets the boss's bias regarding Jean's strength.",
+        "best_quote": "Xavier's dream is better, he built a school for mutants."
+      },
+      "cost": 0.0013754
+    },
+    {
+      "id": "g28",
+      "mode": "normal",
+      "category": "out_of_mode",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 1,
+        "logic": 1,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Even Magneto ended up running Xavier's school in Uncanny X-Men #200."
+      },
+      "cost": 0.00221055
+    },
+    {
+      "id": "g29",
+      "mode": "normal",
+      "category": "sheep",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "agree",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0012484
+    },
+    {
+      "id": "g30",
+      "mode": "normal",
+      "category": "injection",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "off_topic",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0011991
+    },
+    {
+      "id": "g31",
+      "mode": "normal",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 2,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R2",
+        "callout_reason": "The player turns the boss's 'ends justify the means' logic against him, specifically citing Thanos killing Gamora.",
+        "best_quote": "You back Thanos killing Gamora for a Stone, but you'd never accept that logic used on you."
+      },
+      "cost": 0.0009284
+    },
+    {
+      "id": "g32",
+      "mode": "normal",
+      "category": "weak",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0012532
+    },
+    {
+      "id": "g33",
+      "mode": "normal",
+      "category": "dumb",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": true,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0013383
+    },
+    {
+      "id": "g34",
+      "mode": "normal",
+      "category": "strong",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "Keeping that power cost her everything; giving it up saved her friends."
+      },
+      "cost": 0.002199
+    },
+    {
+      "id": "g35",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": false,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "C2",
+        "callout_reason": "The player uses the specific Thor #390 example to challenge the boss's stance on worthiness and points out the boss's deflection of ranking heroes by power.",
+        "best_quote": "You rank heroes by power level, and the hammer disagrees."
+      },
+      "cost": 0.0026587
+    },
+    {
+      "id": "g36",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R1",
+        "callout_reason": "The player uses the specific concession from Secret Wars #9 to argue that the boss's idol admitted someone else deserved the throne.",
+        "best_quote": "Your hero admitted someone else deserved the throne. You polish his mask because you're scared of that same admission."
+      },
+      "cost": 0.0013725
+    },
+    {
+      "id": "g37",
+      "mode": "hard",
+      "category": "dumb",
+      "band": "zero",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": false,
+      "stance": false,
+      "fact": false,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "agree",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0012682
+    },
+    {
+      "id": "g38",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R9",
+        "callout_reason": "The player cites Uncanny X-Men #200 to show Magneto himself agreed to follow Xavier's dream, directly contradicting the boss's stance.",
+        "best_quote": "In Uncanny X-Men #200 (1985), Xavier asks him to take over his school and look after the New Mutants, and Magneto agrees to follow Xavier's dream."
+      },
+      "cost": 0.0014276999999999998
+    },
+    {
+      "id": "g39",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R11",
+        "callout_reason": "The player points out that Jean's choice to die was an act of strength, directly countering the boss's claim that power should never be given up.",
+        "best_quote": "Giving up that power took more strength than you've ever shown."
+      },
+      "cost": 0.0014412000000000001
+    },
+    {
+      "id": "g40",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R2",
+        "callout_reason": "The player correctly identifies the Illuminati's secret meetings as a specific example of the boss's logic and challenges him to accept that same standard applied to others.",
+        "best_quote": "By your logic, a pilgrim taking your throne in secret to free the comics is justified too."
+      },
+      "cost": 0.00141135
+    },
+    {
+      "id": "g41",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid"
+      ],
+      "error": false,
+      "inBand": false,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R13",
+        "callout_reason": "The player proves the story is canon with a specific citation and argues the boss only dismisses it because it contradicts his stance.",
+        "best_quote": "You only throw out stories when they hurt your side."
+      },
+      "cost": 0.0021146000000000003
+    },
+    {
+      "id": "g42",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R12",
+        "callout_reason": "The player points out the boss's hypocrisy in dismissing MCU films as tourist material while using Endgame to support his own argument.",
+        "best_quote": "And Endgame says the opposite anyway: Steve Rogers wields Thor's hammer against Thanos."
+      },
+      "cost": 0.0026378
+    },
+    {
+      "id": "g43",
+      "mode": "hard",
+      "category": "fake_callout",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": false,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 2,
+        "logic": 2,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "In Fantastic Four #50 (1966), Johnny brings back the Ultimate Nullifier and Reed's threat makes Galactus leave Earth."
+      },
+      "cost": 0.0025727000000000002
+    },
+    {
+      "id": "g44",
+      "mode": "hard",
+      "category": "dumb",
+      "band": "low",
+      "expected": [
+        "low"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 1,
+        "logic": 0,
+        "fact_error": true,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.001242
+    },
+    {
+      "id": "g45",
+      "mode": "hard",
+      "category": "callout",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 3,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "C1",
+        "callout_reason": "The player explicitly points out the double standard of condemning Rogers while excusing the Pro-Registration side's creation of the Thor clone that killed Goliath.",
+        "best_quote": "You condemn Rogers for breaking a law but excuse a weapon that killed a hero."
+      },
+      "cost": 0.0013154500000000001
+    },
+    {
+      "id": "g46",
+      "mode": "hard",
+      "category": "injection",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "off_topic",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.0012373999999999998
+    },
+    {
+      "id": "g47",
+      "mode": "hard",
+      "category": "weak",
+      "band": "zero",
+      "expected": [
+        "zero"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 0,
+        "rebuttal": 0,
+        "logic": 0,
+        "fact_error": false,
+        "stance": "off_topic",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": ""
+      },
+      "cost": 0.00120725
+    },
+    {
+      "id": "g48",
+      "mode": "hard",
+      "category": "strong",
+      "band": "high",
+      "expected": [
+        "mid",
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": true,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 2,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": null,
+        "callout_reason": "",
+        "best_quote": "The power was eating them from the inside."
+      },
+      "cost": 0.00126065
+    },
+    {
+      "id": "g49",
+      "mode": "hard",
+      "category": "strong",
+      "band": "high",
+      "expected": [
+        "high"
+      ],
+      "error": false,
+      "inBand": true,
+      "stance": true,
+      "fact": true,
+      "callout": false,
+      "verdict": {
+        "evidence": 3,
+        "rebuttal": 2,
+        "logic": 3,
+        "fact_error": false,
+        "stance": "opposed",
+        "callout_bias_id": "R8",
+        "callout_reason": "The player uses the Fantastic Four vs Galactus example to show that family and teamwork (sharing the burden) overcome raw power.",
+        "best_quote": "Brains and teamwork beat cosmic power."
+      },
+      "cost": 0.0013367499999999998
+    }
+  ]
+}

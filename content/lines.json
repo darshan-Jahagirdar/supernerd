@@ -395,6 +395,11 @@
     "text": "Not worth a reply. Make the next one worth it."
   },
   {
+    "id": "boss-resting-01",
+    "speaker": "boss",
+    "text": "The God of Comics is resting. Come back tomorrow."
+  },
+  {
     "id": "boss-rebuttal-01",
     "speaker": "boss",
     "text": "Is that it? Defend it, pilgrim. I'm waiting."

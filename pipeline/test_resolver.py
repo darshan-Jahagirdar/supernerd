@@ -26,6 +26,9 @@ CASES = [
     ('Scarlet Witch', 'Scarlet Witch', None, 'Wanda Maximoff (Earth-616)'),
     ('Sam Wilson', 'Captain America', None, 'Samuel Wilson (Earth-616)'),
     ('Captain America', 'Captain America', None, 'Steven Rogers (Earth-616)'),
+    # P17b nickname overrides (pipeline/alias_overrides.csv): the main MCU pages.
+    ('Bucky', 'Winter Soldier', None, 'James Buchanan Barnes (Earth-616)'),
+    ('Natasha', 'Natasha Romanoff', None, 'Natalia Romanova (Earth-616)'),
 ]
 
 

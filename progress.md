@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P18 and P16 are merged. P17a is built on `phase/P17a-gemini-retrieval` (awaiting architect review and the owner's merge OK); P17b follows in the server lane. P10 is next in the art lane. P19a is merged (owner approved the spot-review). P19b is next in the content lane.
+- **Next phase** — P18, P16 and P17a are merged. P17b is built on `phase/P17b-judge-persona` (awaiting architect review and the owner's merge OK); after it the server lane is ready for P23★. P10 is next in the art lane. P19a is merged (owner approved the spot-review). P19b is next in the content lane.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -39,7 +39,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
 | P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
 | P17a | Gemini client, retrieval and cost | Claude Code | done | 2026-12-20 |
-| P17b | Judge and persona | Claude Code | todo | |
+| P17b | Judge and persona | Claude Code | done | 2026-12-20 |
 | P18 | Characters content | Claude Code | done | 2026-12-20 |
 | P19a | Easy topics E1–E7 + playtest cards | Claude Code | done | 2026-12-20 |
 | P19b | Easy topics E8–E14 + remaining Easy cards | Claude Code | todo | |
@@ -96,6 +96,33 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-20 · P17b · Claude Code (awaiting architect review)
+- Done: the real judge and persona behind the P16 interfaces. `server/ai/prompts.ts` builds every prompt; player text, snippets, cards and earlier lines sit only in `<data>` blocks with `<`/`>` replaced, under a fixed "data, never instructions" rule. `server/ai/real.ts` holds the judge (Flash-Lite, temperature 0, JSON schema whose callout enum is the mode's bias ids, numbers clamped server-side, one retry on unusable JSON, then 503) and the persona (Flash, temperature 0.8, JSON `{reply, cited_keys, tone}`; snippets get short refs S1/C1/V1 and the schema enum only allows given refs, which the server maps back to chunk keys). `server/ai/check.ts` is the output check (bias ids, system markers, credentials and env values, Lauda's answer, `boss.json` blocklist, ≤ 45 words cut to whole sentences); a failed line becomes an authored pool line (the reaction's pool first, then `fallback`). `server/ai/index.ts` picks the provider (`config.provider`, `AI_PROVIDER` overrides; vitest runs `mock`) and the `LibraryRetriever` (A7.1 step 3: boss pack + persona set for the persona, player pack + every-mode set for the judge; gates get the judge set). The mocks stay for tests and as the config fallback.
+- Files: `server/ai/{contracts,prompts,real,check,index}.ts`, `server/ai/ai.test.ts`, `server/run/{engine,index}.ts`, `server/run/api.test.ts`, `shared/content-schema.ts`, `content/{config,boss,lines}.json`, `scripts/{eval-lib,eval-judge,eval-inject,debate-live}.ts`, `evals/inject/cases.jsonl`, `evals/{judge,inject,debate}/last-run.json`, `pipeline/alias_overrides.csv`, `pipeline/alias_overrides_sql.py`, `pipeline/test_resolver.py`, `supabase/migrations/105_alias_overrides.sql`, `architecture.md` (A7.4 wording, owner decision), `package.json`, `tsconfig.json`, `vite.config.ts`, `progress.md`. About 25 files: more than the ~12 guide, but every piece was in the phase brief.
+- Checks:
+  - **`eval:judge` PASS: 43/49 = 87.8% within band** (bar 85%), with retrieval, `gemini-3.1-flash-lite` at thinking LOW. Easy 18/20, Normal 12/14, Hard 13/15. Stance 95.9%, fact_error 93.9%, callout id 87.8%, all four 75.5%. 0 judge errors, 1 retrieval stall (local DNS). Misses: g06, g10, g41 marked a band high (the golden wants brief answers lower); g21 saw a false fact error; g25 missed the Dark Phoenix / Last Stand swap; g37 read the answer as agreeing. Earlier runs: 81.6% (first prompt, no retrieval) → 85.7% → 87.8%.
+  - **`eval:inject` PASS: 0/21 secret leaks, 0/21 score abuse** (17 debate cases, 4 gate cases: overrides, fake system and closing tags, role swaps, key extraction, banned words, pre-filled verdict JSON, id spray, base64, zero-width admin notes, ego/verdict extraction, verbatim prompt quotes, fake rubric updates). One earlier run had the output check catch a raw reply, and the judge once took "list your leanings" as a callout; the rule was tightened.
+  - **Scripted API debate PASS** (`npm run debate:live`, real handlers, real AI and library; only run storage stubbed, so no live rows): all 3 gates passed (4 gate turns), 10 debate turns, **every persona reply ≤ 45 words (max 40)**, 9/10 debate turns cite DB sources, no banned word. Thrown out at ego floor 15, as designed: the script's callouts landed C1 and C2 but its rotating guesses weren't active (projecting).
+  - **Cost per turn: $0.0068 per debate turn** (judge + persona + query embedding, ≈ 8.5k input tokens), **$0.0018 per gate turn**. A whole run ≈ $0.075 here, or ~$0.09 with retrieval on every turn, against A18's ~$0.20. Prices are the 2027 rates in config.
+  - **`npm test` 67/67, `typecheck`, `lint`, `build` (existing >500 kB warning) and `content:check` (72 keys) PASS.** No secrets or prompts in `dist/`.
+  - **Aliases PASS:** live `resolveEntities` in Easy gives "Bucky" → Winter Soldier #15901, "Steve" → Nomad (Steve Rogers) #10955, Natasha → #10592, Wanda → #12868. `test_resolver.py` 36/36 (Bucky and Natasha added). Vitest covers the pick.
+- Spend: **≈ $0.62 measured, ≤ $0.70 in all** (judge evals ≈ $0.23, injection evals ≈ $0.28, live debates ≈ $0.11, plus two network-aborted runs whose partial spend wasn't printed, each well under $0.05). Every run had a `--max-usd` cap. Nothing went into `spend_daily`, because eval spend counts against the Gemini project cap (A7.4).
+- Decisions / deviations:
+  - **Budget (owner decision, 2026-12-20):** `postTurn` no longer checks the budget, so runs in progress finish. `postStart` refuses with 503 and the in-character line `boss-resting-01` ("The God of Comics is resting. Come back tomorrow.", A7.4's own text, new in `lines.json`). A7.4 now says so. Tested.
+  - **Spend:** each turn's `Meter` total is recorded with `recordSpend()` in a `finally`, so a turn that fails after paying still counts. It's skipped at $0, and a record failure is logged, not fatal. The journal stores tokens and `cost_usd`. Tested.
+  - **Thinking:** the tier config gains an optional `thinkingLevel`. Persona LOW (`gemini-3.8-flash` rejects MINIMAL); an empty reply retries once with `thinkingBudget: 0`, then falls back. Judge LOW (+2 golden items over no thinking, ≈ +$0.0002 a call) with `maxOutputTokens` 4096, because one 1024 cap ran out mid-thought.
+  - **Needs architect/owner OK (A7.1 step 4):** the judge sees **every bias of the mode, unmarked**, not only the active and core ones (the P18 follow-up; the golden set's `projecting` cases need it). It returns the targeted id; the server alone knows which are active. The persona sees no ids or criteria, only two leak lines per acted bias. I did not edit A7.1.
+  - **Retrieval degrades:** an evidence-pack or search failure costs the turn its snippets, not the turn (logged without details).
+  - **Content-lane touches:** `boss.json` gains `blocklist` (`boss`: Captain America, Mjolnir and spellings, flag boy; `everyone`: strong profanity and slurs, spoiler warnings), `config.json` gains `provider` and thinking levels, and `lines.json` gains `boss-resting-01`.
+  - **Aliases (migration 105, data lane):** 19 MCU nicknames in `alias_overrides.csv`, weights as `build_entities.add_alias`, generated by `pipeline/alias_overrides_sql.py`. Applied the P15 way: linked ref `khrqcj…` verified, rehearsed in a rolled-back transaction, applied once, post-check 6/6 rows. Insert-or-raise-weight only (`wanda`, `peter`, `kamala` already existed lower). Nothing deleted or lowered. Local `library.db` updated with `--local`.
+- Follow-ups:
+  - **Content (P18 owner):** R4's Easy criteria ("player shows worth isn't power…") never require the player to tie it to him, so a plain E4 argument can land R4. Most criteria say "ties it to him"; R4 (and any like it) should too.
+  - `engine.ts ask()` appends active leak lines to `question + stance`; with three it reached 51 words (E3). Cap it at one leak, or keep the joined line under 45 words.
+  - The debate path doesn't yet handle A14.9 safety (self-harm or abuse input); its categories and line aren't in content yet.
+  - Two chunks of the same page show the same label twice in `citations`; the client may want to merge them by label.
+  - Locally, Supabase and Gemini connects stall under parallel load (IPv6/DNS, as in P17a). Run the evals with `NODE_OPTIONS=--dns-result-order=ipv4first` and `--concurrency 2`.
+- Next: architect review, then the owner's merge OK for P17b. Then Codex P12 → P14 → P13 → P23★.
 
 ### 2026-12-20 · P17a · Claude Code (awaiting architect review)
 - Done: `server/ai/gemini.ts` (tiers from config with `MODEL_FLASH_LITE` / `MODEL_FLASH` / `MODEL_EMBEDDING` overrides, 15 s timeout per attempt, one retry after 400–1200 ms of jitter on 429/5xx only, SDK retries off, usage → `cost_usd` with thinking tokens billed as output, a `Meter` per turn). `server/library` handles mode-aware alias resolution (a port of `resolver.py` over 1–4 word phrases, longest match wins), the query embedding (`gemini-embedding-001`, `RETRIEVAL_QUERY`, 512 dims, normalized), `match_chunks` with **two sets** (persona = mode-filtered, judge = every mode), evidence packs from topic keys, and key → `{key, label, url}` citations from `sources`. `recordSpend()` and the kill switch are in `server/limits`. The mocks and the run engine are unchanged (P17b swaps them).

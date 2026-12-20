@@ -7,10 +7,13 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "biome lint src api server shared vite.config.ts",
+    "lint": "biome lint src api server shared scripts vite.config.ts",
     "test": "vitest run",
     "content:check": "node --env-file-if-exists=.env --import tsx server/content/check.ts",
-    "library:live": "node --env-file-if-exists=.env --import tsx server/library/live.ts"
+    "library:live": "node --env-file-if-exists=.env --import tsx server/library/live.ts",
+    "eval:judge": "node --env-file-if-exists=.env --import tsx scripts/eval-judge.ts",
+    "eval:inject": "node --env-file-if-exists=.env --import tsx scripts/eval-inject.ts",
+    "debate:live": "node --env-file-if-exists=.env --import tsx scripts/debate-live.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "0.21.0",

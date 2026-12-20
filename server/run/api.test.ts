@@ -4,6 +4,7 @@ import { POST as turn } from '../../api/run/turn.js';
 import { POST as inspect } from '../../api/run/inspect.js';
 import { POST as counter } from '../../api/run/counter.js';
 import { content } from '../content/index.js';
+import { Meter } from '../ai/gemini.js';
 import { MockPersona } from '../ai/mock.js';
 import type { Journal, Run } from './state.js';
 
@@ -13,6 +14,7 @@ let history: Journal[];
 let budget: boolean;
 let capped: boolean;
 let lease: string | null;
+let recorded: number[];
 
 // Replace only Supabase HTTP. Auth, limits, service queries, Zod, mocks and
 // all four Vercel entry points run together. SQL invariants also run in run_engine.sql.
@@ -27,6 +29,9 @@ async function upstream(url: RequestInfo | URL, options?: RequestInit) {
       return reply({ handle: 'Player', badges: [], runs: 0, library: 0 });
     case 'rpc/sn_spend':
       return reply(budget);
+    case 'rpc/sn_record_spend':
+      recorded.push(body.p_usd);
+      return reply(recorded.reduce((a, b) => a + b, 0));
     case 'rpc/sn_start_run':
       if (capped) return reply(null);
       run = body.p_run;
@@ -81,6 +86,7 @@ beforeEach(() => {
   vi.stubEnv('DAILY_BUDGET_USD', '1');
   vi.stubGlobal('fetch', upstream);
   history = [];
+  recorded = [];
   budget = true;
   capped = false;
   lease = null;
@@ -250,17 +256,22 @@ it('guards auth, stage, budget, daily cap and sequence, and replays the stored r
   capped = true;
   await post(start, { mode: 'easy' }, 429);
   capped = false;
+  budget = false;
+  expect(await post(start, { mode: 'easy' }, 503)).toEqual({
+    error: 'budget',
+    line: { speaker: 'boss', text: 'The God of Comics is resting. Come back tomorrow.' },
+  });
+  budget = true;
   await post(start, { mode: 'easy' });
   const first = input('3');
   await post(turn, { ...first, seq: 1 }, 409);
   await post(turn, { ...first, stage: 'hall' }, 409);
   await post(turn, input('3', ['S1']), 409);
+  // Owner decision (A7.4): a spent budget refuses new runs, not turns in progress.
   budget = false;
-  await post(turn, first, 503);
-  expect(history).toHaveLength(0);
-  budget = true;
   const saved = await post(turn, first);
-  budget = false;
+  expect(history).toHaveLength(1);
+  expect(history[0].cost_usd).toBe(0);
   expect(await post(turn, { ...first, input: { text: 'different', via: 'voice' } })).toEqual(saved);
   await post(turn, { ...first, runId: crypto.randomUUID() }, 409);
   expect(history).toHaveLength(1);
@@ -281,4 +292,18 @@ it('keeps the hand and expected sequence intact if the mock persona fails', asyn
   await post(turn, request);
   expect(run.cards_held).toEqual([]);
   expect(run.seq).toBe(request.seq + 1);
+});
+
+it('records each turn\'s actual model cost as spend and stores it with the turn, even past the budget', async () => {
+  await post(start, { mode: 'easy' });
+  vi.spyOn(Meter.prototype, 'total', 'get').mockReturnValue(0.0042);
+  budget = false;
+  await answer('3');
+  expect(recorded).toEqual([0.0042]);
+  expect(history[0].cost_usd).toBe(0.0042);
+  // A turn that fails after paying for model calls still records them.
+  vi.spyOn(MockPersona.prototype, 'gate').mockRejectedValueOnce(new Error('unavailable'));
+  await post(turn, input('Steve Rogers'), 503);
+  expect(recorded).toEqual([0.0042, 0.0042]);
+  expect(history).toHaveLength(1);
 });

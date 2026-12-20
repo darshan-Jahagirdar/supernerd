@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -8,6 +9,8 @@ export default defineConfig({
       deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/data/**', '**/.vercel/**'],
     },
   },
+  // Tests run on the deterministic mock judge and persona (no model calls).
+  test: { env: { AI_PROVIDER: 'mock' } },
   build: {
     rolldownOptions: {
       input: ['index.html', 'library.html'],

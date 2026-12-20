@@ -1,3 +1,22 @@
 alias,source,title,tier,note
 Logan,marvel,James Howlett (Earth-41578),codename,Fox Wolverine page has no Logan alias
 Logan,marvel,James Howlett (Earth-10005),codename,Fox Wolverine page has no Logan alias
+Bucky,mcu,Winter Soldier,name,MCU nickname (P17b); the main page had none
+Steve,mcu,Nomad,name,MCU nickname for Steve Rogers (P17b)
+Sam,mcu,Captain America,name,MCU nickname for Sam Wilson (P17b)
+Wilson,mcu,Captain America,nick_last,Sam Wilson by surname (P17b)
+Tony,mcu,Iron Man,name,MCU nickname (P17b)
+Nat,mcu,Natasha Romanoff,name,MCU nickname (P17b)
+Natasha,mcu,Natasha Romanoff,name,MCU first name (P17b); resolved to Nathaniel Barton
+Wanda,mcu,Scarlet Witch,name,MCU first name (P17b); Peggy Carter's cover name tied
+Peter,mcu,Spider-Man,name,MCU first name for Peter Parker (P17b)
+T'Challa,mcu,T'Challa,name,MCU name (P17b)
+Thor,mcu,Thor,name,MCU name (P17b)
+Banner,mcu,Hulk,nick_last,Bruce Banner by surname (P17b)
+Bruce,mcu,Hulk,name,MCU first name for Bruce Banner (P17b)
+Clint,mcu,Hawkeye,name,MCU first name for Clint Barton (P17b)
+Pepper,mcu,Pepper Potts,name,MCU first name (P17b)
+Dr. Strange,mcu,Doctor Strange,name,MCU nickname (P17b)
+Quill,mcu,Star-Lord,nick_last,Peter Quill by surname (P17b)
+Carol,mcu,Captain Marvel,name,MCU first name for Carol Danvers (P17b)
+Kamala,mcu,Ms. Marvel,name,MCU first name for Kamala Khan (P17b)

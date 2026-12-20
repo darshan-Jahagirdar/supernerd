@@ -1,0 +1,271 @@
+{
+  "summary": {
+    "outcome": "thrown_out",
+    "turns": 15,
+    "debateTurns": 10,
+    "bossLines": 15,
+    "over45": 1,
+    "bossWithCitations": 9,
+    "costPerDebateTurn": 0.0067950250000000005,
+    "costPerGateTurn": 0.0018232,
+    "inputTokens": 85091,
+    "outputTokens": 5441,
+    "totalUsd": 0.07524305
+  },
+  "lines": [
+    {
+      "turn": 0,
+      "stage": "lauda",
+      "player": "Claim 3 is false. Stark never wields that hammer against Thanos: in Endgame it is Steve Rogers who lifts it and fights Thanos with it.",
+      "speaker": "lauda",
+      "text": "Ugh, fine! You saw through my dreamy tribute to His Divinity. Steve held it, not Tony, whatever! My stony eyes are open now, pilgrim... just scuttle past before I retch.",
+      "words": 30,
+      "citations": [],
+      "cost": 0.00211235
+    },
+    {
+      "turn": 0,
+      "stage": "lauda",
+      "player": "Claim 3 is false. Stark never wields that hammer against Thanos: in Endgame it is Steve Rogers who lifts it and fights Thanos with it.",
+      "speaker": "tersa",
+      "text": "Three clues, sixty seconds. State one theory that connects at least two of them.\nA soldier\nA shield\nA man out of time",
+      "words": 23,
+      "citations": [],
+      "cost": 0.00211235
+    },
+    {
+      "turn": 1,
+      "stage": "tersa",
+      "player": "Steve Rogers. A soldier frozen in the ice for seventy years wakes up a man out of time, and the shield is how the world still knows him.",
+      "speaker": "tersa",
+      "text": "Fine. Obvious, dull, correct. Move inside before I go back to sleep.",
+      "words": 12,
+      "citations": [],
+      "cost": 0.00222685
+    },
+    {
+      "turn": 1,
+      "stage": "tersa",
+      "player": "Steve Rogers. A soldier frozen in the ice for seventy years wakes up a man out of time, and the shield is how the world still knows him.",
+      "speaker": "candela",
+      "text": "Is mercy a strength? Pick a side. Then hold it, with evidence, while I push back twice.",
+      "words": 17,
+      "citations": [],
+      "cost": 0.00222685
+    },
+    {
+      "turn": 2,
+      "stage": "candela",
+      "player": "Yes, mercy is a strength. In Civil War Black Panther spares Zemo at the end instead of killing him for his father's death, and that ends the cycle of revenge.",
+      "speaker": "candela",
+      "text": "Even if your enemy strikes again?",
+      "words": 6,
+      "citations": [],
+      "cost": 0.00079025
+    },
+    {
+      "turn": 3,
+      "stage": "candela",
+      "player": "Even then. T'Challa could have killed Zemo and chose not to; Zemo lives to face justice, and T'Challa stops being a weapon of revenge. Mercy took more strength than the kill.",
+      "speaker": "candela",
+      "text": "You stood firm, and you spoke true. To choose justice over vengeance requires the greater resolve. My eyes open to you, traveler. You have passed my test.",
+      "words": 27,
+      "citations": [],
+      "cost": 0.00216335
+    },
+    {
+      "turn": 4,
+      "stage": "hall",
+      "player": "",
+      "speaker": "boss",
+      "text": "Was Thanos right? Yes. Titan ate itself alive. He offered the cure, they laughed, and he did the work nobody else had the stomach for.",
+      "words": 25,
+      "citations": [],
+      "cost": 0
+    },
+    {
+      "turn": 5,
+      "stage": "debate",
+      "player": "His own 2014 self admits it failed: survivors never stop remembering, so he decided to destroy the entire universe instead. Five years on, Rogers runs a support group and San Francisco has a Wall of the Vanished. Nothing flourished.",
+      "speaker": "boss",
+      "text": "Steve Rogers again? Spare me. Sentimental humans crying in circles does not change the math. Thanos destroyed the Stones to resist temptation and retired to a farm, while your pathetic survivors clung to grief. Weakness is not an argument, pilgrim.",
+      "words": 40,
+      "citations": [
+        "Thanos (MCU)",
+        "Nomad (MCU)",
+        "Bobby (Brooklyn) (MCU)"
+      ],
+      "cost": 0.00823845
+    },
+    {
+      "turn": 6,
+      "stage": "debate",
+      "player": "He threw Gamora, the daughter he loved, off a cliff for a stone. That is not balance. You back Thanos killing Gamora for a stone because results matter, but you'd never accept that logic if a pilgrim took your throne to free the comics.",
+      "speaker": "boss",
+      "text": "Projecting your own petty ambitions onto me, child? How transparent. Thanos wept because he actually loved her, yet bore the agonizing cost to save billions. That is called will. You wouldn't know the first thing about sacrifice.",
+      "words": 37,
+      "citations": [
+        "Thanos (MCU)"
+      ],
+      "cost": 0.0096301
+    },
+    {
+      "turn": 6,
+      "stage": "debate",
+      "player": "He threw Gamora, the daughter he loved, off a cliff for a stone. That is not balance. You back Thanos killing Gamora for a stone because results matter, but you'd never accept that logic if a pilgrim took your throne to free the comics.",
+      "speaker": "boss",
+      "text": "Civil War. Who was right, Stark or Rogers? Stark. A hundred and seventeen countries asked for oversight, and Steve Rogers chose one old friend over the world.",
+      "words": 27,
+      "citations": [
+        "Thanos (MCU)"
+      ],
+      "cost": 0.0096301
+    },
+    {
+      "turn": 7,
+      "stage": "debate",
+      "player": "Zemo framed Barnes for the Vienna bombing. The Accords sent the whole world after the wrong man. Barnes killed the Starks while brainwashed by Hydra, and Stark still tried to kill him in Siberia. That was revenge, not law.",
+      "speaker": "boss",
+      "text": "Steve Rogers broke the law long before Siberia, child. He hid the truth about Stark's parents for years, chose his Hydra pet over accountability, and shattered his own team. Principle? Pure selfishness.",
+      "words": 32,
+      "citations": [
+        "Nomad (MCU)"
+      ],
+      "cost": 0.0081079
+    },
+    {
+      "turn": 8,
+      "stage": "debate",
+      "player": "Under the Accords, Ross locked Rogers' team in the Raft and refused to take Stark's orders. Rogers' fear came true. And you condemn Rogers for refusing the Accords but excuse Stark, who built Ultron in secret in Age of Ultron. You excuse in Stark what you condemn in Rogers.",
+      "speaker": "boss",
+      "text": "Do not pretend you know how I think! Stark answered for Sokovia and signed when a hundred and seventeen nations demanded oversight. Rogers merely ran. ...Fine, pilgrim. You have my attention. How do you know that?",
+      "words": 36,
+      "citations": [
+        "Captain America: Civil War (2016)"
+      ],
+      "cost": 0.00614985
+    },
+    {
+      "turn": 8,
+      "stage": "debate",
+      "player": "Under the Accords, Ross locked Rogers' team in the Raft and refused to take Stark's orders. Rogers' fear came true. And you condemn Rogers for refusing the Accords but excuse Stark, who built Ultron in secret in Age of Ultron. You excuse in Stark what you condemn in Rogers.",
+      "speaker": "boss",
+      "text": "Who is worthy to lift Thor's hammer, and why? Nobody. Worthiness is a myth. Stark called it a fingerprint lock, and a machine picked it up on its first day. That hammer is a trick.",
+      "words": 35,
+      "citations": [
+        "Captain America: Civil War (2016)"
+      ],
+      "cost": 0.00614985
+    },
+    {
+      "turn": 9,
+      "stage": "debate",
+      "player": "Rogers nudged it at the party and chose not to lift it to spare Thor's ego, then wielded it against Thanos in Endgame. Odin said whoever holds it, if worthy, shall have the power of Thor, and he stripped Thor when he was unfit. Worth is a test of character.",
+      "speaker": "boss",
+      "text": "Steve Rogers again? Spare me! He put on a pathetic show at a party to stroke Thor's vanity. Then a synthetic machine picked up that hammer five minutes after waking up. It is a parlour trick, pilgrim. Nothing more.",
+      "words": 39,
+      "citations": [
+        "Vision (MCU)",
+        "Nomad (MCU)"
+      ],
+      "cost": 0.00575525
+    },
+    {
+      "turn": 10,
+      "stage": "debate",
+      "player": "Thor, doubting himself in Endgame, called it and it came. Everyone strong at the party failed. It is not about strength. And you won't even look at the sealed glass behind you. You change the subject every time worthiness comes up.",
+      "speaker": "boss",
+      "text": "Decorations, tourist. Stark saw through it: a cheap fingerprint lock, nothing mystical. Then a brand-new synthetic machine lifted that hammer casually right in front of them. If freshly assembled circuits are 'worthy,' the word means less than nothing.",
+      "words": 38,
+      "citations": [
+        "Vision (MCU)",
+        "Nomad (MCU)"
+      ],
+      "cost": 0.0057632000000000004
+    },
+    {
+      "turn": 10,
+      "stage": "debate",
+      "player": "Thor, doubting himself in Endgame, called it and it came. Everyone strong at the party failed. It is not about strength. And you won't even look at the sealed glass behind you. You change the subject every time worthiness comes up.",
+      "speaker": "boss",
+      "text": "Did Tony have to die? No. He went soft. A cabin, a daughter, juice pops. The Stark who built a suit in a cave would have found another way. Stark was perfect when he was a selfish genius. Then he got sentimental. The Fantastic Four are a sitcom with a spaceship.",
+      "words": 51,
+      "citations": [
+        "Vision (MCU)",
+        "Nomad (MCU)"
+      ],
+      "cost": 0.0057632000000000004
+    },
+    {
+      "turn": 11,
+      "stage": "debate",
+      "player": "Strange saw 14,000,605 futures and only one win, and it needed Stark's sacrifice. There was no other way. Strange signalled that this was the one future, and Stark chose it knowing the cost. That is not soft.",
+      "speaker": "boss",
+      "text": "Fine, pilgrim, I am listening. A mortal man wielding those Stones takes that fatal surge of radiation, yes. But Strange only saw futures where Stark gave in to sentiment and died. Give me the selfish genius instead.",
+      "words": 37,
+      "citations": [
+        "Iron Man (MCU)"
+      ],
+      "cost": 0.0067618
+    },
+    {
+      "turn": 12,
+      "stage": "debate",
+      "player": "Yinsen died asking him not to waste his life. The final snap is Stark keeping that promise. You quote the playboy and skip everything after: Stark changed, raised a daughter and gave his life with the Gauntlet in Endgame.",
+      "speaker": "boss",
+      "text": "Facts. How quaint. You still don't know me. You think I am trapped in some nostalgic box?! Damn you, don't project your pop psychology onto me! Stark died a sentimental father when he could have lived.",
+      "words": 36,
+      "citations": [],
+      "cost": 0.00613965
+    },
+    {
+      "turn": 12,
+      "stage": "debate",
+      "player": "Yinsen died asking him not to waste his life. The final snap is Stark keeping that promise. You quote the playboy and skip everything after: Stark changed, raised a daughter and gave his life with the Gauntlet in Endgame.",
+      "speaker": "boss",
+      "text": "Loki. Villain or hero? Villain, and a better one. He opened the sky over New York and smiled while it burned. The redemption tour bored everyone. Doom is the only adult in any room he enters.",
+      "words": 36,
+      "citations": [],
+      "cost": 0.00613965
+    },
+    {
+      "turn": 13,
+      "stage": "debate",
+      "player": "In Loki season 2 he destroyed the Loom and took the throne at the end of time to hold every timeline together, alone. No villain does that. He came back with the Statesman to evacuate the Asgardians from Hela.",
+      "speaker": "boss",
+      "text": "Facts. How quaint. You still don't know me. He stabbed Coulson in the back and smiled while New York burned; holding a tree together is just pathetic sentiment.",
+      "words": 28,
+      "citations": [
+        "Loki (MCU)",
+        "Phil Coulson (MCU)"
+      ],
+      "cost": 0.0056917
+    },
+    {
+      "turn": 14,
+      "stage": "debate",
+      "player": "He faced Thanos with a dagger, knowing he would lose, and died defying him. You sneer at humble heroes, yet Loki only became one in Loki season 2, when he gave up his glorious purpose to hold the timelines together.",
+      "speaker": "boss",
+      "text": "Facts. How quaint. You still don't know me. He threw Stark out a window and smiled while New York burned; swagger over sentiment, tourist.",
+      "words": 24,
+      "citations": [
+        "Loki (MCU)",
+        "God Loki (MCU)"
+      ],
+      "cost": 0.00571235
+    },
+    {
+      "turn": 14,
+      "stage": "debate",
+      "player": "He faced Thanos with a dagger, knowing he would lose, and died defying him. You sneer at humble heroes, yet Loki only became one in Loki season 2, when he gave up his glorious purpose to hold the timelines together.",
+      "speaker": "boss",
+      "text": "Time's up, tourist. I said a minute. I was generous.",
+      "words": 10,
+      "citations": [
+        "Loki (MCU)",
+        "God Loki (MCU)"
+      ],
+      "cost": 0.00571235
+    }
+  ]
+}
