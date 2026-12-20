@@ -1,0 +1,9 @@
+{
+  "caps": {
+    "runs": 3,
+    "library": 10,
+    "tts": 30,
+    "stt": 15,
+    "callsPerMinute": 20
+  }
+}

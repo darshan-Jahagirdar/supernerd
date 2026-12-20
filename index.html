@@ -14,6 +14,24 @@
     <main>
       <canvas aria-label="A suspended crystal in a brass armillary sphere"></canvas>
       <p id="status" role="status">Loading scene…</p>
+      <section id="account" aria-labelledby="account-title" hidden>
+        <p class="eyebrow">Supernerd</p>
+        <h2 id="account-title">Challenge the<br>God of Comics</h2>
+        <p id="account-note" role="status"></p>
+        <button id="google" type="button" hidden>Sign in with Google</button>
+        <form id="handle-form" hidden>
+          <label for="handle">Choose your handle</label>
+          <p id="rules">Use 3–20 letters, numbers or underscores.</p>
+          <div>
+            <input id="handle" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}"
+              autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="rules">
+            <button type="submit">Save</button>
+          </div>
+        </form>
+        <p id="account-error" role="alert"></p>
+        <button id="retry" type="button" hidden>Try again</button>
+        <button id="logout" type="button" hidden>Sign out</button>
+      </section>
     </main>
     <script type="module" src="/src/game/main.ts"></script>
   </body>

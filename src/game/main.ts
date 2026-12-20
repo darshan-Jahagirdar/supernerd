@@ -89,6 +89,12 @@ async function start(canvas: HTMLCanvasElement, status: Element) {
   const pixelRatioCap = paths.length ? (quality === 'High' ? 1.5 : 1) : 2;
   function resize() {
     camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    if (!paths.length && canvas.clientWidth >= 900) {
+      const { clientWidth: w, clientHeight: h } = canvas;
+      camera.setViewOffset(w, h, -w * 0.19, 0, w, h);
+    } else {
+      camera.clearViewOffset();
+    }
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatioCap));
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
@@ -112,6 +118,11 @@ async function start(canvas: HTMLCanvasElement, status: Element) {
 const canvas = document.querySelector('canvas');
 const status = document.querySelector('#status');
 if (canvas && status) {
+  if (!(import.meta.env.DEV && new URLSearchParams(location.search).has('viewer'))) {
+    void import('../ui/account').then(({ mountAccount }) => mountAccount()).catch(() => {
+      safeText(status, 'Sign-in is unavailable. Please reload the page.');
+    });
+  }
   start(canvas, status).catch(() => {
     safeText(status, 'Unable to load the scene. Check WebGL 2 and the local GLB path.');
   });

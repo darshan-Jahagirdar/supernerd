@@ -75,3 +75,60 @@ aside.comparison {
 }
 aside.comparison h2 { margin: 0; }
 aside.comparison label { width: auto; }
+
+#account {
+  position: absolute;
+  top: max(6rem, 49dvh - 11rem);
+  left: 9vw;
+  width: min(38vw, 34rem);
+  padding-bottom: 2rem;
+}
+#account .eyebrow {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: .74rem;
+  font-weight: 650;
+  color: var(--gold);
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+#account .eyebrow::before { content: ''; width: 3rem; height: 1px; background: currentColor; }
+#account h2 {
+  font: normal clamp(2.8rem, 5.1vw, 5.25rem)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 1rem 0 1.5rem;
+  overflow-wrap: anywhere;
+}
+#account-note, #rules { color: #c7d3e7; }
+#account-error:not(:empty) { color: #ffb6a4; margin-top: 1rem; }
+#account button, #handle {
+  padding: .8rem 1.3rem;
+  border: 1px solid var(--gold);
+  border-radius: .35rem;
+  font: inherit;
+}
+#account button {
+  cursor: pointer;
+  color: #111a2b;
+  background: var(--gold);
+  font-weight: 650;
+  margin-top: 1.5rem;
+}
+#handle-form button { margin: 0; }
+#account button:hover { background: #ffdeaa; }
+#account button:disabled { cursor: wait; opacity: .65; }
+#account #logout { color: var(--gold); background: none; border: 0; padding-inline: 0; }
+#retry { margin-right: 1.5rem; }
+#handle-form { margin-top: 1.2rem; }
+#handle-form div { display: flex; gap: .6rem; margin-top: .8rem; }
+#handle { background: #0d1729; min-width: 0; flex: 1; }
+#rules { font-size: .9rem; }
+@media (max-width: 899px) {
+  #account {
+    inset: auto 0 0;
+    padding: 6rem 7vw 2rem;
+    width: auto;
+    background: linear-gradient(transparent, #080e1bf2 25%, #080e1b);
+  }
+}
