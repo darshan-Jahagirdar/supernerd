@@ -40,7 +40,28 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
     query.get('quality') === 'low' ? '/?start=throne&quality=low' : '/?start=throne',
   );
   parent.classList.add('throne');
-  const scene = await throneScene(canvas, flow, query.get('quality') !== 'low');
+  // A slow texture download must never hold the debate or its controls hostage.
+  // The log is authoritative. Attach the WebGL view whenever it becomes ready.
+  let view: Awaited<ReturnType<typeof throneScene>> | undefined;
+  const scene: Awaited<ReturnType<typeof throneScene>> = {
+    resize: () => view?.resize(),
+    react: (state, reactions) => view?.react(state, reactions),
+    speak(text, done) {
+      if (view) view.speak(text, done);
+      else done();
+    },
+    write: (text, interim) => view?.write(text, interim),
+  };
+  void throneScene(canvas, flow, query.get('quality') !== 'low')
+    .then((loaded) => {
+      view = loaded;
+      view.resize();
+      if (parent.querySelector('.argument')) safeText(status, '');
+    })
+    .catch(() => {
+      if (parent.querySelector('.argument'))
+        safeText(status, 'The 3D view is unavailable. You can still debate.');
+    });
   safeText(status, 'Gathering evidence…');
   const start = await client.start().catch((error: unknown) => {
     safeText(
@@ -51,7 +72,7 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
     );
   });
   if (start) {
-    safeText(status, '');
+    safeText(status, view ? '' : 'You can debate while the throne loads.');
     debate(parent, flow, scene, client, start);
     scene.resize();
   }

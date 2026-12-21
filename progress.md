@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P23★ build pushed, awaiting owner playtest. Three full typed runs and owner sign-off are still required. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P23-tune code pushed, deployed browser checks incomplete. P23★ still needs public playtests and owner sign-off. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -48,6 +48,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P20b | Hard content | Claude Code | todo | |
 | P21 | Normal/Hard cards + counter content | Claude Code | todo | |
 | P23★ | Early playtest: throne encounter on greybox (awaiting owner playtest) | Codex + You | doing | 2026-12-21 |
+| P23-tune | Speed + public throne link + UI fixes | Codex | doing | 2026-12-21 |
 | P22 | Gate slice | Codex | todo | |
 | P24 | Counter round and finale | Codex | todo | |
 | P25a | Voice input | Codex | todo | |
@@ -96,6 +97,27 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P23-tune · Codex
+- Branch `phase/P23-tune` from `origin/phase/P23-throne-playtest` (`8107d40`), no main merge. [Play Easy](https://supernerd-git-phase-p23-tune-darshan-jahagirdars-projects.vercel.app/?start=throne). Code `f41b543`, measurement `997a7b2`.
+- Added POST `/api/throne/start` and `/api/throne/turn`, production OAuth return and immediate text with interruptible final engraving. Google auth, run ownership, leases, rate and run limits, daily budget and scoring retained. No gate, counter or voice changes.
+- Speed — 40 recent Postgres timeout logs mentioned match_chunks. Bounded the SQL keyword combinations to 3 instead of 255, retaining the full embedding and mode-specific aliases. Parallel lookups, batched alias URLs, pooled HTTP, Mumbai functions, judge budget 0 and persona 128 with the empty retry. Seven local long searches returned 6+6 each. Owner confirmed credit coverage. Local probes (two tiny generation calls and 13 embeddings) under $0.001.
+- Deployment — branch-only preview settings and a Vercel protection exception only for that alias. Owner confirmed exact Supabase root redirect saved. Anonymous GET 200 and both anonymous POSTs 401.
+- UI PASS — before/after Chrome screenshots using the debate UI with fixture text and a blank scene at 1024×600, 1366×768 and 1920×1080. Before, the fixed walk overlay spanned the top, blocked clicks and obscured the first line. Two links read “Thanos (MCU)”. After, clickable cards sit below the scene, ending at x=861 at 1366px, clear of the heading and dialogue. One link remains per key or label in each citation list.
+- Checks PASS — 94 tests, typecheck, lint, build, content:check (72 live keys). Existing Three.js CJS and bundle size warnings remain.
+- Google login and callback PASS with the owner-selected account. Non-owner status unconfirmed. The scene stalled before the first run. Static same-origin KTX2 worker in `1ab994a` (CSP unchanged) fetched successfully and decoded both greybox textures standalone. Chrome still showed loading at last check. Owner stopped Computer Use. Decoupled debate startup from WebGL afterward, tested with a never-resolving scene. Deployed 3D rendering and the new fallback still need visual verification.
+- **Pending** — zero judged deployed turns observed, $0 measured on deployment, median/p90 and failure rate unknown. No full non-owner run or deployed fourth-start check. Mock win/loss, daily cap and budget refusal passed. Next, with renewed browser permission or a manual tester, verify a non-owner ending, expand Reply times for ≥10 turns (median ≤8s, p90 ≤12s), verify journal search counts and costs, and confirm start 4 returns run_limit in the same UTC day. Keep P23★ doing.
+
+### 2026-12-21 · Owner playtest #1 + P23-tune added · Claude Code (architect)
+- The owner played one full local throne run and **won** (core Mjolnir-fear callout, plus a rotating one: the floor lifted).
+- Feedback:
+  1. **Replies took 20+ s** (the P23 log measured 23–32 s).
+  2. The evidence cards cover the debate header and his top line.
+  3. Duplicate citation labels.
+  4. It felt like ego-hunting more than debating. **Owner decision: keep the current scoring** (arguments already supply ~60% of the damage). The owner says they played it as ego-hunting. Revisit after more playtests; candidate fixes are making the boss rebut the player's point before taunting, and a visible per-question point.
+- Decisions (owner): the next playtests are by the owner's nephew on a **public Vercel link** (any Google account, no invite list; caps and the daily budget protect credits). **Codex** does `P23-tune` (speed, public link, UI fixes), added to `plan-phases.md`.
+- P23★ stays **doing**: sign-off after the playtests on the public link. Final art stays locked.
+- Next: Codex P23-tune, branched from `phase/P23-throne-playtest`.
 
 ### 2026-12-21 · P23★ build · Codex (awaiting owner playtest)
 - Pushed `05f0bbf` on `phase/P23-throne-playtest` from `2625113`. No merge. Run `npm run dev`, open `/?start=throne` and sign in with Google. Each start uses one daily run. Click cards, type and press Enter. Esc leaves the text area for 1–4 shortcuts. T returns to typing.
