@@ -15,7 +15,7 @@ const turn = api['POST /api/run/turn'];
 const look = api['POST /api/run/inspect'];
 const attack = api['POST /api/run/counter'];
 
-function route<T>(
+export function route<T>(
   schema: z.ZodType<T>,
   work: (user: string, input: T, receivedAt: number) => Promise<Response>,
 ) {
@@ -60,9 +60,11 @@ async function change(
   id: string,
   work: (run: Run) => Promise<{ response: unknown; journal?: Journal }>,
   seq?: number,
+  throne = false,
 ) {
   const locked = await withTurn(user, id, async (token) => {
     const run = await loadRun(user, id);
+    if (Boolean(run.secrets.throne) !== throne) throw new RunError('wrong_stage');
     if (seq !== undefined && seq < run.seq) return null;
     const { response, journal } = await work(run);
     if (!(await saveRun(user, token, run, journal ?? null))) throw new RunError('stale_run');
@@ -77,25 +79,42 @@ async function change(
   throw new RunError('run_unavailable');
 }
 
-export const postTurn = route(turn.request, (user, input) =>
-  change(
-    user,
-    input.runId,
-    async (run) => {
-      // Owner decision (2026-12-20, A7.4): once the daily budget is spent, only new
-      // runs and library questions are refused. A run in progress may finish.
-      const meter = new Meter();
-      try {
-        const journal = await advance(run, input, meter);
-        return { response: turn.response.parse(journal.response), journal };
-      } finally {
-        // Spend made is spend counted, even if the turn then fails.
-        await record(meter.total);
-      }
-    },
-    input.seq,
-  ),
-);
+export function turnRoute(throne = false) {
+  return route(turn.request, async (user, input, receivedAt) => {
+    let measured: { usd: number; runUsd: number } | undefined;
+    const result = await change(
+      user,
+      input.runId,
+      async (run) => {
+        // Owner decision (2026-12-20, A7.4): once the daily budget is spent, only new
+        // runs and library questions are refused. A run in progress may finish.
+        const meter = new Meter();
+        try {
+          const journal = await advance(run, input, meter);
+          if (run.secrets.throne && input.stage === 'debate') {
+            journal.usage.elapsedMs = Date.now() - receivedAt;
+            run.secrets.throne.usd += meter.total;
+            measured = { usd: meter.total, runUsd: run.secrets.throne.usd };
+          }
+          return { response: turn.response.parse(journal.response), journal };
+        } finally {
+          // Spend made is spend counted, even if the turn then fails.
+          await record(meter.total);
+        }
+      },
+      input.seq,
+      throne,
+    );
+    if (measured)
+      console.info('P23', {
+        turn: input.seq,
+        elapsedMs: Date.now() - receivedAt,
+        ...measured,
+      });
+    return result;
+  });
+}
+export const postTurn = turnRoute();
 
 export const postInspect = route(look.request, async (user, input) => {
   if (input.preview) {

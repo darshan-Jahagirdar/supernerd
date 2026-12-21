@@ -2,11 +2,22 @@ import type { BossState } from '../../shared/api.js';
 import type { Reaction, Scoring } from '../../shared/content-schema.js';
 import type { Verdict } from '../ai/contracts.js';
 
-export type ScoreState = { ego: number; called: string[]; active: string[]; core: string[] };
-export function bossState(ego: number, config: Scoring): BossState {
+export type ScoreState = {
+  ego: number;
+  listening?: boolean;
+  called: string[];
+  active: string[];
+  core: string[];
+};
+export function bossState(
+  ego: number,
+  config: Scoring,
+  listening = false,
+  called = false,
+): BossState {
   const crackLevel = config.cracks.filter((limit) => ego <= limit).length;
   return {
-    eyes: crackLevel >= 3 ? 'wide' : crackLevel ? 'open' : 'closed',
+    eyes: called || crackLevel >= 3 ? 'wide' : listening ? 'open' : 'closed',
     crackLevel,
     // Derive the visual from the public tier so it cannot reveal the exact score.
     halo: ego === 0 ? 0 : 1 - crackLevel / (config.cracks.length + 1),
@@ -27,7 +38,8 @@ export function scoreTurn(state: ScoreState, verdict: Verdict, relevant: boolean
       verdict.logic * config.logic;
   let heal = verdict.fact_error ? config.factHeal : miss ? config.missHeal : 0;
   let bonus = 0;
-  if (verdict.fact_error) reactions.push('smirk');
+  if (verdict.fact_error || (miss && verdict.stance !== 'agree') || (!miss && !id && !evidence))
+    reactions.push('smirk');
   if (verdict.stance === 'agree') reactions.push('sheep');
   if (!miss && id && !called.includes(id)) {
     if (!active.includes(id) && !core.includes(id)) {
@@ -43,7 +55,9 @@ export function scoreTurn(state: ScoreState, verdict: Verdict, relevant: boolean
   const raw = state.ego - base - bonus + heal;
   const ego = Math.max(floor, raw);
   if (floor && raw <= floor) reactions.unshift('gloat');
-  const boss = bossState(ego, config);
-  if (boss.eyes !== bossState(state.ego, config).eyes) reactions.push('eyes');
-  return { ego, called, base, bonus, heal, reactions, boss, won: ego === 0 };
+  const listening = state.listening || state.ego - ego >= 6;
+  const boss = bossState(ego, config, listening, called.length > 0);
+  const prior = bossState(state.ego, config, state.listening, state.called.length > 0);
+  if (boss.eyes !== prior.eyes) reactions.push('eyes');
+  return { ego, called, listening, base, bonus, heal, reactions, boss, won: ego === 0 };
 }

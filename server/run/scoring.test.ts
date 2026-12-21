@@ -104,3 +104,16 @@ it('uses configured thresholds, weights, bonuses and floor without exposing exac
     expect(scoreTurn(state, blank, false, cfg).boss.crackLevel).toBe(i + 1);
   }
 });
+
+it('opens the eyes at six damage, stays alert and goes wide on a valid callout', () => {
+  const near = scoreTurn(start, { ...blank, evidence: 2, rebuttal: 2, logic: 1 }, false, cfg);
+  expect(near.boss.eyes).toBe('closed');
+  const heard = scoreTurn(start, { ...blank, evidence: 2, rebuttal: 2, logic: 2 }, false, cfg);
+  expect(heard.boss.eyes).toBe('open');
+  expect(heard.reactions).toContain('eyes');
+  expect(scoreTurn({ ...start, ...heard }, blank, false, cfg).boss.eyes).toBe('open');
+  const hit = scoreTurn(start, flawless('C1'), false, cfg);
+  expect(hit.boss.eyes).toBe('wide');
+  expect(hit.reactions).toContain('burst');
+  expect(scoreTurn({ ...start, ...hit }, blank, false, cfg).boss.eyes).toBe('wide');
+});

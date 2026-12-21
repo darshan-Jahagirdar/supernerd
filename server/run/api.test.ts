@@ -5,7 +5,10 @@ import { POST as inspect } from '../../api/run/inspect.js';
 import { POST as counter } from '../../api/run/counter.js';
 import { content } from '../content/index.js';
 import { Meter } from '../ai/gemini.js';
-import { MockPersona } from '../ai/mock.js';
+import { startThrone, turnThrone } from '../dev/throne.js';
+import { LibraryRetriever } from '../ai/index.js';
+import { GeminiJudge, GeminiPersona } from '../ai/real.js';
+import { MockJudge, MockPersona } from '../ai/mock.js';
 import type { Journal, Run } from './state.js';
 
 const user = crypto.randomUUID();
@@ -325,7 +328,7 @@ it('keeps the hand and expected sequence intact if the mock persona fails', asyn
   expect(run.seq).toBe(request.seq + 1);
 });
 
-it('records each turn\'s actual model cost as spend and stores it with the turn, even past the budget', async () => {
+it("records each turn's actual model cost as spend and stores it with the turn, even past the budget", async () => {
   await post(start, { mode: 'easy' });
   vi.spyOn(Meter.prototype, 'total', 'get').mockReturnValue(0.0042);
   budget = false;
@@ -338,3 +341,92 @@ it('records each turn\'s actual model cost as spend and stores it with the turn,
   expect(recorded).toEqual([0.0042, 0.0042]);
   expect(history).toHaveLength(1);
 });
+
+function throneTest() {
+  vi.stubEnv('NODE_ENV', 'development');
+  vi.stubEnv('VERCEL', undefined);
+  vi.stubEnv('AI_PROVIDER', 'gemini');
+  vi.stubEnv('GEMINI_API_KEY', 'test-only');
+  vi.spyOn(LibraryRetriever.prototype, 'debate').mockImplementation(async (value) => value);
+  vi.spyOn(GeminiJudge.prototype, 'debate').mockImplementation(new MockJudge().debate);
+  vi.spyOn(GeminiPersona.prototype, 'debate').mockImplementation(new MockPersona().debate);
+  return vi.spyOn(console, 'info').mockImplementation(() => {});
+}
+
+it('keeps the dev shortcut out of production, previews, mock mode and ordinary start bodies', async () => {
+  throneTest();
+  await post(start, { mode: 'easy', start: 'throne' }, 400);
+  await post(startThrone, { mode: 'hard' }, 400);
+  await post(startThrone, { mode: 'easy', stage: 'hall' }, 400);
+  expect((await startThrone(new Request('https://example.org'))).status).toBe(401);
+  budget = false;
+  expect(await post(startThrone, { mode: 'easy' }, 503)).toMatchObject({ error: 'budget' });
+  budget = true;
+  capped = true;
+  await post(startThrone, { mode: 'easy' }, 429);
+  vi.stubEnv('AI_PROVIDER', 'mock');
+  expect(await post(startThrone, { mode: 'easy' }, 503)).toEqual({ error: 'gemini_required' });
+  vi.stubEnv('VERCEL', '1');
+  await post(startThrone, { mode: 'easy' }, 404);
+  vi.stubEnv('VERCEL', undefined);
+  vi.stubEnv('NODE_ENV', 'production');
+  await post(startThrone, { mode: 'easy' }, 404);
+  await post(turnThrone, {}, 404);
+});
+
+it.each(['counter', 'thrown_out'])(
+  'plays Easy from the hall to %s with citations and replay-safe metering',
+  async (end) => {
+    const log = throneTest();
+    await post(start, { mode: 'easy' });
+    await post(turnThrone, input('3'), 409);
+    const first = await post(startThrone, { mode: 'easy' });
+    expect(first.lines).toEqual([
+      { speaker: 'boss', text: "Let's get you thrown out of here in a minute." },
+    ]);
+    expect(first.stage).toBe('hall');
+    expect(first.hint).toContain(
+      content.biases.rotating.find((b) => b.id === run.secrets.hint)?.tells[0],
+    );
+    expect(new Set(run.secrets.topics).size).toBe(5);
+    expect(run.secrets.topics.every((id) => /^E[1-7]$/.test(id))).toBe(true);
+    const hand = ['S1', 'S2', 'S3', 'S4'];
+    expect(first.cards.map((c: { id: string }) => c.id)).toEqual(hand);
+    expect(first.cards[0].citations[0].label).toBe('Database label');
+    expect(run.cards_held).toEqual([]);
+    await post(turn, input(''), 409);
+    let reply = await post(turnThrone, input(''));
+    expect(reply.lines[0].text).toContain(currentTopic().question);
+    expect(run.cards_held).toEqual(hand);
+    vi.spyOn(Meter.prototype, 'total', 'get').mockReturnValue(0.005);
+    for (let i = 0; i < 10 && reply.stage === 'debate'; i++) {
+      const bias = end === 'counter' && !i ? run.secrets.hint : undefined;
+      const body = input(argument(bias), i === 0 ? ['S1'] : []);
+      reply = await post(turnThrone, body);
+      expect(await post(turnThrone, body)).toEqual(reply);
+      expect(log).toHaveBeenCalledTimes(i + 1);
+      expect(history.at(-1)?.usage.elapsedMs).toBeGreaterThanOrEqual(0);
+      if (!i) {
+        expect(reply.citations[0].label).toBe('Database label');
+        expect(run.cards_held).toEqual(hand.slice(1));
+        await post(turnThrone, input('reuse', ['S1']), 409);
+        expect(reply.bossState.eyes).toBe(bias ? 'wide' : 'open');
+      }
+    }
+    expect(reply.stage).toBe(end);
+    expect(run.secrets.throne?.usd).toBeCloseTo(run.secrets.turn * 0.005);
+    if (end === 'counter') {
+      expect(run.result).toBe('playtest');
+      expect(reply.next).toBeUndefined();
+      await pick('A', 409);
+    } else {
+      expect(run.secrets.turn).toBe(10);
+      expect(run.ego).toBe(15);
+      expect(reply.lines).toContainEqual({
+        speaker: 'boss',
+        text: "Facts. How quaint. You still don't know me.",
+      });
+      expect(reply.lines.at(-1).text).toContain("Time's up");
+    }
+  },
+);

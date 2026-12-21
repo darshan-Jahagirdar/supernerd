@@ -1,0 +1,130 @@
+body:has(.throne:not([hidden])) header { display: none; }
+.throne:not([hidden]) {
+  --edge: #b496624d;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(25rem, 37vw, 44rem);
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  background: #0c1421;
+}
+.throne canvas { height: 100%; min-height: 0; }
+.throne #status:not(:empty) { background: #080e1bf2; padding: 1rem 0; }
+.throne button, .throne textarea {
+  color: inherit;
+  font: inherit;
+  border-radius: 4px;
+  border: 1px solid var(--edge);
+  background: #131f31;
+}
+.throne button:enabled { cursor: pointer; }
+.throne strong, .throne h2 { color: var(--gold); }
+.throne .round, .throne .reply div {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.throne .argument {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  grid-template-rows: auto 1fr auto;
+  border-left: 1px solid var(--edge);
+  min-height: 0;
+  background: linear-gradient(165deg, #192536, #080e1b 65%);
+}
+.throne .round, .throne .reply, .throne .verdict { padding: clamp(.8rem, 2vw, 2rem); }
+.throne .round { border-bottom: 1px solid var(--edge); font-size: .9rem; }
+.throne .round strong, .throne .exchange strong, .throne .evidence h2 {
+  font: 650 .74rem/1.5 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.throne .exchange {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 0 2vw;
+  min-height: 0;
+}
+.throne details { padding-top: 1rem; color: #c6d4e7; }
+.throne summary { cursor: pointer; color: var(--gold); }
+.throne article { padding: 1.2rem 0; border-bottom: 1px solid var(--edge); }
+.throne article p {
+  margin-top: .5rem;
+  font: clamp(1.15rem, 1.45vw, 1.6rem)/1.42 Georgia, serif;
+  white-space: pre-line;
+}
+.throne article.player strong { color: #aec7ea; }
+.throne article a, .throne .evidence a {
+  display: block;
+  margin-top: .55rem;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .18rem;
+  overflow-wrap: anywhere;
+}
+.throne .reply { border-top: 1px solid var(--edge); }
+.throne .reply p { color: var(--gold); min-height: 1.5em; }
+.throne textarea {
+  display: block;
+  margin: .8rem 0;
+  padding: .8rem;
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+}
+.throne .reply small { color: #b9c8dd; }
+.throne .reply button {
+  padding: .65rem 1.1rem;
+  background: var(--gold);
+  color: #10192a;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.throne .evidence {
+  border-top: 1px solid var(--edge);
+  padding: 1rem 1.4vw 1.4rem;
+  max-height: 35dvh;
+  overflow-y: auto;
+}
+.throne .evidence h2 { margin: 0 0 .75rem; }
+.throne .evidence > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+}
+.throne .evidence button {
+  padding: .7rem;
+  text-align: left;
+  width: 100%;
+  font-size: clamp(.8rem, .93vw, 1rem);
+}
+.throne .evidence small { margin-right: .45rem; color: #b9c8dd; }
+.throne .evidence span { display: block; margin-top: .6rem; }
+.throne button[aria-pressed=true] { background: #3b2b1a; border-color: var(--gold); }
+.throne .spent button { color: #a8b2c4; background: none; }
+.throne .verdict {
+  grid-area: 1 / 1;
+  z-index: 1;
+  align-self: end;
+  text-align: center;
+  padding: 14vh 2rem 9vh;
+  background: linear-gradient(transparent, #080e1bfa 46%);
+}
+.throne:has(.verdict) canvas { grid-area: 1 / 1; }
+.throne:has(.verdict) .argument { grid-template-rows: auto 1fr; }
+.throne .verdict a {
+  display: inline-block;
+  padding: .7rem 1.2rem;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+}
+.throne .verdict h2 { margin: 0; font: 2.1rem/1.2 Georgia, serif; }
+.throne .verdict p { margin: .5rem 0 1.5rem; }
+@media (max-height: 650px) {
+  .throne .round, .throne .reply, .throne .verdict { padding: .6rem 1rem; }
+  .throne textarea { height: 4.5rem; }
+}
+.throne article.player p { font: 1rem/1.5 system-ui, sans-serif; color: #c6d4e7; }
+.throne .reply button:disabled { opacity: .55; }
+.throne button:enabled:hover, .throne :focus-visible { outline: 2px solid var(--gold); }

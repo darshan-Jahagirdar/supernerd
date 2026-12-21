@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "outcome": "counter",
+    "turns": 7,
+    "debateTurns": 6,
+    "bossLines": 9,
+    "over45": 0,
+    "bossWithCitations": 6,
+    "costPerDebateTurn": 0.008047258333333333,
+    "costPerGateTurn": 0,
+    "inputTokens": 49256,
+    "outputTokens": 4115,
+    "totalUsd": 0.04828355
+  },
+  "timings": [
+    {
+      "turn": 1,
+      "elapsedMs": 23440,
+      "usd": 0.00950455
+    },
+    {
+      "turn": 2,
+      "elapsedMs": 31886,
+      "usd": 0.005685900000000001
+    },
+    {
+      "turn": 3,
+      "elapsedMs": 29556,
+      "usd": 0.00830645
+    },
+    {
+      "turn": 4,
+      "elapsedMs": 32055,
+      "usd": 0.009632100000000001
+    },
+    {
+      "turn": 5,
+      "elapsedMs": 24134,
+      "usd": 0.0083327
+    },
+    {
+      "turn": 6,
+      "elapsedMs": 29416,
+      "usd": 0.006821849999999999
+    }
+  ]
+}

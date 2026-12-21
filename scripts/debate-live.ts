@@ -1,11 +1,12 @@
 import { POST as start } from '../api/run/start.js';
 import { POST as turn } from '../api/run/turn.js';
+import { startThrone, turnThrone } from '../server/dev/throne.js';
 import { content } from '../server/content/index.js';
 import { availableTopics } from '../server/run/selection.js';
 import type { Journal, Run } from '../server/run/state.js';
 import { args, usd, writeJson } from './eval-lib.js';
 
-// npm run debate:live -- [--max-usd 1] [--skip-gates]
+// npm run debate:live -- [--max-usd 1] [--skip-gates] or NODE_ENV=development npm run debate:live -- --throne --max-usd 0.20
 // A scripted Easy run through the real API handlers (start, then turn) with the
 // real judge, persona and library retrieval. Only the run's own storage is held in
 // memory: auth, caps, leases, saves and spend records are answered here, so the
@@ -13,6 +14,8 @@ import { args, usd, writeJson } from './eval-lib.js';
 // chunks, match_chunks) and Gemini go out for real. Spend is capped by --max-usd.
 
 const opts = args();
+const throne = opts.flag('throne');
+const timings: { turn: number; elapsedMs: number; usd: number }[] = [];
 if (process.env.AI_PROVIDER === 'mock') throw new Error('debate:live needs the real AI');
 const supabase = new URL(process.env.VITE_SUPABASE_URL ?? 'https://missing.invalid').host;
 const user = crypto.randomUUID();
@@ -98,20 +101,27 @@ const callouts: Record<string, string> = {
 
 const easy = availableTopics(content, 'easy');
 const lines: { turn: number; stage: string; player: string; speaker: string; text: string; words: number; citations: string[]; cost: number }[] = [];
-const say = (s: string) => console.log(s);
+const say = (s: string) => { if (!throne) console.log(s); };
 
 async function step(text: string, cardIds?: string[]) {
   if (spent >= opts.maxUsd) throw new Error(`Stopped at --max-usd ${opts.maxUsd}`);
+  // Leave room for the last judge and persona, including their retries.
+  if (throne && opts.maxUsd - spent < 0.05) throw new Error('Stopped before spend cap');
+  const started = performance.now();
   const before = journals.length;
+  const send = throne ? turnThrone : turn;
   const body = { runId: run.id, seq: run.seq, stage: run.stage, input: { text, via: 'typed' }, cardIds };
   // A 503 leaves the run unchanged, so the same seq can be sent again once.
-  const result = await post(turn, body).catch(async (error: Error) => {
+  const result = await post(send, body).catch(async (error: Error) => {
     if (!error.message.startsWith('HTTP 503')) throw error;
     say(`  (503, retrying the same seq once)`);
-    return post(turn, body);
+    return post(send, body);
   });
   const journal = journals[before];
   const cost = journal?.cost_usd ?? 0;
+  if (journal.stage === 'debate') timings.push({
+    turn: timings.length + 1, elapsedMs: Math.round(performance.now() - started), usd: cost,
+  });
   say(`\n[${journal?.stage}] player: ${text || '(enter)'}`);
   for (const l of result.lines) {
     const words = l.text.split(/\s+/).filter(Boolean).length;
@@ -124,10 +134,10 @@ async function step(text: string, cardIds?: string[]) {
   return result;
 }
 
-const first = await post(start, { mode: 'easy' });
+const first = await post(throne ? startThrone : start, { mode: 'easy' });
 say(`run ${first.runId.slice(0, 8)} · ${first.lines.map((l: { text: string }) => l.text).join(' / ')}`);
-if (opts.flag('skip-gates')) run.stage = 'hall';
-else {
+if (!throne && opts.flag('skip-gates')) run.stage = 'hall';
+else if (!throne) {
   await step('Claim 3 is false. Stark never wields that hammer against Thanos: in Endgame it is Steve Rogers who lifts it and fights Thanos with it.');
   if (stage() === 'tersa')
     await step('Steve Rogers. A soldier frozen in the ice for seventy years wakes up a man out of time, and the shield is how the world still knows him.');
@@ -157,7 +167,10 @@ while (stage() === 'debate') {
       text = `${topic.strong[2]} ${callouts[target]}`;
     }
   }
-  await step(text.slice(0, 600));
+  const card = throne && !followUp && content.souvenirs.find(
+    (s) => run.cards_held.includes(s.id) && !s.sealed && s.topics.includes(topic.id),
+  );
+  await step(text.slice(0, 600), card ? [card.id] : undefined);
 }
 
 const boss = lines.filter((l) => l.speaker === 'boss' && l.stage === 'debate');
@@ -165,7 +178,7 @@ const debateTurns = journals.filter((j) => j.stage === 'debate');
 const gateTurns = journals.filter((j) => ['lauda', 'tersa', 'candela'].includes(j.stage));
 const avg = (js: Journal[]) => (js.length ? js.reduce((n, j) => n + j.cost_usd, 0) / js.length : 0);
 const summary = {
-  outcome: run.result ?? run.stage,
+  outcome: run.stage,
   turns: journals.length,
   debateTurns: debateTurns.length,
   bossLines: boss.length,
@@ -177,5 +190,6 @@ const summary = {
   outputTokens: journals.reduce((n, j) => n + j.usage.outputTokens, 0),
   totalUsd: spent,
 };
-say(`\n${JSON.stringify(summary, null, 2)}`);
-writeJson('evals/debate/last-run.json', { summary, lines });
+console.log(JSON.stringify(summary, null, 2));
+if (throne) writeJson('evals/debate/throne.json', { summary, timings });
+else writeJson('evals/debate/last-run.json', { summary, lines });

@@ -15,8 +15,10 @@ export type Run = {
   seq: number;
   cards_held: string[];
   ego: number;
-  result: Outcome | null;
+  result: Outcome | 'playtest' | null;
   secrets: Selection & {
+    throne?: { hand: string[]; usd: number };
+    listening?: boolean;
     called: string[];
     previous?: string;
     turn: number;
@@ -32,7 +34,7 @@ export type Journal = {
   verdict: unknown;
   deltas: unknown;
   response: Reply;
-  usage: { inputTokens: number; outputTokens: number };
+  usage: { inputTokens: number; outputTokens: number; elapsedMs?: number };
   cost_usd: number;
 };
 export class RunError extends Error {

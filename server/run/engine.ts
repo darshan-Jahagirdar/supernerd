@@ -55,7 +55,7 @@ function prompt(run: Run, gate: Gate): Line {
       };
   }
 }
-export function begin(mode: Mode, recent: string[]) {
+export function begin(mode: Mode, recent: string[], pool = content) {
   const run: Run = {
     id: crypto.randomUUID(),
     mode,
@@ -65,7 +65,7 @@ export function begin(mode: Mode, recent: string[]) {
     cards_held: [],
     result: null,
     secrets: {
-      ...selectRun(content, mode, recent),
+      ...selectRun(pool, mode, recent),
       called: [],
       turn: 0,
       lastClaim: '',
@@ -75,6 +75,11 @@ export function begin(mode: Mode, recent: string[]) {
     },
   };
   return { run, lines: [prompt(run, 'lauda')] };
+}
+
+export function candelaHint(run: Run) {
+  const hint = selected(biases.rotating, run.secrets.hint);
+  return gatekeepers.candela.hintTemplates[0].replace('{tell}', hint.tells[0]);
 }
 
 async function gateTurn(ai: Ai, run: Run, gate: Gate, text: string, response: Reply) {
@@ -88,8 +93,7 @@ async function gateTurn(ai: Ai, run: Run, gate: Gate, text: string, response: Re
   response.lines.push({ speaker: gate, text: await ai.persona.gate(input, passed) });
   if (!passed) response.outcome = finish(run, 'thrown_out');
   else if (gate === 'candela') {
-    const hint = selected(biases.rotating, run.secrets.hint);
-    response.hint = gatekeepers.candela.hintTemplates[0].replace('{tell}', hint.tells[0]);
+    response.hint = candelaHint(run);
     run.stage = 'hall';
   } else {
     run.stage = gate === 'lauda' ? 'tersa' : 'candela';
@@ -130,7 +134,13 @@ async function debate(ai: Ai, run: Run, text: string, ids: string[], response: R
   const verdict = verdictSchema.parse(await ai.judge.debate(input));
   const before = run.ego;
   const score = scoreTurn(
-    { ego: before, called: s.called, active: s.active, core: biases.core.map((b) => b.id) },
+    {
+      ego: before,
+      called: s.called,
+      listening: s.listening,
+      active: s.active,
+      core: biases.core.map((b) => b.id),
+    },
     verdict,
     relevant,
     config.scoring,
@@ -139,16 +149,20 @@ async function debate(ai: Ai, run: Run, text: string, ids: string[], response: R
   const allowed = new Map([...cards, ...input.snippets].map((c) => [c.citation.key, c.citation]));
   response.citations = [...allowed.values()].filter((c) => cited_keys.includes(c.key));
   response.lines.push({ speaker: 'boss', text: reply });
+  const gloat = line('boss-floor-01');
+  if (score.reactions.includes('gloat') && !reply.includes(gloat.text)) response.lines.push(gloat);
   response.reactions = score.reactions;
   response.bossState = score.boss;
   s.lastClaim = reply;
   run.ego = score.ego;
   s.called = score.called;
+  s.listening = score.listening;
   s.turn++;
   if (score.won) {
     response.lines.push(line(boss.keyLines.defeat));
     run.stage = 'counter';
-    response.next = nextAttack(run);
+    if (s.throne) run.result = 'playtest';
+    else response.next = nextAttack(run);
   } else if (s.turn === s.topics.length * 2) {
     response.lines.push(line(boss.keyLines.dismiss));
     response.outcome = finish(run, 'thrown_out');
@@ -198,6 +212,8 @@ export async function advance(run: Run, turn: Turn, meter = new Meter()): Promis
       journal.verdict = await gateTurn(ai, run, run.stage, text, response);
       break;
     case 'hall':
+      // sn_start_run creates an empty hand. Deal on the first leased save.
+      if (run.secrets.throne) run.cards_held = [...run.secrets.throne.hand];
       run.stage = 'debate';
       response.lines.push(ask(run));
       break;
