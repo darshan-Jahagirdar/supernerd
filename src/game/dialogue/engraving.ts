@@ -4,7 +4,7 @@ import { configureTextBuilder, Text } from 'troika-three-text';
 import type { Line } from '../../../shared/api';
 import { safeText } from '../../ui/safeText';
 
-// The site CSP disallows blob workers. Typeset only on changes, never per frame.
+// Keep typesetting on the main thread. Only update when the inscription changes.
 configureTextBuilder({ useWorker: false });
 const prefix = 'anchor_engrave_';
 const limit = 2;
