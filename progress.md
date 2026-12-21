@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P13 is merged. P23★ is next in code. P14, P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P23★ build pushed, awaiting owner playtest. Three full typed runs and owner sign-off are still required. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -47,7 +47,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P20a | Normal content | Claude Code | todo | |
 | P20b | Hard content | Claude Code | todo | |
 | P21 | Normal/Hard cards + counter content | Claude Code | todo | |
-| P23★ | Early playtest: throne encounter on greybox (owner sign-off; unlocks final art) | Codex + You | todo | |
+| P23★ | Early playtest: throne encounter on greybox (awaiting owner playtest) | Codex + You | doing | 2026-12-21 |
 | P22 | Gate slice | Codex | todo | |
 | P24 | Counter round and finale | Codex | todo | |
 | P25a | Voice input | Codex | todo | |
@@ -96,6 +96,14 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P23★ build · Codex (awaiting owner playtest)
+- Pushed `05f0bbf` on `phase/P23-throne-playtest` from `2625113`. No merge. Run `npm run dev`, open `/?start=throne` and sign in with Google. Each start uses one daily run. Click cards, type and press Enter. Esc leaves the text area for 1–4 shortcuts. T returns to typing.
+- Built the authenticated local-only Easy hall start, Candela hint, greybox and seated placeholder, fixed first words, five E1–E7 topics with follow-ups, S1–S4, P17b, ego floor, engraved dialogue, reactions, DB citations, expulsion and “Counter round coming”. Files include `server/dev/`, `server/run/`, `src/game/throne/`, `shared/throne.ts`, Vite config and `scripts/debate-live.ts`.
+- Live measurement in `evals/debate/throne.json` — one scripted early win, six judged turns, **$0.04828355** total, **28.415 s** mean. Turn 1–6 latency in seconds / USD — 23.440 / 0.00950455, 31.886 / 0.00568590, 29.556 / 0.00830645, 32.055 / 0.00963210, 24.134 / 0.00833270, 29.416 / 0.00682185. Real Gemini usage at configured rates, query embedding tokens estimated. Search failed on turns 2 and 6. All six had citations.
+- A18 estimates ~$0.20 for gates plus ten typed turns. This sample skipped gates, used scripted callouts and in-memory auth/run storage with real library reads. Timings include handler work, exclude browser and playback. Owner confirmed promo coverage for this run. Post-run Prepay check and credit expiry pending owner verification.
+- Checks passed — 92 tests, typecheck, lint, build, offline content checks, local HTTP auth rejection and production bundle isolation. Tested both endings, floor, card consumption and retries. Existing Three.js CommonJS and bundle warnings remain. No browser automation.
+- Next — owner plays at least three full typed runs and signs off on wanting another argument. The scripted measurement does not count. If the verdict is negative, log feedback and insert P23-tune before proceeding. Final art remains locked.
 
 ### 2026-12-21 · P13 merged · Codex
 - With owner approval, fast-forwarded `main` to P13 commit `505faed`. All 86 tests, typecheck, lint and build passed on `main`. The existing Three.js CommonJS and bundle-size warnings remain.
