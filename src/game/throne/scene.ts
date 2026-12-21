@@ -10,7 +10,7 @@ import { required } from '../world';
 export async function throneScene(canvas: HTMLCanvasElement, flow: Flow, high: boolean) {
   canvas.setAttribute('aria-label', 'The God of Comics seated on the throne');
   const renderer = new THREE.WebGLRenderer({ canvas });
-  const [{ scene: root }, statue] = await loadAssets(renderer, [
+  const [{ scene: root }, statue] = await loadAssets([
     '/assets/world/greybox.glb',
     '/assets/boss/placeholder.glb',
   ]);

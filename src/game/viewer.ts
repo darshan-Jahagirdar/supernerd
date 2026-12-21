@@ -92,7 +92,7 @@ export async function viewAsset(
   quality: 'High' | 'Low' = 'High',
 ) {
   const paths = Array.isArray(path) ? path : [path];
-  const assets = await loadAssets(renderer, paths);
+  const assets = await loadAssets(paths);
   const model = new THREE.Group();
   const world = assets.find(({ scene }) => scene.getObjectByName('anchor_spawn'))?.scene;
   const mount = world?.getObjectByName('anchor_boss');

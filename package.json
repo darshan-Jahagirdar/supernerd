@@ -32,6 +32,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@gltf-transform/cli": "4.5.1",
     "@types/node": "26.6.12",
     "@types/three": "0.187.0",
     "happy-dom": "21.0.4",

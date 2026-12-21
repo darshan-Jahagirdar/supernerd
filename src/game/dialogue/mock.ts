@@ -20,7 +20,7 @@ export async function mock(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
   const script = atGate ? gate : debate;
   const floor = atGate ? 'gate' : 'throne';
   const renderer = new THREE.WebGLRenderer({ canvas });
-  const [{ scene: root }, statue] = await loadAssets(renderer, [
+  const [{ scene: root }, statue] = await loadAssets([
     '/assets/world/greybox.glb',
     '/assets/boss/placeholder.glb',
   ]);

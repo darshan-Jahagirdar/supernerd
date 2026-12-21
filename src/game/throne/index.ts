@@ -3,8 +3,11 @@ import { safeText } from '../../ui/safeText';
 import type { Flow } from '../flow';
 import { client, PlayError } from './client';
 import { debate } from './debate';
+import { throneRedirect, throneSearch } from './login';
 import { throneScene } from './scene';
 import './throne.css';
+
+const UNAVAILABLE = 'The 3D view is unavailable. You can still debate.';
 
 export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSearchParams) {
   const parent = canvas.closest('main');
@@ -21,10 +24,9 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
     safeText(status, '');
     button.onclick = async () => {
       button.disabled = true;
-      sessionStorage.setItem('throne-login', '1');
       const { error } = await auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: `${location.origin}/` },
+        options: { redirectTo: throneRedirect(query) },
       });
       if (error) {
         button.disabled = false;
@@ -34,15 +36,12 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
     return () => {};
   }
   // Remove the PKCE callback query before providing the replay link.
-  history.replaceState(
-    null,
-    '',
-    query.get('quality') === 'low' ? '/?start=throne&quality=low' : '/?start=throne',
-  );
+  history.replaceState(null, '', `/?${throneSearch(query)}`);
   parent.classList.add('throne');
   // A slow texture download must never hold the debate or its controls hostage.
   // The log is authoritative. Attach the WebGL view whenever it becomes ready.
   let view: Awaited<ReturnType<typeof throneScene>> | undefined;
+  let failed = false;
   const scene: Awaited<ReturnType<typeof throneScene>> = {
     resize: () => view?.resize(),
     react: (state, reactions) => view?.react(state, reactions),
@@ -58,9 +57,10 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
       view.resize();
       if (parent.querySelector('.argument')) safeText(status, '');
     })
-    .catch(() => {
-      if (parent.querySelector('.argument'))
-        safeText(status, 'The 3D view is unavailable. You can still debate.');
+    .catch((error: unknown) => {
+      console.error('Throne 3D view failed to load', error);
+      failed = true;
+      safeText(status, UNAVAILABLE);
     });
   safeText(status, 'Gathering evidence…');
   const start = await client.start().catch((error: unknown) => {
@@ -72,7 +72,7 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
     );
   });
   if (start) {
-    safeText(status, view ? '' : 'You can debate while the throne loads.');
+    safeText(status, failed ? UNAVAILABLE : view ? '' : 'You can debate while the throne loads.');
     debate(parent, flow, scene, client, start);
     scene.resize();
   }

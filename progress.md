@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P23-tune worker CSP deployed. Browser render, console and playtest checks pending. P23★ still needs public playtests and owner sign-off. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P23-tune WebP textures (D23) pushed for architect review. Deployed signed-in render and playtest checks pending. P23★ still needs public playtests and owner sign-off. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -48,7 +48,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P20b | Hard content | Claude Code | todo | |
 | P21 | Normal/Hard cards + counter content | Claude Code | todo | |
 | P23★ | Early playtest: throne encounter on greybox (awaiting owner playtest) | Codex + You | doing | 2026-12-21 |
-| P23-tune | Speed + public throne link + UI fixes (worker CSP deployed, browser verification pending) | Codex | doing | 2026-12-21 |
+| P23-tune | Speed + public throne link + UI fixes (WebP textures, no KTX2; deployed signed-in render pending) | Codex + Claude Code | doing | 2026-12-21 |
 | P22 | Gate slice | Codex | todo | |
 | P24 | Counter round and finale | Codex | todo | |
 | P25a | Voice input | Codex | todo | |
@@ -97,6 +97,19 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P23-tune WebP textures (D23) · Claude Code
+- Root cause (the architect reproduced it): `basis_transcoder.js` builds functions with `new Function` in its blob worker. The CSP has no `'unsafe-eval'`, so the worker died and `loadAsync` never resolved. Owner decision D23: drop KTX2, use WebP.
+- Assets: added `art/webp.mjs`. It decodes each KTX2 top mip with three's Basis transcoder in Node and re-encodes it with sharp (colour, MR and lightmaps as lossy WebP q90; normals near-lossless). Only the images and texture JSON change. The meshopt geometry bytes are copied as they are (decoded-geometry fingerprints identical before and after; gltf-validator reported 0 errors and 0 warnings). `art/pack.mjs` now exports with `gltfpack -tw` and asserts `EXT_texture_webp`. Re-packing a PNG arch passed all its checks (1.15 MB). Added the devDependency `@gltf-transform/cli` **4.5.1** (pinned).
+- MB (bytes/10⁶), before → after: greybox 0.632 → 0.672 · placeholder 0.066 → 0.066 (no textures, file untouched) · arch 1.065 → 1.149 · candela 2.064 → 2.585 · shield 1.785 → 2.153. **Total 5.613 → 6.626 MB** (A5.3: ≤ 50 MB).
+- GPU textures (RGBA8 + mips, gltf-transform estimate): greybox 5.9 · arch 9.8 · candela 16.8 · shield 16.8 = **~49 MB** for all four, against A5.2's 512 MB. The throne scene uses ~5.9 MB. This was ~7.7 MB as KTX2. A 2048² WebP costs ~22 MB, so final art must be checked against A5.2.
+- Client: `src/game/assets.ts` has no `KTX2Loader`, no basis URLs and no renderer argument. The build ships no basis JS or WASM; the only remaining matches are GLTFLoader's own extension-name strings. The throne scene `.catch` now calls `console.error` and shows “The 3D view is unavailable. You can still debate.” at once, before the start resolves, and keeps it after. `main.ts` also logs the error of a failed throne import.
+- CSP (`vercel.json`): the strict `script-src 'self' 'wasm-unsafe-eval'` is unchanged. **Added `blob:` to `connect-src`.** Under the production CSP, GLTFLoader's ImageBitmapLoader `fetch`es embedded images through blob URLs and was blocked: textures failed and meshes rendered white. **Removed `worker-src 'self' blob:`.** With it removed, Vite dev showed no worker attempts on the viewer or `/?mock=debate` (troika `useWorker: false`, meshopt decodes on the main thread, Rapier needs no worker), and the engravings rendered. Caveat: troika's JS SDF fallback, used only if its WebGL SDF path fails, probes for a blob worker. That probe would now be blocked, and the subtitles still show the text.
+- Sign-in: `src/game/throne/login.ts`. `redirectTo` is now `/?start=throne` (plus `quality=low`). Supabase Auth checks the full redirect URL, query included, against the allow-list and strips only the fragment. Until the owner adds the throne URL (or `https://supernerd-git-phase-p23-tune-darshan-jahagirdars-projects.vercel.app/**`) to Supabase → Auth → Redirect URLs, Supabase falls back to the Referer root, which is already allow-listed. There, a same-tab marker restores `start=throne` (and `quality`), so sign-in is never worse than before.
+- Tests: `src/game/assets.test.ts` fails on any shipped GLB with `KHR_texture_basisu` (it failed on the old greybox, then passed) or any client import of KTX2Loader/basis. `csp.test.ts` fails if `script-src` or `default-src` contains `'unsafe-eval'`. `login.test.ts` covers the redirect. `index.test.ts` covers the rejected scene.
+- Checks PASS: 103 tests, typecheck, lint, build and content:check (72 live keys). Existing Three.js CJS and >500 kB bundle warnings remain. Local Vite dev with the exact production CSP as `server.headers`: the viewer showed greybox, candela, arch, shield and placeholder, and `/?mock=debate` (the same greybox + placeholder + engravings as the throne) rendered, with no console errors. The throne itself needs sign-in, so it wasn't loaded locally.
+- Docs (owner-approved): architecture A3, A4.1, A5.3, A12 and D23. The P06/P12 sections of `plan-phases.md` still say KTX2; they're history and were left alone.
+- Pending: after the push, the owner signs in on the preview and confirms the hall, seated boss and engraving render with a clean console. Owner: optionally add the Supabase redirect URL above.
 
 ### 2026-12-21 · Run cap raised to 7 · Claude Code (architect)
 - Owner decision: daily run cap 3 → **7** per account (`content/config.json`, GD-5, A13). The limit message is now count-free. The daily $3 budget kill switch is unchanged.

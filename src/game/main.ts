@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { safeText } from '../ui/safeText';
 import { desktopRequired, Flow } from './flow';
+import { restoreThroneStart } from './throne/login';
 
 function preview(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
   camera.position.set(0, 0.65, 6.5);
@@ -124,10 +125,7 @@ const header = document.querySelector('header');
 const main = document.querySelector('main');
 if (canvas && status && desktop && header && main) {
   const query = new URLSearchParams(location.search);
-  if (query.has('code') && sessionStorage.getItem('throne-login')) {
-    sessionStorage.removeItem('throne-login');
-    query.set('start', 'throne');
-  }
+  restoreThroneStart(query);
   const viewer = import.meta.env.DEV && query.has('viewer');
   const flow = new Flow();
   const pointer = matchMedia('(pointer: fine)');
@@ -148,7 +146,10 @@ if (canvas && status && desktop && header && main) {
           changed = resize;
           resize();
         })
-        .catch(() => safeText(status, 'Unable to load the throne. Check WebGL and reload.'));
+        .catch((error: unknown) => {
+          console.error(error);
+          safeText(status, 'Unable to load the throne. Check WebGL and reload.');
+        });
       return;
     }
     const mode = query?.get('mock');

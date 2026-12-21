@@ -55,7 +55,7 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
   if (!status || !panel || !play || !quality || !stats || !parent)
     throw new Error('Missing walk controls');
   const renderer = new THREE.WebGLRenderer({ canvas });
-  const [{ scene: root }] = await loadAssets(renderer, ['/assets/world/greybox.glb']);
+  const [{ scene: root }] = await loadAssets(['/assets/world/greybox.glb']);
   const world = await createWorld(root);
   const high = query.get('quality') !== 'low';
   const view = renderWorld(renderer, root, high);
@@ -71,7 +71,7 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
   const focus = mount.getWorldPosition(new THREE.Vector3());
   focus.y += 2.5;
   const advance = greyboxStages(flow, world, () => {
-    loadAssets(renderer, ['/assets/boss/placeholder.glb'])
+    loadAssets(['/assets/boss/placeholder.glb'])
       .then(([boss]) => {
         bindBossMaterials(boss.scene);
         mount.add(boss.scene);

@@ -98,7 +98,7 @@ supernerd/
 ├─ evals/                     # golden sets for the judge and prompt-injection tests
 ├─ art/                       # .blend sources (Git LFS), refs, LICENSES.md
 ├─ public/
-│  ├─ assets/                 # exported .glb (+ KTX2 textures)
+│  ├─ assets/                 # exported .glb (meshopt + WebP textures)
 │  └─ audio/                  # pre-generated lines, music, sfx, reverb IR
 └─ data/                      # GITIGNORED: dumps, parsed DBs, chunk JSONL, embeddings, exports
 ```
@@ -144,7 +144,7 @@ supernerd/
 | Fast raycasts (camera wall collision, inspect picking, engraving placement) | **three-mesh-bvh** | MIT | P12, P13, P14 |
 | Bloom, fog, colour grading, vignette | **postprocessing** (pmndrs) | Zlib | P12, P28 |
 | Particles and VFX (lightning, sparks, dust, glass shards, halo embers) | **three.quarks** | MIT | P24 |
-| Loaders and compression | three.js addons (`GLTFLoader`, `KTX2Loader`, `MeshoptDecoder`); `gltfpack` / `gltf-transform` for export | MIT | P06+, P12 |
+| Loaders and compression | three.js addons (`GLTFLoader`, `MeshoptDecoder`); `gltfpack` / `@gltf-transform/cli` for export. **No `KTX2Loader`:** the Basis transcoder needs eval, which the CSP forbids (D23) | MIT | P06+, P12 |
 | 3D text | troika-three-text | MIT | P14 |
 | Tweens | @tweenjs/tween.js | MIT | P14+ |
 | Avatar base and animations | Quaternius / Kenney (CC0); Mixamo clips (free with an Adobe account; check its terms in P10) | CC0 / Mixamo terms | P10 |
@@ -175,7 +175,10 @@ supernerd/
 - A stats overlay (fps, draw calls, triangles) shows in dev builds behind a flag.
 
 ### A5.3 Assets and loading
-- Formats: `.glb` with meshopt compression and KTX2 textures. Loaders: `GLTFLoader` + `MeshoptDecoder` + `KTX2Loader`.
+- Formats: `.glb` with meshopt compression and **WebP textures** (`EXT_texture_webp`). Loaders: `GLTFLoader` + `MeshoptDecoder`.
+  - **Not KTX2/Basis (D23):** the Basis transcoder builds functions with `new Function`, and the CSP has no `'unsafe-eval'` (A14). A test fails if any shipped GLB uses `KHR_texture_basisu`.
+  - WebP decodes to uncompressed RGBA on the GPU (a 1024² texture with mips is ~5.6 MB, a 2048² one ~22 MB). Check the A5.2 budget of 512 MB when final art lands.
+  - The CSP allows `blob:` in `connect-src` and `img-src` because `GLTFLoader` decodes embedded images through blob URLs.
 - **Load in stages:**
   - The bridge, facade, gatekeeper faces and avatar load first: **≤ 20 MB** before control.
   - The hall, boss, souvenirs and relics stream in the background during the gate stages.
@@ -416,7 +419,7 @@ All endpoints:
 - **Export:**
   - glTF 2.0 `.glb`, meters, +Y up, origin at base centre, transforms applied.
   - Naming: `sn_<area>_<object>` for meshes, `col_*` for simple colliders, `anchor_*` for interaction and engraving points.
-- **Textures:** PBR metal/rough. Max 2048² (4096² only for the boss, if the budget allows). KTX2: ETC1S for colour, UASTC for normals. Trim sheets for architecture.
+- **Textures:** PBR metal/rough. Max 2048² (4096² only for the boss, if the budget allows). **WebP** (`EXT_texture_webp`) via `gltfpack -tw` in `art/pack.mjs`, not KTX2/basisu, because the CSP forbids eval and the Basis transcoder needs it (D23). Trim sheets for architecture.
 - **Geometry budgets:** environment ≤ 600k tris total, boss ≤ 150k, each souvenir ≤ 15k, avatar ≤ 40k. Meshopt via `gltfpack`.
 - **Lighting:** static architecture gets Cycles-baked lightmaps (UV2).
 - **The boss, seated, with a minimal rig:**
@@ -546,6 +549,7 @@ All endpoints:
 | D20 | **An early playtest (P23★) on greybox before final art** | Prove the boss is fun before spending on art (Codex's recommendation) |
 | D21 | One shared Supabase project for local, preview and production | Owner decision, 2026-12-20. Treat all connected environments as live (A16). |
 | D22 | Use promotional Gemini credits only. Keep auto-reload off and the monthly project cap at ₹750 alongside the $3 daily app budget. | Owner decision, 2026-12-20. Verify actual deductions before scaling up (A16). |
+| D23 | **WebP textures (`EXT_texture_webp`), not KTX2/basisu.** No `KTX2Loader` or Basis transcoder ships. The CSP keeps no `'unsafe-eval'`. | Owner decision, 2026-12-21. The Basis transcoder (Emscripten embind) builds functions with `new Function` in its worker, so on the deployed CSP the worker died and the throne never loaded. WebP needs no eval. The cost is more GPU memory (uncompressed RGBA) and slightly larger downloads. |
 
 ---
 

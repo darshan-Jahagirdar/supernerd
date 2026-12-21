@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
+import sharp from 'sharp';
 
 const [, , input, output] = process.argv;
 assert(input?.endsWith('.glb') && output?.endsWith('.glb'), 'Expected input.glb output.glb');
@@ -16,7 +17,8 @@ try {
   const path = join(temp, 'packed.glb');
   execFileSync('gltfpack', [
     '-i', input, '-o', path, '-cc', '-ce', 'ext', '-kn', '-km', '-ke',
-    '-tc', '-tu', 'normal', '-tq', '9', '-vp', '16', '-vn', '12', '-vt', '14',
+    // WebP textures, not KTX2: the Basis transcoder needs eval, which the CSP forbids (D23).
+    '-tw', '-tq', '9', '-vp', '16', '-vn', '12', '-vt', '14',
     // Keep helper bounds and morphs in metres on the named nodes.
     ...(blockout ? ['-vpf', '-kv'] : []),
     ...(asset === 'candela' ? ['-si', '0.50', '-se', '0.001'] : []),
@@ -25,7 +27,8 @@ try {
   const end = 20 + data.readUInt32LE(12);
   const gltf = JSON.parse(data.toString('utf8', 20, end));
   assert(gltf.extensionsRequired.includes('EXT_meshopt_compression'));
-  if (asset !== 'placeholder') assert(gltf.extensionsRequired.includes('KHR_texture_basisu'));
+  assert(!gltf.extensionsUsed?.includes('KHR_texture_basisu'), 'KTX2 textures need eval');
+  if (asset !== 'placeholder') assert(gltf.extensionsRequired.includes('EXT_texture_webp'));
   assert(gltf.nodes.some((n) => n.name?.startsWith('sn_')), 'Missing named art node');
   const primitives = gltf.meshes.flatMap((mesh) => mesh.primitives);
   const triangles = primitives.reduce((sum, p) => sum + gltf.accessors[p.indices].count / 3, 0);
@@ -72,25 +75,12 @@ try {
     assert(primitives.every((p) => p.attributes.TEXCOORD_1 !== undefined));
     assert(gltf.materials.some((m) => m.emissiveTexture?.texCoord === 1));
   }
-  // Read the KTX2 Data Format Descriptor to check the actual Basis encoding.
-  const encodings = (gltf.images ?? []).map((image) => {
-    assert.equal(image.mimeType, 'image/ktx2');
-    const start = end + 8 + (gltf.bufferViews[image.bufferView].byteOffset ?? 0);
-    const width = data.readUInt32LE(start + 20);
-    const height = data.readUInt32LE(start + 24);
+  for (const image of gltf.images ?? []) {
+    assert.equal(image.mimeType, 'image/webp');
+    const view = gltf.bufferViews[image.bufferView];
+    const start = end + 8 + (view.byteOffset ?? 0);
+    const { width, height } = await sharp(data.subarray(start, start + view.byteLength)).metadata();
     assert(width <= 2048 && height <= 2048);
-    assert(data.readUInt32LE(start + 40) > 1, 'Missing mipmaps');
-    return data[start + data.readUInt32LE(start + 48) + 12];
-  });
-  function checkTexture(info, encoding) {
-    if (!info) return;
-    const source = gltf.textures[info.index].extensions.KHR_texture_basisu.source;
-    assert.equal(encodings[source], encoding, 'Unexpected KTX2 color model');
-  }
-  for (const mat of gltf.materials) {
-    checkTexture(mat.pbrMetallicRoughness?.baseColorTexture, 163); // ETC1S
-    checkTexture(mat.emissiveTexture, 163);
-    checkTexture(mat.normalTexture, 166); // UASTC
   }
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, data);
