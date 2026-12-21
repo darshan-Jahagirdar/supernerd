@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P13 awaits review on `phase/P13-interaction-cards`. P23★ is next in code after merge. P14, P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P13 is merged. P23★ is next in code. P14, P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -96,6 +96,10 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P13 merged · Codex
+- With owner approval, fast-forwarded `main` to P13 commit `505faed`. All 86 tests, typecheck, lint and build passed on `main`. The existing Three.js CommonJS and bundle-size warnings remain.
+- Next — P23★.
 
 ### 2026-12-21 · P13 · Codex (awaiting review)
 - Done — `npm run dev` → `/?walk` uses local Easy content. E inspects or closes, Enter takes, 1–4 replaces a full slot. Both glass cases play Candela’s line. With an existing hall run and same-origin API, `/?walk&runId=<uuid>` uses authenticated inspect calls. Optional `preview` returns the offer, database citations and held IDs without taking a card.
