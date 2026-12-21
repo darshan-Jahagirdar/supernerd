@@ -479,6 +479,32 @@ SHIP         P28 ─► P29 ─► P30
   - **The owner signs off that they immediately want another argument with him.** If not, log what's wrong and insert `P23-tune` (scoring, persona, rubric) before anything else.
   - **This sign-off unlocks the final art (P07b, P08, P09a/b, P11).**
 
+### P23-tune: Speed + public throne link + UI fixes
+- **Owner:** Codex · **Lane:** code · **Depends on:** the P23★ build (`phase/P23-throne-playtest`, not yet merged). Branch from it.
+- **Why** (owner, 2026-12-21): the owner's local playtest waited **23–32 s per turn** (the P23 log measured a 28 s mean; target A11 ≤ 6 s). The next playtester (the owner's nephew) needs a real link. The owner wants it **public**: any Google account, no invite list.
+- **Read:** AGENTS.md · progress.md (the P23★, P17a, P17b and P05 entries) · A6 (turn) · A7.1 · A7.4 · A11 (latency target) · A13 · A14 · A16 · `server/dev/`, `server/run/`, `server/library/`, `server/ai/`, `src/game/throne/`
+- **Build:**
+  1. **Speed:**
+     - Embed the query once and reuse it for both retrieval sets, and run the alias resolution and both sets **in parallel**.
+     - Give the persona a **minimal thinking budget** and turn the judge's thinking off, keeping P17b's empty-reply retry.
+     - Reuse HTTP connections to Supabase and Gemini.
+     - Find and fix the search failures (2 of 6 turns in P23).
+     - Show the boss's reply text as soon as it's ready. Voice is out of scope.
+  2. **Public throne link:**
+     - Move the throne start out of the Vite dev middleware into a real `/api` route.
+     - **Any signed-in Google account** can start an Easy throne run (gates skipped until P22, as in P23).
+     - Protection comes from the existing caps: 3 runs a day per user, rate limits, and the `DAILY_BUDGET_USD` kill switch.
+     - Vercel deployment protection must not block the link. The Supabase Auth redirect URLs must include it; list any dashboard step for the owner.
+  3. **UI fixes:** the evidence cards cover the debate header and the boss's top line; citations are duplicated (e.g. "Thanos (MCU)" twice). Dedupe by key and by label.
+- **Done when:**
+  - **Median ≤ 8 s and p90 ≤ 12 s per turn** (send → boss text on screen), measured on the **deployed Vercel URL** over ≥ 10 turns, with 0 search failures. Numbers and cost go in the log.
+  - A Google account that **isn't the owner's** can open the URL, sign in and play a full run to a win or a loss.
+  - Caps verified on the deployment: a 4th run that day is refused.
+  - Both UI bugs fixed (before and after screenshots described in the log).
+  - `npm test`, `typecheck`, `lint`, `build` and `content:check` pass.
+- **Not in this phase:** the gates (P22), the counter round (P24), voice (P25).
+- **After it:** the owner shares the URL, and the P23★ sign-off comes from these playtests.
+
 ### P22: Gate slice
 - **Lane:** code · **Depends on:** P23★, P19c
 - **Read:** AGENTS.md · progress.md · GD-5 · GD-7 · A6 (start, turn) · A5.1

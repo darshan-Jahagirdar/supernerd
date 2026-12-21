@@ -47,7 +47,8 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P20a | Normal content | Claude Code | todo | |
 | P20b | Hard content | Claude Code | todo | |
 | P21 | Normal/Hard cards + counter content | Claude Code | todo | |
-| P23★ | Early playtest: throne encounter on greybox (owner sign-off; unlocks final art) | Codex + You | todo | |
+| P23★ | Early playtest: throne encounter on greybox (owner sign-off; unlocks final art) | Codex + You | doing | |
+| P23-tune | Speed + public throne link + UI fixes | Codex | todo | |
 | P22 | Gate slice | Codex | todo | |
 | P24 | Counter round and finale | Codex | todo | |
 | P25a | Voice input | Codex | todo | |
@@ -96,6 +97,17 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · Owner playtest #1 + P23-tune added · Claude Code (architect)
+- The owner played one full local throne run and **won** (core Mjolnir-fear callout, plus a rotating one: the floor lifted).
+- Feedback:
+  1. **Replies took 20+ s** (the P23 log measured 23–32 s).
+  2. The evidence cards cover the debate header and his top line.
+  3. Duplicate citation labels.
+  4. It felt like ego-hunting more than debating. **Owner decision: keep the current scoring** (arguments already supply ~60% of the damage). The owner says they played it as ego-hunting. Revisit after more playtests; candidate fixes are making the boss rebut the player's point before taunting, and a visible per-question point.
+- Decisions (owner): the next playtests are by the owner's nephew on a **public Vercel link** (any Google account, no invite list; caps and the daily budget protect credits). **Codex** does `P23-tune` (speed, public link, UI fixes), added to `plan-phases.md`.
+- P23★ stays **doing**: sign-off after the playtests on the public link. Final art stays locked.
+- Next: Codex P23-tune, branched from `phase/P23-throne-playtest`.
 
 ### 2026-12-21 · P13 merged · Codex
 - With owner approval, fast-forwarded `main` to P13 commit `505faed`. All 86 tests, typecheck, lint and build passed on `main`. The existing Three.js CommonJS and bundle-size warnings remain.
