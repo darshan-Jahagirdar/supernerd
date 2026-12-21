@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P23-tune code pushed, deployed browser checks incomplete. P23★ still needs public playtests and owner sign-off. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P23-tune worker CSP deployed. Browser render, console and playtest checks pending. P23★ still needs public playtests and owner sign-off. Final art stays locked. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -48,7 +48,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P20b | Hard content | Claude Code | todo | |
 | P21 | Normal/Hard cards + counter content | Claude Code | todo | |
 | P23★ | Early playtest: throne encounter on greybox (awaiting owner playtest) | Codex + You | doing | 2026-12-21 |
-| P23-tune | Speed + public throne link + UI fixes | Codex | doing | 2026-12-21 |
+| P23-tune | Speed + public throne link + UI fixes (worker CSP deployed, browser verification pending) | Codex | doing | 2026-12-21 |
 | P22 | Gate slice | Codex | todo | |
 | P24 | Counter round and finale | Codex | todo | |
 | P25a | Voice input | Codex | todo | |
@@ -97,6 +97,12 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P23-tune deployed worker CSP · Codex
+- Owner reported a blocked blob worker on the [Vercel throne](https://supernerd-git-phase-p23-tune-darshan-jahagirdars-projects.vercel.app/?start=throne) and explicitly authorized `worker-src 'self' blob:`. Pushed `e303bae` on `phase/P23-tune`. Other CSP directives unchanged. Removed the production-only KTX2 worker override and build plugin. Troika text layout remains on the main thread.
+- PASS — new `src/game/throne/csp.test.ts` failed before the fix and passed afterward. 95 tests, typecheck, lint, build and content:check (72 live keys) passed. The bundled Basis worker decoded the 1024² and 256² textures in Node.
+- PASS — deployed response CSP matched vercel.json. The page, entry and throne scripts returned 200. Both GLBs, Basis JS/WASM and the local font returned 200 and matched the build byte for byte. WASM served as application/wasm.
+- **Release check for every 3D change** — open the signed-in Vercel URL, confirm the hall, seated boss and engraved text render, and inspect the console for CSP, worker, asset or WebGL errors. Local Vite omits these deployment headers. Render and console verification pending because the owner kept Computer Use stopped. Earlier timing, non-owner and cap checks remain open.
 
 ### 2026-12-21 · P23-tune · Codex
 - Branch `phase/P23-tune` from `origin/phase/P23-throne-playtest` (`8107d40`), no main merge. [Play Easy](https://supernerd-git-phase-p23-tune-darshan-jahagirdars-projects.vercel.app/?start=throne). Code `f41b543`, measurement `997a7b2`.
