@@ -13,7 +13,7 @@ it('returns remaining allowances clamped to zero and refuses a full rolling minu
   const profile = { handle: null, badges: [] };
   rpc
     .mockResolvedValueOnce({ ...profile, runs: 1, library: 3 })
-    .mockResolvedValueOnce({ ...profile, runs: 4, library: 10 })
+    .mockResolvedValueOnce({ ...profile, runs: 8, library: 10 })
     .mockResolvedValueOnce(null);
   expect(await takeApiSlot('a')).toEqual({ ...profile, runsLeft: 6, libraryLeft: 7 });
   expect(await takeApiSlot('a')).toMatchObject({ runsLeft: 0, libraryLeft: 0 });
