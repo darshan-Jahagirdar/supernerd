@@ -439,7 +439,7 @@ All endpoints:
 - **Sign-in:** Google, through Supabase Auth, at the title screen. It's needed to start a run or ask the library.
 - **Handle:** chosen on first sign-in; it appears on the win card. The real Google name is never shown by default.
 - **Caps** (`content/config.json`):
-  - 3 runs a day.
+  - 7 runs a day (raised from 3 by the owner, 2026-12-21).
   - 10 library questions a day.
   - Live TTS ≤ 30 per run.
   - STT fallback ≤ 15 per run.

@@ -51,7 +51,7 @@ it('binds the profile to the verified identity and exposes only public fields', 
   const response = await get();
   expect(response.status).toBe(200);
   expect(response.headers.get('cache-control')).toBe('no-store');
-  expect(await response.json()).toEqual({ handle: null, badges: [], runsLeft: 3, libraryLeft: 10 });
+  expect(await response.json()).toEqual({ handle: null, badges: [], runsLeft: 7, libraryLeft: 10 });
   expect(JSON.parse(String(upstream.mock.calls[1][1]?.body))).toEqual({ p_user: id, p_max: 20 });
 });
 

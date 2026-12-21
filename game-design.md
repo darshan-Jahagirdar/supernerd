@@ -90,7 +90,7 @@ A **run** is one attempt: from the bridge to winning, or to being thrown out.
                                                                    FINALE ──► WIN: Super Nerd + win card
 ```
 
-- **Runs per day:** 3 per account, across all modes. The count resets at midnight UTC.
+- **Runs per day:** 7 per account, across all modes (raised from 3 by the owner, 2026-12-21). The count resets at midnight UTC.
 - **Thrown out:** a short scene of being thrown back over the bridge, a sarcastic line from whoever beat you, and the run count shown.
 - **Returning winners** start seated on the throne in the hall (GD-14). Starting a new run takes them back to the bridge.
 - **The walk is quiet.** The boss says nothing until the throne debate. The gatekeepers (stone faces on the facade) do the talking at the gate.

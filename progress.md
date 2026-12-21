@@ -98,6 +98,11 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 
 ## Log
 
+### 2026-12-21 · Run cap raised to 7 · Claude Code (architect)
+- Owner decision: daily run cap 3 → **7** per account (`content/config.json`, GD-5, A13). The limit message is now count-free. The daily $3 budget kill switch is unchanged.
+- Owner asked to reset their own run count for today (UTC): `usage_daily.runs` set to 0 for the owner's account only. No other rows touched.
+- Committed on `phase/P23-tune` so the preview picks it up.
+
 ### 2026-12-21 · P23-tune deployed worker CSP · Codex
 - Owner reported a blocked blob worker on the [Vercel throne](https://supernerd-git-phase-p23-tune-darshan-jahagirdars-projects.vercel.app/?start=throne) and explicitly authorized `worker-src 'self' blob:`. Pushed `e303bae` on `phase/P23-tune`. Other CSP directives unchanged. Removed the production-only KTX2 worker override and build plugin. Troika text layout remains on the main thread.
 - PASS — new `src/game/throne/csp.test.ts` failed before the fix and passed afterward. 95 tests, typecheck, lint, build and content:check (72 live keys) passed. The bundled Basis worker decoded the 1024² and 256² textures in Node.

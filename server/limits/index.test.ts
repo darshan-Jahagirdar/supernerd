@@ -15,7 +15,7 @@ it('returns remaining allowances clamped to zero and refuses a full rolling minu
     .mockResolvedValueOnce({ ...profile, runs: 1, library: 3 })
     .mockResolvedValueOnce({ ...profile, runs: 4, library: 10 })
     .mockResolvedValueOnce(null);
-  expect(await takeApiSlot('a')).toEqual({ ...profile, runsLeft: 2, libraryLeft: 7 });
+  expect(await takeApiSlot('a')).toEqual({ ...profile, runsLeft: 6, libraryLeft: 7 });
   expect(await takeApiSlot('a')).toMatchObject({ runsLeft: 0, libraryLeft: 0 });
   expect(await takeApiSlot('a')).toBeNull();
   expect(rpc).toHaveBeenCalledWith('sn_api_call', { p_user: 'a', p_max: 20 });
@@ -28,7 +28,7 @@ it('uses daily caps for runs/questions and binds each voice cap to a run', async
   await consume('a', { kind: 'stt', runId: 'r' });
   await consume('a', { kind: 'tts', runId: 'r' });
   expect(rpc.mock.calls).toEqual([
-    ['sn_consume', { p_user: 'a', p_max: 3, p_kind: 'runs', p_run: null }],
+    ['sn_consume', { p_user: 'a', p_max: 7, p_kind: 'runs', p_run: null }],
     ['sn_consume', { p_user: 'a', p_max: 10, p_kind: 'library', p_run: null }],
     ['sn_consume', { p_user: 'a', p_max: 15, p_kind: 'stt', p_run: 'r' }],
     ['sn_consume', { p_user: 'a', p_max: 30, p_kind: 'tts', p_run: 'r' }],
