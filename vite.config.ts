@@ -1,8 +1,34 @@
 /// <reference types="vitest/config" />
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig({
   plugins: [
+    {
+      name: 'same-origin-ktx2-worker',
+      apply: 'build',
+      generateBundle() {
+        // Mirror the worker assembled by KTX2Loader.init from the pinned Three.js
+        // package. Vercel's CSP permits static same-origin workers, not blob URLs.
+        const loader = KTX2Loader as unknown as Record<string, unknown>;
+        const constants = ['EngineFormat', 'EngineType', 'TranscoderFormat', 'BasisFormat'];
+        const worker = String(loader.BasisWorker);
+        if (!worker.includes('addEventListener') || constants.some((key) => !loader[key]))
+          throw new Error('Check the KTX2 worker format after upgrading Three.js');
+        const basis = createRequire(import.meta.url).resolve('three/addons/libs/basis/basis_transcoder.js');
+        this.emitFile({
+          type: 'asset',
+          fileName: 'assets/ktx2-worker.js',
+          source: [
+            ...constants.map((key) => `let _${key} = ${JSON.stringify(loader[key])};`),
+            readFileSync(basis, 'utf8'),
+            worker.slice(worker.indexOf('{') + 1, worker.lastIndexOf('}')),
+          ].join('\n'),
+        });
+      },
+    },
     {
       name: 'local-throne',
       apply: 'serve',
