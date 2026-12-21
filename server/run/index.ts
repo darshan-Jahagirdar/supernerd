@@ -97,11 +97,17 @@ export const postTurn = route(turn.request, (user, input) =>
   ),
 );
 
-export const postInspect = route(look.request, (user, input) =>
-  change(user, input.runId, async (run) => ({
+export const postInspect = route(look.request, async (user, input) => {
+  if (input.preview) {
+    // A read-only offer also restores the hand after a lost response or reload.
+    const run = await loadRun(user, input.runId);
+    const offer = await inspect(run, input);
+    return json(look.response.parse({ ...offer, held: run.cards_held }));
+  }
+  return change(user, input.runId, async (run) => ({
     response: look.response.parse(await inspect(run, input)),
-  })),
-);
+  }));
+});
 
 export const postCounter = route(attack.request, (user, input, receivedAt) =>
   change(user, input.runId, async (run) => ({

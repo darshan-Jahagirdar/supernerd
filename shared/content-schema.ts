@@ -146,7 +146,7 @@ export const souvenirsSchema = z
   .array(
     z.discriminatedUnion('sealed', [
       souvenir.extend({ sealed: z.literal(true), line: id }),
-      souvenir.extend({ sealed: z.literal(false), cards: z.record(modeSchema, card).optional() }),
+      souvenir.extend({ sealed: z.literal(false), cards: z.partialRecord(modeSchema, card).optional() }),
     ]),
   )
   .min(1);

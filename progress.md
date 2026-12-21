@@ -3,7 +3,7 @@
 > Updated at the end of **every** session. Newest log entry on top. Keep entries short and factual.
 
 ## Status
-- **Next phase** — P14 is merged. Next in code is P13, then P23★. P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
+- **Next phase** — P13 awaits review on `phase/P13-interaction-cards`. P23★ is next in code after merge. P14, P18, P16, P17a and P17b are merged. P10 is next in art. P19a is merged and P19b is next in content.
 - **Owner decision (D21):** Use one shared Supabase project, `Supernerd`. Treat shared data as live.
 - **Supabase plugin:** verified Supernerd in Mumbai (`ap-south-1`). The project is healthy and the plugin can list tables in `public`.
 - **Blockers** — None for P16. The P06 licensing caveat remains documented below.
@@ -34,7 +34,7 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 | P10 | Player avatar | Astra | todo | |
 | P11 | Counter-round and finale choreography | Astra | todo | |
 | P12 | Engine core | Codex | done | 2026-12-21 |
-| P13 | Interaction and evidence cards | Codex | todo | |
+| P13 | Interaction and evidence cards | Codex | done | 2026-12-21 |
 | P14 | Engraving, dialogue and reactions | Codex | done | 2026-12-21 |
 | P15 | App schema, auth and caps | Codex | done | 2026-12-20 |
 | P16 | Run engine (no AI) | Codex | done | 2026-12-20 |
@@ -96,6 +96,14 @@ Pre-build review and follow-up on Claude's revisions completed 2026-12-20.
 ```
 
 ## Log
+
+### 2026-12-21 · P13 · Codex (awaiting review)
+- Done — `npm run dev` → `/?walk` uses local Easy content. E inspects or closes, Enter takes, 1–4 replaces a full slot. Both glass cases play Candela’s line. With an existing hall run and same-origin API, `/?walk&runId=<uuid>` uses authenticated inspect calls. Optional `preview` returns the offer, database citations and held IDs without taking a card.
+- Files — `src/game/interaction/`, walk, input, HUD styles, `content/souvenirs.json`, shared schemas, server inspect and validation, tests.
+- Anchors and treatments PASS — Rapier reached 18/18 on the real greybox before the throne trigger. Scene tests checked all 10 treatments. DOM tests covered every blurb, both relics, missing cards and literal markup via `safeText()`.
+- Swaps and limit PASS — a test-only fifth offer replaced the selected slot. The API returned 409 `hand_full` without a drop and preserved all four cards. All 86 tests, typecheck, lint, build and offline content checks passed. Supabase HTTP mocked in tests. No live DB or browser check. Existing Three.js deprecation and bundle-size warnings remain.
+- Decisions — abstract greybox props. Added GD-11 placements and descriptive blurbs for missing S6–S16. Removed S5 and Normal/Hard fixture cards. Only S1–S4 Easy have evidence until later content phases.
+- Next — review P13, then P23★ after merge.
 
 ### 2026-12-21 · P14 merged · Codex
 - With owner approval, fast-forwarded `main` to P14 commit `5709be8`. All 79 tests, typecheck, lint and build passed on `main`. The Three.js CommonJS and bundle-size warnings remain.

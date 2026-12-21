@@ -15,14 +15,6 @@
       "easy": {
         "text": "An aged Steve Rogers, back from returning the Stones, gave his shield to Sam Wilson at the lake and told him to try it on.",
         "chunkKey": "d2a11e20b08da6282e0d429b5871664e1c1240df"
-      },
-      "normal": {
-        "text": "An aged Steve Rogers, back from returning the Stones, gave his shield to Sam Wilson at the lake and told him to try it on.",
-        "chunkKey": "d2a11e20b08da6282e0d429b5871664e1c1240df"
-      },
-      "hard": {
-        "text": "An aged Steve Rogers, back from returning the Stones, gave his shield to Sam Wilson at the lake and told him to try it on.",
-        "chunkKey": "d2a11e20b08da6282e0d429b5871664e1c1240df"
       }
     }
   },
@@ -39,14 +31,6 @@
     "sealed": false,
     "cards": {
       "easy": {
-        "text": "In the cave, Yinsen gave his life so Stark could power the Mark I, and urged him not to waste his life. Stark then stopped making weapons.",
-        "chunkKey": "f710c74517af93deb12c1852b208a14d20da0531"
-      },
-      "normal": {
-        "text": "In the cave, Yinsen gave his life so Stark could power the Mark I, and urged him not to waste his life. Stark then stopped making weapons.",
-        "chunkKey": "f710c74517af93deb12c1852b208a14d20da0531"
-      },
-      "hard": {
         "text": "In the cave, Yinsen gave his life so Stark could power the Mark I, and urged him not to waste his life. Stark then stopped making weapons.",
         "chunkKey": "f710c74517af93deb12c1852b208a14d20da0531"
       }
@@ -67,14 +51,6 @@
       "easy": {
         "text": "The 2014 Thanos admitted his plan failed because survivors never stop remembering, and chose to destroy the whole universe instead.",
         "chunkKey": "5accaae1b76f32c4fe2c938a378d5dea82a72fc4"
-      },
-      "normal": {
-        "text": "The 2014 Thanos admitted his plan failed because survivors never stop remembering, and chose to destroy the whole universe instead.",
-        "chunkKey": "5accaae1b76f32c4fe2c938a378d5dea82a72fc4"
-      },
-      "hard": {
-        "text": "The 2014 Thanos admitted his plan failed because survivors never stop remembering, and chose to destroy the whole universe instead.",
-        "chunkKey": "5accaae1b76f32c4fe2c938a378d5dea82a72fc4"
       }
     }
   },
@@ -92,14 +68,6 @@
       "easy": {
         "text": "The scepter Thanos gave Loki was secretly influencing him, fuelling his hatred of humans and of Thor.",
         "chunkKey": "9097a00ab295be3d5ee9b11462d26cc3d983ff6d"
-      },
-      "normal": {
-        "text": "The scepter Thanos gave Loki was secretly influencing him, fuelling his hatred of humans and of Thor.",
-        "chunkKey": "9097a00ab295be3d5ee9b11462d26cc3d983ff6d"
-      },
-      "hard": {
-        "text": "The scepter Thanos gave Loki was secretly influencing him, fuelling his hatred of humans and of Thor.",
-        "chunkKey": "9097a00ab295be3d5ee9b11462d26cc3d983ff6d"
       }
     }
   },
@@ -112,21 +80,106 @@
     "topics": [
       "E2"
     ],
-    "sealed": false,
-    "cards": {
-      "easy": {
-        "text": "Thanos reversed time to restore the Mind Stone.",
-        "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
-      },
-      "normal": {
-        "text": "Thanos reversed time to restore the Mind Stone.",
-        "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
-      },
-      "hard": {
-        "text": "Thanos reversed time to restore the Mind Stone.",
-        "chunkKey": "bddb1b794d129b174954974f45d42b2b755085d6"
-      }
-    }
+    "sealed": false
+  },
+  {
+    "id": "S6",
+    "name": "Black Panther’s mask",
+    "anchor": "anchor_souvenir_06",
+    "treatment": "Neutral",
+    "blurb": "The mask sits on the bottom shelf, directly opposite the Gauntlet.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S7",
+    "name": "Cyclops’ visor",
+    "anchor": "anchor_souvenir_07",
+    "treatment": "Neutral",
+    "blurb": "A narrow red lens runs the width of the visor.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S8",
+    "name": "Wolverine’s claws",
+    "anchor": "anchor_souvenir_08",
+    "treatment": "Neutral",
+    "blurb": "Three adamantium claws lie side by side.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S9",
+    "name": "Magneto’s helmet",
+    "anchor": "anchor_souvenir_09",
+    "treatment": "Polished",
+    "blurb": "The rim of the helmet has been buffed to a mirror finish.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S10",
+    "name": "Cerebro helmet",
+    "anchor": "anchor_souvenir_10",
+    "treatment": "Turned",
+    "blurb": "Only the back of the helmet is visible from the aisle.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S11",
+    "name": "Gambit’s cards",
+    "anchor": "anchor_souvenir_11",
+    "treatment": "Neutral",
+    "blurb": "A fan of playing cards rests on the lower shelf.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S12",
+    "name": "Phoenix emblem",
+    "anchor": "anchor_souvenir_12",
+    "treatment": "Veiled",
+    "blurb": "A dark cloth hides the wings of the Phoenix.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S13",
+    "name": "Doom’s mask",
+    "anchor": "anchor_souvenir_13",
+    "treatment": "Shrine",
+    "blurb": "The mask gleams on a shrine of its own. Even the Gauntlet gets less care.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S14",
+    "name": "Ultimate Nullifier",
+    "anchor": "anchor_souvenir_14",
+    "treatment": "Caged",
+    "blurb": "Even here, the Nullifier is kept behind bars.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S15",
+    "name": "Silver Surfer’s board",
+    "anchor": "anchor_souvenir_15",
+    "treatment": "Neutral",
+    "blurb": "The long silver board takes up the end of the shelf.",
+    "topics": [],
+    "sealed": false
+  },
+  {
+    "id": "S16",
+    "name": "Fantastic Four badge",
+    "anchor": "anchor_souvenir_16",
+    "treatment": "Corner",
+    "blurb": "The “4” lies discarded in a corner, far from the shrine.",
+    "topics": [],
+    "sealed": false
   },
   {
     "id": "Mjolnir",

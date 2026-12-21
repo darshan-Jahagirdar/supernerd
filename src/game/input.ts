@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 
-type Action = 'inspect' | 'talk-start' | 'talk-end' | 'type' | 1 | 2 | 3 | 4;
+type Action = 'inspect' | 'take' | 'talk-start' | 'talk-end' | 'type' | 1 | 2 | 3 | 4;
 const actions = new Map<string, Action>([
   ['KeyE', 'inspect'],
+  ['Enter', 'take'],
   ['KeyV', 'talk-start'],
   ['KeyT', 'type'],
   ['Digit1', 1],

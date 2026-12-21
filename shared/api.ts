@@ -78,8 +78,17 @@ export const api = {
     }),
   },
   'POST /api/run/inspect': {
-    request: z.strictObject({ runId, souvenirId: id, dropCardId: id.optional() }),
-    response: z.strictObject({ card: card.optional(), line: lineSchema.optional() }),
+    request: z.strictObject({
+      runId,
+      souvenirId: id,
+      dropCardId: id.optional(),
+      preview: z.boolean().optional(),
+    }),
+    response: z.strictObject({
+      card: card.optional(),
+      line: lineSchema.optional(),
+      held: z.array(id).max(4).optional(),
+    }),
   },
   'POST /api/run/counter': {
     request: z.strictObject({

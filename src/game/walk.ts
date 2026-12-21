@@ -5,6 +5,9 @@ import { bindBossMaterials } from './bossMaterials';
 import { cameraRig } from './camera';
 import type { Flow } from './flow';
 import { walkInput } from './input';
+import { placeDisplays } from './interaction/displays';
+import { localInspect, runInspect } from './interaction/inspect';
+import { evidencePanel } from './interaction/panel';
 import { renderWorld } from './render';
 import { createWorld, required, tick } from './world';
 
@@ -48,12 +51,21 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
   const play = document.querySelector<HTMLButtonElement>('#play');
   const quality = document.querySelector<HTMLButtonElement>('#quality');
   const stats = document.querySelector<HTMLElement>('#stats');
-  if (!status || !panel || !play || !quality || !stats) throw new Error('Missing walk controls');
+  const parent = canvas.closest('main');
+  if (!status || !panel || !play || !quality || !stats || !parent)
+    throw new Error('Missing walk controls');
   const renderer = new THREE.WebGLRenderer({ canvas });
   const [{ scene: root }] = await loadAssets(renderer, ['/assets/world/greybox.glb']);
   const world = await createWorld(root);
   const high = query.get('quality') !== 'low';
   const view = renderWorld(renderer, root, high);
+  const nearest = placeDisplays(root);
+  const runId = query.get('runId');
+  const mode = query.get('mode');
+  const evidence = evidencePanel(
+    parent,
+    runId ? runInspect(runId) : localInspect(mode === 'normal' || mode === 'hard' ? mode : 'easy'),
+  );
   const rig = cameraRig(view.camera, root);
   const mount = required(root, 'anchor_boss');
   const focus = mount.getWorldPosition(new THREE.Vector3());
@@ -73,7 +85,9 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
   let paused = true;
   const input = walkInput(
     canvas,
-    rig.look,
+    (dx, dy) => {
+      if (!evidence.open) rig.look(dx, dy);
+    },
     (value, failed) => {
       if (benchmark) return;
       safeText(status, failed ? 'Focus this tab and allow pointer lock to walk.' : '');
@@ -84,7 +98,13 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
         safeText(play, 'Resume walk');
       }
     },
-    (action) => safeText(status, action === 'talk-end' ? '' : `Input · ${action}`),
+    (action) => {
+      if (action === 'inspect' || action === 'take' || typeof action === 'number') {
+        if (!paused && flow.stage === 'HALL') void evidence.press(action);
+      } else if (!evidence.open) {
+        safeText(status, action === 'talk-end' ? '' : `Input · ${action}`);
+      }
+    },
   );
   play.onclick = input.start;
   if (!benchmark) canvas.onclick = input.start;
@@ -117,7 +137,7 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
       flow.accept({ stage: 'BRIDGE' });
       paused = false;
     }
-    if (!paused) {
+    if (!paused && !evidence.open) {
       accumulator += dt;
       while (accumulator >= tick && flow.stage !== 'DEBATE') {
         const open =
@@ -137,6 +157,8 @@ export async function walk(canvas: HTMLCanvasElement, flow: Flow, query: URLSear
         }
       }
     }
+    const searching = !paused && !benchmark && flow.stage === 'HALL';
+    evidence.update(searching, searching ? nearest(world.position) : undefined, dt);
     view.avatar.position.lerpVectors(previous, world.position, accumulator / tick);
     view.avatar.visible = rig.update(view.avatar.position) > 0.7;
     view.draw(dt);

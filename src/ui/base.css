@@ -225,3 +225,88 @@ aside.comparison label { width: auto; }
   pointer-events: none;
 }
 header[hidden] { display: none; }
+
+.evidence {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  --ink: #080e1bf5;
+}
+.evidence ol {
+  position: absolute;
+  bottom: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(76vw, 58rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .5rem;
+}
+.evidence li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .8rem;
+  min-height: 2.5rem;
+  font: 1rem/1.2 Georgia, serif;
+  color: #b5bfd1;
+  background: #080e1bdf;
+  border: 1px solid #52617a;
+}
+.evidence kbd {
+  padding: .2rem .45rem;
+  font: 600 .78rem system-ui, sans-serif;
+  border: 1px solid #81899b;
+}
+.evidence .filled { color: #fff3db; border-top-color: var(--gold); }
+.filled kbd { color: var(--gold); border-color: currentColor; }
+.swapping .filled { border-color: var(--gold); }
+.swapping kbd { background: var(--gold); color: #080e1b; }
+.proximity, .relic-line, .inspection {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .7rem 1.3rem;
+  text-align: center;
+  background: var(--ink);
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 .8rem 2rem #080e1b40;
+}
+.proximity, .relic-line {
+  bottom: calc(6vh + 5rem);
+  width: max-content;
+  max-width: min(70vw, 42rem);
+}
+.relic-line strong, .inspection small {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .75rem;
+  color: var(--gold);
+}
+.relic-line strong { margin-right: 1em; }
+.inspection {
+  top: 43%;
+  transform: translate(-50%, -50%);
+  padding: clamp(1rem, 3vh, 2rem) 2rem;
+  width: min(60vw, 32rem);
+  max-height: calc(80dvh - 8rem);
+  overflow: auto;
+}
+.inspection .item-name {
+  font: normal clamp(1.6rem, 3.5vh, 2.35rem)/1.1 Georgia, serif;
+  margin: .35rem 0 .8rem;
+}
+.offer:not(:empty) {
+  margin-top: 1.25rem;
+  text-align: left;
+  background: #182237;
+  padding: .85rem 1.2rem;
+  border-left: 2px solid var(--gold);
+}
+.offer .fact { margin-top: .25rem; font: 1.1rem/1.45 Georgia, serif; }
+.offer cite { display: block; margin-top: .5rem; color: #bdcbe2; font-size: .87rem; }
+.instruction { margin: 1rem 0 .25rem; color: var(--gold); font-weight: 650; }

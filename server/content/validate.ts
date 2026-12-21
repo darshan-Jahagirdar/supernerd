@@ -84,7 +84,7 @@ export function validateContent(c: Content, anchors: Set<string>) {
         }
       }
     for (const s of items.values())
-      if (!s.sealed && s.cards) requireKey(s.cards[mode].chunkKey, mode);
+      if (!s.sealed && s.cards?.[mode]) requireKey(s.cards[mode].chunkKey, mode);
     for (const attack of index(c.counters[mode], `counters ${mode}`).values()) {
       if (items.get(attack.souvenirId)?.sealed !== false)
         throw new Error(`Invalid attack ${attack.id}`);

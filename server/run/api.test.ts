@@ -216,22 +216,53 @@ it('loses after all ten perfect core-only arguments at 15 and replays the termin
   expect(await post(turn, last)).toEqual(response);
   expect(history).toHaveLength(15);
 });
-it('restricts inspection, swaps four cards, consumes once and cites only supplied DB keys', async () => {
+it('never drops a card for a blurb or sealed glass, including missing modes', async () => {
+  await hall();
+  await look('S1');
+  for (const item of content.souvenirs) {
+    if (!item.sealed && item.cards?.easy) continue;
+    const result = await look(item.id);
+    expect(result.card).toBeUndefined();
+    expect(result.line.text).toBe(
+      item.sealed ? content.lines.find((l) => l.id === item.line)?.text : item.blurb,
+    );
+    await look(item.id, 'S1', 409);
+    expect(run.cards_held).toEqual(['S1']);
+  }
+  run.mode = 'hard';
+  run.cards_held = [];
+  expect((await look('S1')).card).toBeUndefined();
+  expect(run.cards_held).toEqual([]);
+});
+
+it('restricts inspection, swaps four cards, consumes once and cites only supplied DB keys', async ({
+  onTestFinished,
+}) => {
+  const key = content.souvenirs[0];
+  if (key.sealed || !key.cards?.easy) throw new Error('Missing fixture');
+  // Exercise a fifth offer without shipping a placeholder as evidence.
+  content.souvenirs.push({ ...key, id: 'extra' });
+  onTestFinished(() => {
+    content.souvenirs.pop();
+  });
   await hall();
   expect((await look('Mjolnir')).card).toBeUndefined();
   expect((await look('Stormbreaker')).line.speaker).toBe('candela');
   for (const id of ['S1', 'S1', 'S2', 'S3', 'S4']) expect((await look(id)).card.id).toBe(id);
-  await look('S5', undefined, 409);
-  await look('S5', 'not-held', 409);
-  await look('S5', 'S2');
-  expect(run.cards_held).toEqual(['S1', 'S3', 'S4', 'S5']);
+  const offer = await post(inspect, { runId: run.id, souvenirId: 'extra', preview: true });
+  expect(offer.card.citations[0].label).toBe('Database label');
+  expect(offer.held).toEqual(['S1', 'S2', 'S3', 'S4']);
+  expect(run.cards_held).toEqual(['S1', 'S2', 'S3', 'S4']);
+  expect(await look('extra', undefined, 409)).toEqual({ error: 'hand_full' });
+  await look('extra', 'not-held', 409);
+  expect(run.cards_held).toEqual(['S1', 'S2', 'S3', 'S4']);
+  await look('extra', 'S2');
+  expect(run.cards_held).toEqual(['S1', 'S3', 'S4', 'extra']);
   await answer('enter');
   await look('S2', undefined, 409);
   await post(turn, input('test', ['S2']), 409);
   await post(turn, input('test', ['S1', 'S1']), 409);
   const request = input(`  argument\u0000${'x'.repeat(800)}`, ['S1']);
-  const key = content.souvenirs[0];
-  if (key.sealed || !key.cards) throw new Error('Missing fixture');
   vi.spyOn(MockPersona.prototype, 'debate').mockResolvedValueOnce({
     reply: 'Reply',
     tone: 'neutral',
@@ -242,7 +273,7 @@ it('restricts inspection, swaps four cards, consumes once and cites only supplie
     { key: key.cards.easy.chunkKey, label: 'Database label', url: 'https://example.org/page' },
   ]);
   expect(history.at(-1)?.input_text).toBe(`argument${'x'.repeat(592)}`);
-  expect(run.cards_held).toEqual(['S3', 'S4', 'S5']);
+  expect(run.cards_held).toEqual(['S3', 'S4', 'extra']);
   expect(await post(turn, request)).toEqual(result);
   await post(turn, input('reuse', ['S1']), 409);
   expect(run.secrets.turn).toBe(1);
