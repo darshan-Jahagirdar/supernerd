@@ -1,9 +1,9 @@
 import type { Connect } from 'vite';
-import { startThrone, turnThrone } from './throne.js';
+import { startThrone, turnThrone } from '../run/throne.js';
 
 const routes = new Map([
-  ['POST /api/dev/throne/start', startThrone],
-  ['POST /api/dev/throne/turn', turnThrone],
+  ['POST /api/throne/start', startThrone],
+  ['POST /api/throne/turn', turnThrone],
 ]);
 
 export const devApi: Connect.NextHandleFunction = async (req, res, next) => {

@@ -27,6 +27,7 @@
     "three-mesh-bvh": "0.10.1",
     "three.quarks": "0.18.0",
     "troika-three-text": "0.54.0",
+    "undici": "7.30.5",
     "zod": "4.6.7"
   },
   "devDependencies": {

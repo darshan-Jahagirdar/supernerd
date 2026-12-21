@@ -153,3 +153,18 @@ it('maps keys to database citations and evidence packs, refusing out-of-mode key
   ]);
   expect(await evidencePack(topic, 'hard', 'boss')).toEqual([]);
 });
+
+it('overlaps aliases with one full-text embedding and bounds keyword work on long turns', async () => {
+  const text = Array.from({ length: 80 }, (_, i) => `word${i}`).join(' ');
+  let finish!: (result: { vector: number[] }) => void;
+  const embedQuery = vi.fn(() => new Promise((resolve) => { finish = resolve; }));
+  const result = retrieve(text, 'easy', { gemini: { embedQuery } as unknown as Gemini });
+  await vi.waitFor(() => expect(calls.filter((c) => c.path === 'aliases').length).toBeGreaterThan(2));
+  expect(calls.every((c) => c.path === 'aliases' && c.query.toString().length < 3500)).toBe(true);
+  expect(embedQuery).toHaveBeenCalledExactlyOnceWith(text, undefined);
+  finish({ vector: [0.6, 0.8] });
+  await result;
+  const matches = calls.filter((c) => c.path === 'rpc/match_chunks');
+  expect(matches.map((c) => c.body.mode).sort()).toEqual(['easy', 'hard']);
+  for (const { body } of matches) expect(String(body.query_text).split(' ').length).toBeLessThanOrEqual(2);
+});

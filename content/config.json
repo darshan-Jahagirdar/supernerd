@@ -31,11 +31,11 @@
   "tiers": {
     "judge": {
       "model": "gemini-3.1-flash-lite",
-      "thinkingLevel": "LOW"
+      "thinkingBudget": 0
     },
     "persona": {
       "model": "gemini-3.8-flash",
-      "thinkingLevel": "LOW"
+      "thinkingBudget": 128
     },
     "embedding": {
       "model": "gemini-embedding-001",

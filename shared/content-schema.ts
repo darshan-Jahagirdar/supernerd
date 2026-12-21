@@ -15,11 +15,9 @@ const distinct = (items: string[]) => new Set(items).size === items.length;
 const ids = z.array(id).refine(distinct);
 const positive = z.int().positive();
 const amount = z.number().nonnegative();
-// thinkingLevel: optional Gemini thinking level for the tier (LOW keeps short
-// persona replies from coming back as thinking only). Models differ in the levels they accept.
 const tier = z.strictObject({
   model: text,
-  thinkingLevel: z.enum(['MINIMAL', 'LOW', 'MEDIUM', 'HIGH']).optional(),
+  thinkingBudget: z.int().nonnegative().optional(),
 });
 const rate = z.strictObject({ inputPerMillion: amount, outputPerMillion: amount });
 export const configSchema = z.strictObject({

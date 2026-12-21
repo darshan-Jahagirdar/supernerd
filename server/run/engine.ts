@@ -1,3 +1,4 @@
+import { distinctCitations } from '../../shared/throne.js';
 import type { Line } from '../../shared/api.js';
 import type { Gate, Mode } from '../../shared/content-schema.js';
 import { verdictSchema, type DebateInput, type GateInput } from '../ai/contracts.js';
@@ -146,8 +147,9 @@ async function debate(ai: Ai, run: Run, text: string, ids: string[], response: R
     config.scoring,
   );
   const { reply, cited_keys } = await ai.persona.debate(input, verdict, score.reactions);
-  const allowed = new Map([...cards, ...input.snippets].map((c) => [c.citation.key, c.citation]));
-  response.citations = [...allowed.values()].filter((c) => cited_keys.includes(c.key));
+  response.citations = distinctCitations(
+    [...cards, ...input.snippets].map((s) => s.citation).filter((c) => cited_keys.includes(c.key)),
+  );
   response.lines.push({ speaker: 'boss', text: reply });
   const gloat = line('boss-floor-01');
   if (score.reactions.includes('gloat') && !reply.includes(gloat.text)) response.lines.push(gloat);

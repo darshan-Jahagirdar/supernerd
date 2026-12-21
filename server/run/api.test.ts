@@ -5,7 +5,8 @@ import { POST as inspect } from '../../api/run/inspect.js';
 import { POST as counter } from '../../api/run/counter.js';
 import { content } from '../content/index.js';
 import { Meter } from '../ai/gemini.js';
-import { startThrone, turnThrone } from '../dev/throne.js';
+import { POST as startThrone } from '../../api/throne/start.js';
+import { POST as turnThrone } from '../../api/throne/turn.js';
 import { LibraryRetriever } from '../ai/index.js';
 import { GeminiJudge, GeminiPersona } from '../ai/real.js';
 import { MockJudge, MockPersona } from '../ai/mock.js';
@@ -343,8 +344,8 @@ it("records each turn's actual model cost as spend and stores it with the turn, 
 });
 
 function throneTest() {
-  vi.stubEnv('NODE_ENV', 'development');
-  vi.stubEnv('VERCEL', undefined);
+  vi.stubEnv('NODE_ENV', 'production');
+  vi.stubEnv('VERCEL', '1');
   vi.stubEnv('AI_PROVIDER', 'gemini');
   vi.stubEnv('GEMINI_API_KEY', 'test-only');
   vi.spyOn(LibraryRetriever.prototype, 'debate').mockImplementation(async (value) => value);
@@ -353,7 +354,7 @@ function throneTest() {
   return vi.spyOn(console, 'info').mockImplementation(() => {});
 }
 
-it('keeps the dev shortcut out of production, previews, mock mode and ordinary start bodies', async () => {
+it('requires auth, Easy, budget, daily allowance and Gemini on the public route', async () => {
   throneTest();
   await post(start, { mode: 'easy', start: 'throne' }, 400);
   await post(startThrone, { mode: 'hard' }, 400);
@@ -366,12 +367,11 @@ it('keeps the dev shortcut out of production, previews, mock mode and ordinary s
   await post(startThrone, { mode: 'easy' }, 429);
   vi.stubEnv('AI_PROVIDER', 'mock');
   expect(await post(startThrone, { mode: 'easy' }, 503)).toEqual({ error: 'gemini_required' });
-  vi.stubEnv('VERCEL', '1');
-  await post(startThrone, { mode: 'easy' }, 404);
-  vi.stubEnv('VERCEL', undefined);
-  vi.stubEnv('NODE_ENV', 'production');
-  await post(startThrone, { mode: 'easy' }, 404);
-  await post(turnThrone, {}, 404);
+  await post(turnThrone, {}, 503);
+  vi.stubEnv('AI_PROVIDER', 'gemini');
+  expect((await turnThrone(new Request('https://example.org'))).status).toBe(401);
+  vi.stubGlobal('fetch', async () => Response.json({id: user, app_metadata: {provider: 'email'}}));
+  await post(startThrone, { mode: 'easy' }, 401);
 });
 
 it.each(['counter', 'thrown_out'])(

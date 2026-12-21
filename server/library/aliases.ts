@@ -90,16 +90,28 @@ export async function resolveEntities(text: string, mode: Mode): Promise<Match[]
   const found = phrases(text);
   if (!found.length) return [];
   const allowed = modes.slice(0, modes.indexOf(mode) + 1);
-  const { data, error } = await createServiceClient()
-    .from('aliases')
-    .select('alias_norm,entity_id,weight')
-    .in(
-      'alias_norm',
-      found.map((p) => p.text),
-    )
-    .in('mode_min', allowed)
-    .order('weight', { ascending: false })
-    .limit(1000);
-  if (error) throw error;
-  return pick(found, aliasRows.parse(data));
+  // PostgREST encodes the IN list into a URL. Keep even a 600-character
+  // argument with many overlapping phrases below proxy request-line limits.
+  const batches: string[][] = [];
+  let size = 0;
+  for (const p of found) {
+    if (!size || size + p.text.length + 3 > 3000) {
+      batches.push([]);
+      size = 0;
+    }
+    batches[batches.length - 1].push(p.text);
+    size += p.text.length + 3;
+  }
+  const rows = await Promise.all(batches.map(async (batch) => {
+    const { data, error } = await createServiceClient()
+      .from('aliases')
+      .select('alias_norm,entity_id,weight')
+      .in('alias_norm', batch)
+      .in('mode_min', allowed)
+      .order('weight', { ascending: false })
+      .limit(1000);
+    if (error) throw error;
+    return aliasRows.parse(data);
+  }));
+  return pick(found, rows.flat());
 }

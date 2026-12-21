@@ -1,4 +1,4 @@
-import { type GenerateContentResponse, ThinkingLevel } from '@google/genai';
+import type { GenerateContentResponse } from '@google/genai';
 import { z } from 'zod';
 import type { Reaction } from '../../shared/content-schema.js';
 import { content } from '../content/index.js';
@@ -33,8 +33,8 @@ import {
 // Every call's usage goes to the turn's Meter, which the route records as spend.
 
 function thinking(tier: 'judge' | 'persona') {
-  const level = content.config.tiers[tier].thinkingLevel;
-  return level ? { thinkingConfig: { thinkingLevel: ThinkingLevel[level] } } : {};
+  const { thinkingBudget } = content.config.tiers[tier];
+  return thinkingBudget === undefined ? {} : { thinkingConfig: { thinkingBudget } };
 }
 
 function parseJson(response: GenerateContentResponse) {
@@ -142,7 +142,7 @@ export class GeminiPersona implements Persona {
     private readonly random: () => number = Math.random,
   ) {}
 
-  // Temperature ≈ 0.8 with a capped thinking level. If the text still comes back
+  // Temperature ≈ 0.8 with a small thinking budget. If the text still comes back
   // empty (all thinking), retry once with thinking off; then the caller falls back.
   private async speak(system: string, prompt: string, schema: object) {
     const base = {

@@ -10,14 +10,14 @@ const errors: Record<string, string> = {
   budget: 'The God of Comics is resting. Come back tomorrow.',
   run_limit: 'You’ve used today’s three runs. Come back tomorrow.',
   rate_limit: 'Too many requests. Wait a minute and try again.',
-  gemini_required: 'This playtest needs Gemini on the development server.',
+  gemini_required: 'The debate service is unavailable. Try again later.',
   run_unavailable: 'Your last turn may still be processing. Wait a moment, then retry.',
 };
 
 async function post(action: 'start' | 'turn', body: unknown) {
   const { data } = await auth.getSession();
   if (!data.session) throw new PlayError(errors.unauthorized);
-  const response = await fetch(`/api/dev/throne/${action}`, {
+  const response = await fetch(`/api/throne/${action}`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${data.session.access_token}`,

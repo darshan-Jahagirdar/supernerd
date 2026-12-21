@@ -4,7 +4,7 @@ import { content } from '../content/index.js';
 import { createServiceClient } from '../db/service.js';
 import type { Snippet } from '../ai/contracts.js';
 import { createGemini, type Gemini, type Meter } from '../ai/gemini.js';
-import { resolveEntities, type Match } from './aliases.js';
+import { phrases, resolveEntities, type Match } from './aliases.js';
 import { citations, snippets } from './citations.js';
 
 export type Retrieved = Snippet & { mode: Mode; section: string; score: number };
@@ -57,8 +57,7 @@ export function merge(byEntity: MatchRow[], plain: MatchRow[], mode: Mode, k: nu
   return out;
 }
 
-async function search(vector: number[], text: string, mode: Mode, k: number) {
-  const entities = await resolveEntities(text, mode);
+async function search(vector: number[], text: string, mode: Mode, k: number, entities: Match[]) {
   const ids = entities.map((e) => e.entityId);
   const [byEntity, plain] = await Promise.all([
     ids.length ? matchChunks(vector, text, mode, ids, k) : Promise.resolve([]),
@@ -95,10 +94,27 @@ export async function retrieve(
   opts: { gemini?: Gemini; meter?: Meter; k?: number } = {},
 ): Promise<Retrieval> {
   const k = opts.k ?? content.config.retrieval.k;
-  const { vector } = await (opts.gemini ?? createGemini()).embedQuery(text, opts.meter);
+  const all = modes[modes.length - 1];
+  // Start both mode-aware alias lookups alongside the single paid embedding.
+  // If an alias lookup fails, still await the embedding so the meter is complete.
+  const aliases = resolveEntities(text, mode);
+  const [embedding, local, global] = await Promise.allSettled([
+    (opts.gemini ?? createGemini()).embedQuery(text, opts.meter),
+    aliases,
+    mode === all ? aliases : resolveEntities(text, all),
+  ]);
+  if (embedding.status === 'rejected') throw embedding.reason;
+  if (local.status === 'rejected') throw local.reason;
+  if (global.status === 'rejected') throw global.reason;
+
+  // Migration 104 expands every combination of keyword terms (255 at eight,
+  // only three at two). Keep full text for semantic search and entity resolution.
+  const keywords = phrases(text, 1, 2).map((p) => p.text).join(' ');
+  const { vector } = embedding.value;
+  const filtered = search(vector, keywords, mode, k, local.value);
   const [persona, judge] = await Promise.all([
-    search(vector, text, mode, k),
-    search(vector, text, modes[modes.length - 1], k),
+    filtered,
+    mode === all ? filtered : search(vector, keywords, all, k, global.value),
   ]);
   return { entities: persona.entities, persona: persona.snippets, judge: judge.snippets };
 }

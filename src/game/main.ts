@@ -123,12 +123,12 @@ const desktop = document.querySelector<HTMLElement>('#desktop');
 const header = document.querySelector('header');
 const main = document.querySelector('main');
 if (canvas && status && desktop && header && main) {
-  const query = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
-  if (import.meta.env.DEV && query?.has('code') && sessionStorage.getItem('throne-login')) {
+  const query = new URLSearchParams(location.search);
+  if (query.has('code') && sessionStorage.getItem('throne-login')) {
     sessionStorage.removeItem('throne-login');
     query.set('start', 'throne');
   }
-  const viewer = query?.has('viewer');
+  const viewer = import.meta.env.DEV && query.has('viewer');
   const flow = new Flow();
   const pointer = matchMedia('(pointer: fine)');
   let changed: (() => void) | undefined;
@@ -141,14 +141,14 @@ if (canvas && status && desktop && header && main) {
     changed?.();
     if (flow.stage !== 'BOOT') return;
     flow.boot(false);
-    if (import.meta.env.DEV && query?.get('start') === 'throne') {
+    if (query.get('start') === 'throne') {
       void import('./throne')
         .then(({ throne }) => throne(canvas, flow, query))
         .then((resize) => {
           changed = resize;
           resize();
         })
-        .catch(() => safeText(status, 'Unable to load the throne. Check WebGL and the local server.'));
+        .catch(() => safeText(status, 'Unable to load the throne. Check WebGL and reload.'));
       return;
     }
     const mode = query?.get('mock');

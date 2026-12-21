@@ -1,3 +1,4 @@
+import './transport.js';
 import {
   GoogleGenAI,
   type EmbedContentParameters,

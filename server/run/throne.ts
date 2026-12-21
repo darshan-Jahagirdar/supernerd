@@ -1,14 +1,13 @@
-// Registered by Vite's local development server only. No Vercel entry point.
 import { throneStart } from '../../shared/throne.js';
 import { provider } from '../ai/index.js';
 import { json } from '../auth/index.js';
 import { content, line } from '../content/index.js';
 import { recentTopics, startRun } from '../db/runs.js';
 import { checkSpend } from '../limits/index.js';
-import { inspect } from '../run/cards.js';
-import { begin, candelaHint } from '../run/engine.js';
-import { route, turnRoute } from '../run/index.js';
-import { RunError } from '../run/state.js';
+import { inspect } from './cards.js';
+import { begin, candelaHint } from './engine.js';
+import { route, turnRoute } from './index.js';
+import { RunError } from './state.js';
 
 const start = route(throneStart.request, async (user, { mode }) => {
   if (!(await checkSpend())) return json({ error: 'budget', line: line('boss-resting-01') }, 503);
@@ -42,15 +41,13 @@ const start = route(throneStart.request, async (user, { mode }) => {
   );
 });
 
-function local(handler: typeof start) {
+function requireGemini(handler: typeof start) {
   return async (request: Request) => {
-    if (process.env.NODE_ENV !== 'development' || process.env.VERCEL)
-      return json({ error: 'unavailable' }, 404);
     if (provider() !== 'gemini' || !process.env.GEMINI_API_KEY)
       return json({ error: 'gemini_required' }, 503);
     return handler(request);
   };
 }
 
-export const startThrone = local(start);
-export const turnThrone = local(turnRoute(true));
+export const startThrone = requireGemini(start);
+export const turnThrone = requireGemini(turnRoute(true));

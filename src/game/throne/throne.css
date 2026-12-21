@@ -7,7 +7,7 @@ body:has(.throne:not([hidden])) header { display: none; }
   height: 100dvh;
   background: #0c1421;
 }
-.throne canvas { height: 100%; min-height: 0; }
+.throne canvas { grid-area: 1 / 1; min-width: 0; height: 100%; min-height: 0; }
 .throne #status:not(:empty) { background: #080e1bf2; padding: 1rem 0; }
 .throne button, .throne textarea {
   color: inherit;
@@ -35,7 +35,7 @@ body:has(.throne:not([hidden])) header { display: none; }
 }
 .throne .round, .throne .reply, .throne .verdict { padding: clamp(.8rem, 2vw, 2rem); }
 .throne .round { border-bottom: 1px solid var(--edge); font-size: .9rem; }
-.throne .round strong, .throne .exchange strong, .throne .evidence h2 {
+.throne .round strong, .throne .exchange strong, .throne .throne-hand h2 {
   font: 650 .74rem/1.5 system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: .15em;
@@ -55,7 +55,7 @@ body:has(.throne:not([hidden])) header { display: none; }
   white-space: pre-line;
 }
 .throne article.player strong { color: #aec7ea; }
-.throne article a, .throne .evidence a {
+.throne article a, .throne .throne-hand a {
   display: block;
   margin-top: .55rem;
   font-size: .8rem;
@@ -81,26 +81,30 @@ body:has(.throne:not([hidden])) header { display: none; }
   font-weight: 650;
   white-space: nowrap;
 }
-.throne .evidence {
+.throne .throne-hand {
+  grid-area: 2 / 1;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   border-top: 1px solid var(--edge);
   padding: 1rem 1.4vw 1.4rem;
   max-height: 35dvh;
   overflow-y: auto;
 }
-.throne .evidence h2 { margin: 0 0 .75rem; }
-.throne .evidence > div {
+.throne .throne-hand h2 { margin: 0 0 .75rem; }
+.throne .throne-hand > div {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .65rem;
 }
-.throne .evidence button {
+.throne .throne-hand button {
   padding: .7rem;
   text-align: left;
   width: 100%;
   font-size: clamp(.8rem, .93vw, 1rem);
 }
-.throne .evidence small { margin-right: .45rem; color: #b9c8dd; }
-.throne .evidence span { display: block; margin-top: .6rem; }
+.throne .throne-hand small { margin-right: .45rem; color: #b9c8dd; }
+.throne .throne-hand span { display: block; margin-top: .6rem; }
 .throne button[aria-pressed=true] { background: #3b2b1a; border-color: var(--gold); }
 .throne .spent button { color: #a8b2c4; background: none; }
 .throne .verdict {
@@ -111,7 +115,6 @@ body:has(.throne:not([hidden])) header { display: none; }
   padding: 14vh 2rem 9vh;
   background: linear-gradient(transparent, #080e1bfa 46%);
 }
-.throne:has(.verdict) canvas { grid-area: 1 / 1; }
 .throne:has(.verdict) .argument { grid-template-rows: auto 1fr; }
 .throne .verdict a {
   display: inline-block;

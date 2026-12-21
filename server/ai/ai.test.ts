@@ -140,6 +140,7 @@ it('judges with temperature 0 and schema JSON, clamps numbers and drops unknown 
   expect(v).toMatchObject({ evidence: 3, logic: 0, callout_bias_id: 'R2', callout_reason: 'double standard' });
   const config = requests[0].config ?? {};
   expect(config.temperature).toBe(0);
+  expect(config.thinkingConfig).toEqual({ thinkingBudget: 0 });
   expect(config.responseMimeType).toBe('application/json');
   // The callout enum is the mode's bias ids: Easy has C1 but not the Hard-only R12.
   expect(JSON.stringify(config.responseJsonSchema)).toContain('"C1"');
@@ -178,7 +179,7 @@ it('caps persona thinking, retries an empty reply without thinking, maps cited r
   const { gemini, requests } = fake([json({ reply: '', cited_keys: [], tone: '' }), json(reply)]);
   const out = await new GeminiPersona(meter, gemini).debate(input('Rogers was right.'), verdict, []);
   expect(out).toEqual({ reply: reply.reply, cited_keys: [k1, k2], tone: 'cold' });
-  expect(requests[0].config?.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
+  expect(requests[0].config?.thinkingConfig).toEqual({ thinkingBudget: 128 });
   expect(requests[1].config?.thinkingConfig).toEqual({ thinkingBudget: 0 });
   expect(requests[0].config?.temperature).toBe(0.8);
   expect(meter.calls).toHaveLength(2);

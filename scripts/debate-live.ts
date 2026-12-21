@@ -1,6 +1,6 @@
 import { POST as start } from '../api/run/start.js';
 import { POST as turn } from '../api/run/turn.js';
-import { startThrone, turnThrone } from '../server/dev/throne.js';
+import { startThrone, turnThrone } from '../server/run/throne.js';
 import { content } from '../server/content/index.js';
 import { availableTopics } from '../server/run/selection.js';
 import type { Journal, Run } from '../server/run/state.js';

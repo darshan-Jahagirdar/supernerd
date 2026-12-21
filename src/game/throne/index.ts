@@ -47,7 +47,7 @@ export async function throne(canvas: HTMLCanvasElement, flow: Flow, query: URLSe
       status,
       error instanceof PlayError
         ? error.message
-        : 'Couldn’t start the debate. Check the local server.',
+        : 'Couldn’t start the debate. Please try again.',
     );
   });
   if (start) {

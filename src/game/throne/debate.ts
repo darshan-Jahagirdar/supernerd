@@ -1,3 +1,4 @@
+import { distinctCitations } from '../../../shared/throne';
 import type { Citation, Line } from '../../../shared/api';
 import { safeText } from '../../ui/safeText';
 import type { Flow } from '../flow';
@@ -18,7 +19,7 @@ function add<K extends keyof HTMLElementTagNameMap>(
 }
 
 function sources(parent: HTMLElement, citations: Citation[]) {
-  for (const { label, url } of citations) {
+  for (const { label, url } of distinctCitations(citations)) {
     const link = add(parent, 'a', `${label} ↗`);
     link.href = url;
     link.target = '_blank';
@@ -68,7 +69,7 @@ export function debate(
   const actions = add(controls, 'div');
   const help = add(actions, 'small', 'Enter to send · Shift + Enter for a new line');
   const send = add(actions, 'button', 'Argue ↵');
-  const hand = add(parent, 'section', '', 'evidence');
+  const hand = add(parent, 'section', '', 'throne-hand');
   add(hand, 'h2', 'Evidence · Click a card to add it once');
   const grid = add(hand, 'div');
   const selected = new Set<string>();
@@ -100,13 +101,18 @@ export function debate(
     log.scrollTop = log.scrollHeight;
   }
 
-  function speak(lines: Line[], citations: Citation[], done: () => void) {
+  function speak(lines: Line[], citations: Citation[], done: () => void, immediate = false) {
     let i = 0;
     function next() {
       const line = lines[i++];
       if (!line) return done();
       entry('God of Comics', line.text, i === 1 ? citations : []);
-      scene.speak(line.text, next);
+      // A new argument can interrupt the last engraving. Keep the intro and
+      // multi-line transitions ordered, but never lock typing for a finished reply.
+      if (immediate && i === lines.length) {
+        scene.speak(line.text, () => {});
+        done();
+      } else scene.speak(line.text, next);
     }
     next();
   }
@@ -143,10 +149,11 @@ export function debate(
       safeText(help, 'Enter to send · Shift + Enter for a new line');
       lock(false);
       input.focus();
-    });
+    }, reply.stage === 'debate');
   }
 
   async function submit() {
+    const sent = performance.now();
     lock(true);
     const text = input.value.trim();
     const cardIds = [...selected];
@@ -190,6 +197,9 @@ export function debate(
       input.value = '';
     }
     receive(reply);
+    // End on the first frame containing the reply, independently of the engraving.
+    if (reply.seq > 0)
+      requestAnimationFrame(() => performance.measure('throne.send-to-text', { start: sent }));
   }
 
   send.onclick = () => {

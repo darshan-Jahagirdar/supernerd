@@ -47,7 +47,7 @@ it.each(['counter', 'thrown_out'])(
         lines: seq === end ? [line('Last reply'), line('Dismiss')] : [line(literal)],
         bossState: { eyes: 'wide', crackLevel: 2, halo: 0.6 },
         reactions: ['burst'],
-        citations: [citation],
+        citations: [citation, { ...citation, key: 'other' }, { ...citation, label: 'duplicate key' }],
       });
     });
     debate(main, flow, scene, { turn, start: async () => start }, start);
@@ -56,7 +56,7 @@ it.each(['counter', 'thrown_out'])(
     expect(turn).toHaveBeenCalledWith(expect.objectContaining({ stage: 'hall', seq: 0 }));
     const input = main.querySelector('textarea') as HTMLTextAreaElement;
     const send = main.querySelector('.reply button') as HTMLButtonElement;
-    const card = main.querySelector('.evidence button') as HTMLButtonElement;
+    const card = main.querySelector('.throne-hand button') as HTMLButtonElement;
     card.click();
     for (let i = 1; i <= end; i++) {
       expect(flow.state).toEqual({ stage: 'DEBATE', q: Math.ceil(i / 2), t: i % 2 ? 1 : 2 });
@@ -86,6 +86,7 @@ it.each(['counter', 'thrown_out'])(
     }
     expect(turn).toHaveBeenCalledTimes(end + 2);
     expect(scene.react).toHaveBeenCalledWith({ eyes: 'wide', crackLevel: 2, halo: 0.6 }, ['burst']);
+    expect(main.querySelectorAll('article:not(.player) a')).toHaveLength(end + 1);
     expect(main.querySelector('img')).toBeNull();
     expect(main.querySelector('article.player p')?.textContent).toBe(literal);
     expect(main.querySelector('article a')?.getAttribute('href')).toBe(citation.url);
