@@ -117,6 +117,7 @@ export function debate(
     next();
   }
 
+  const timings: number[] = [];
   function finish(won: boolean) {
     flow.accept(won ? { stage: 'COUNTER', k: 1 } : { stage: 'THROWN_OUT' });
     window.removeEventListener('keydown', hotkey);
@@ -129,6 +130,11 @@ export function debate(
     add(end, 'p', won ? 'You broke his ego.' : 'He still holds the throne.');
     const again = add(end, 'a', start.runsLeft ? 'Argue again ↗' : 'Return to title ↗');
     again.href = start.runsLeft ? location.href : '/';
+    if (timings.length) {
+      const report = add(end, 'details');
+      add(report, 'summary', 'Reply times');
+      add(report, 'p', `${timings.map((ms) => (ms / 1000).toFixed(3)).join(' · ')} s`);
+    }
     again.focus();
     log.scrollTop = log.scrollHeight;
   }
@@ -199,7 +205,10 @@ export function debate(
     receive(reply);
     // End on the first frame containing the reply, independently of the engraving.
     if (reply.seq > 0)
-      requestAnimationFrame(() => performance.measure('throne.send-to-text', { start: sent }));
+      requestAnimationFrame(() => {
+        const sample = performance.measure('throne.send-to-text', { start: sent });
+        timings.push(sample.duration);
+      });
   }
 
   send.onclick = () => {

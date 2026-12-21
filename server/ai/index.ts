@@ -49,6 +49,7 @@ export class LibraryRetriever implements Retriever {
         ? orNothing(retrieve(text, mode, { gemini: this.gemini, meter: this.meter }), null, 'search')
         : null,
     ]);
+    if (worthSearching(text)) this.meter.search = found ? 'ok' : 'failed';
     return {
       ...input,
       snippets: unique([...boss.map((s) => ({ ...s, mode })), ...(found?.persona ?? [])]),

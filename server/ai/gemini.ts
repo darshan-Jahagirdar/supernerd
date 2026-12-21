@@ -38,6 +38,7 @@ export function costUsd(rate: Rate, inputTokens: number, outputTokens: number) {
 // meter.total with server/limits recordSpend() and stores it as the turn's cost_usd.
 export class Meter {
   readonly calls: Usage[] = [];
+  search: 'skipped' | 'ok' | 'failed' = 'skipped';
   add(usage: Usage) {
     this.calls.push(usage);
   }

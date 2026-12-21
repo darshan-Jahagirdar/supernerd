@@ -34,7 +34,7 @@ export type Journal = {
   verdict: unknown;
   deltas: unknown;
   response: Reply;
-  usage: { inputTokens: number; outputTokens: number; elapsedMs?: number };
+  usage: { inputTokens: number; outputTokens: number; elapsedMs?: number; search?: 'skipped' | 'ok' | 'failed' };
   cost_usd: number;
 };
 export class RunError extends Error {

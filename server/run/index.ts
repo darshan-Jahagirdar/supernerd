@@ -81,7 +81,7 @@ async function change(
 
 export function turnRoute(throne = false) {
   return route(turn.request, async (user, input, receivedAt) => {
-    let measured: { usd: number; runUsd: number } | undefined;
+    let measured: { usd: number; runUsd: number; search: Meter['search'] } | undefined;
     const result = await change(
       user,
       input.runId,
@@ -93,8 +93,9 @@ export function turnRoute(throne = false) {
           const journal = await advance(run, input, meter);
           if (run.secrets.throne && input.stage === 'debate') {
             journal.usage.elapsedMs = Date.now() - receivedAt;
+            journal.usage.search = meter.search;
             run.secrets.throne.usd += meter.total;
-            measured = { usd: meter.total, runUsd: run.secrets.throne.usd };
+            measured = { search: meter.search, usd: meter.total, runUsd: run.secrets.throne.usd };
           }
           return { response: turn.response.parse(journal.response), journal };
         } finally {
